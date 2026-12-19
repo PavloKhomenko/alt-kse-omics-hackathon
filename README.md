@@ -382,3 +382,38 @@ The BAM check left tumor–blood pairing unresolved. To supply verified pairs, p
 `sample`, `replicate_group` and `evidence`. Use the full sample IDs from the input TSV. The notebook reports
 cohort concordance between the methods and a separate synthetic calibration check. Tumor origin labels
 remain candidates when matched-normal evidence is unavailable.
+
+## Ion Torrent error motifs and technical repeats
+
+Read the [Ukrainian analysis](results/motifs/report.md). Use the same Python environment and frozen
+inputs as the short10 experiment, with pysam, the local indexed hg19 FASTA and the original GIAB pilot.
+Run from the repository root. The two [Torrent Suite tables](https://github.com/iontorrent/TS/tree/master/plugin/variantCaller/share/TVC/sse)
+stay local. The analysis verifies their SHA-256 hashes before scoring.
+
+```sh
+mkdir -p work/ml-review/sse
+for table in ampliseqexome_germline_p1_hiq_motifset.txt motifset.txt; do
+  curl -fL "https://raw.githubusercontent.com/iontorrent/TS/master/plugin/variantCaller/share/TVC/sse/$table" -o "work/ml-review/sse/$table"
+done
+python scripts/hg002_repeats.py --fetch
+python scripts/ion_motifs.py
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+The first command with --fetch reads about 473 MB of BAM ranges plus any missing indexes from
+[GIAB](https://github.com/genome-in-a-bottle/giab_data_indexes/blob/master/AshkenazimTrio/alignment.index.AJtrio_IonTorrent_exome_TMAP_GRCh37_07292015).
+Omit --fetch to replay from work/ml-review/offpanel. With published runs.tsv and ranges.json,
+only the offline ion_motifs.py step is needed to regenerate analytical tables. The Markdown report
+is a reviewed interpretation of these outputs.
+
+The frozen input results/motifs/cohort.tsv contains SRR1767406 counts for maximal length-four
+runs at least 1 kb outside the panel in accessible pilot windows. The window column identifies
+a cached region group. Selection used hg19, GIAB v4.2.1 confident reference calls with three
+flanking bases per side, and the original pilot coverage checks. All later runs retain the same
+coordinates. Index MD5 and per-range SHA-256 values are recorded in ranges.json.
+
+Matching uses the first field of each table row, anchors the full run length and base, and
+matches a left suffix and right prefix with single-base dot wildcards. Reverse matches use the
+reverse complement of the entire context. Identical patterns count once per orientation. This
+approach borrows the context encoding from [Torrent Suite ErrorMotifs](https://github.com/iontorrent/TS/blob/master/Analysis/VariantCaller/Splice/ErrorMotifs.cpp).
+It skips vendor probability calculations and variant filtering. Match counts have no probability units.
