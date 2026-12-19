@@ -1,0 +1,5 @@
+table	method	n	positives	positive_amplicons	ap	hits20	recall20	precision20	hits4_per_fold
+HiQ	legacy_count	295	6	5	0.0914019845226	1.75	0.291666666667	0.0875	2
+HiQ	vendor_score	295	6	5	0.0351690695204	1	0.166666666667	0.05	0
+ProtonI	legacy_count	295	6	5	0.0218511133267	0	0	0	0
+ProtonI	vendor_score	295	6	5	0.022639781804	0	0	0	0

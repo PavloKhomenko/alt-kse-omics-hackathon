@@ -4,7 +4,9 @@
 homopolymer in a 210-amplicon cancer panel, measure how stable each one is across samples, and assess which length variants are compatible with **sequencing noise**, **germline variation** or **somatic variation**.
 Task: `alt_task.pdf`.
 
-[Research roadmap and next decisions (Українською)](docs/roadmap.md)
+[Research roadmap and next decisions (Українською)](docs/roadmap.md) · [Research sources](docs/research-sources.md)
+
+[Six noisy G4 sites and their read orientations](results/mechanisms/report.md) · [Torrent Suite motif comparison](results/mechanisms/vendor.md) · [HG001 run audit](results/unrelated/report.md)
 
 ## The question, on one homopolymer
 
