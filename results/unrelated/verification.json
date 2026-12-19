@@ -1,0 +1,31 @@
+{
+  "actual_matched_coverage": null,
+  "bam_header_prefix_bytes": 2097152,
+  "bam_md5_manifest_only": "03a4e135e997eb3f4d9c22474808676b",
+  "basecaller_versions": [
+    "4.1-28+0/83447"
+  ],
+  "ena_run_ids": [
+    "SRR7589941",
+    "SRR7589942"
+  ],
+  "frozen_score_commit": "5fb9c0a",
+  "grch37_autosomal_lengths_match": true,
+  "index_md5_verified": "76e455f04b84d49fc2ca6a8f5812f2a3",
+  "initial_range_bytes": 71857362,
+  "initial_range_count": 46,
+  "instrument_run_ids": [
+    "UJS07"
+  ],
+  "library_labels": [
+    "hg19/IonXpress_020"
+  ],
+  "loci_in_range_plan": 964,
+  "platform_units": [
+    "PGM/P1.1.17/IonXpress_020"
+  ],
+  "read_groups": 94,
+  "sample_labels": [
+    "None"
+  ]
+}

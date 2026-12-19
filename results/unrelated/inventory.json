@@ -1,0 +1,125 @@
+{
+  "checked_at": "2026-12-19T23:11:34Z",
+  "donor": "HG001",
+  "aliases": [
+    "HG001",
+    "NA12878",
+    "RM 8398"
+  ],
+  "benchmark": "https://ftp-trace.ncbi.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/NISTv4.2.1/GRCh37/",
+  "sources": {
+    "giab_directory": "https://ftp-trace.ncbi.nih.gov/ReferenceSamples/giab/data/NA12878/ion_exome/",
+    "giab_readme": "https://ftp-trace.ncbi.nih.gov/ReferenceSamples/giab/data/NA12878/ion_exome/README.txt",
+    "ena": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP155134&result=read_run",
+    "ena_publication": "https://doi.org/10.3389/fgene.2019.00856",
+    "hiq_publication": "https://doi.org/10.1007/s00439-016-1656-8",
+    "hiq_archive": "https://ioncommunity.lifetechnologies.com/docs/DOC-9389",
+    "trio_publication": "https://documents.thermofisher.com/TFS-Assets/LSG/Application-Notes/Ion-AmpliSeq-Exome-Application-Note.pdf",
+    "trio_archive": "http://ioncommunity.lifetechnologies.com/community/datasets",
+    "giab_manifest": "https://github.com/genome-in-a-bottle/giab_data_indexes/tree/master/NA12878"
+  },
+  "records": [
+    {
+      "id": "IonXpress_020_rawlib.b37.bam",
+      "instrument_run": "UJS07",
+      "donor": "HG001",
+      "study": "GIAB",
+      "library": "hg19/IonXpress_020",
+      "chemistry": "PSP4, platform unit PGM/P1.1.17/IonXpress_020",
+      "reference": "GRCh37",
+      "capture": "AmpliSeq Exome",
+      "platform": "Ion Torrent Proton",
+      "available": true,
+      "indexed": true,
+      "protocol_group": "giab_psp4",
+      "protocol_distance": 1,
+      "bytes": 26964896443,
+      "md5": "03a4e135e997eb3f4d9c22474808676b",
+      "index_md5": "76e455f04b84d49fc2ca6a8f5812f2a3",
+      "status": "verified_candidate",
+      "url": "https://ftp-trace.ncbi.nih.gov/ReferenceSamples/giab/data/NA12878/ion_exome/IonXpress_020_rawlib.b37.bam",
+      "index_url": "https://ftp-trace.ncbi.nih.gov/ReferenceSamples/giab/data/NA12878/ion_exome/IonXpress_020_rawlib.b37.bam.bai"
+    },
+    {
+      "id": "IonXpress_020_rawlib.hg19.bam",
+      "duplicate_of": "IonXpress_020_rawlib.b37.bam",
+      "available": true,
+      "status": "duplicate_alignment",
+      "url": "https://ftp-trace.ncbi.nih.gov/ReferenceSamples/giab/data/NA12878/ion_exome/IonXpress_020_rawlib.hg19.bam"
+    },
+    {
+      "id": "bb17523_PSP4_BC20.fastq",
+      "duplicate_of": "IonXpress_020_rawlib.b37.bam",
+      "available": true,
+      "status": "derived_export",
+      "url": "https://ftp-trace.ncbi.nih.gov/ReferenceSamples/giab/data/NA12878/ion_exome/bb17523_PSP4_BC20.fastq"
+    },
+    {
+      "id": "SRR7589942",
+      "instrument_run": "SRR7589942",
+      "donor": "HG001",
+      "study": "SRP155134",
+      "experiment": "SRX4455185",
+      "sample": "SAMN09688115",
+      "library": "AmpliSeq_Ion Torrent",
+      "platform": "Ion Torrent Proton",
+      "capture": "AmpliSeq Exome",
+      "selection": "PCR",
+      "chemistry": "Ion PI Hi-Q 200 / Proton PI v3 (published protocol)",
+      "reference": null,
+      "available": true,
+      "indexed": false,
+      "protocol_group": "srp155134_ampliseq",
+      "bytes": 10618432100,
+      "md5": "39c009baad310aebd8a0848819b6442b",
+      "status": "unaligned_candidate",
+      "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR758/002/SRR7589942/SRR7589942.fastq.gz"
+    },
+    {
+      "id": "SRR7589941",
+      "instrument_run": "SRR7589941",
+      "donor": "HG001",
+      "study": "SRP155134",
+      "experiment": "SRX4455186",
+      "sample": "SAMN09688115",
+      "library": "SureSelect_Ion Torrent",
+      "platform": "Ion Torrent Proton",
+      "capture": "SureSelect Exome",
+      "selection": "Hybrid Selection",
+      "reference": null,
+      "available": true,
+      "indexed": false,
+      "bytes": 6648370238,
+      "md5": "b85bfaf9d039f699196d468286c61b37",
+      "status": "incompatible_capture",
+      "url": "https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR758/001/SRR7589941/SRR7589941.fastq.gz",
+      "chemistry": "Ion PI Hi-Q 200 / Proton PI v3 (published protocol)"
+    },
+    {
+      "id": "DOC-9389",
+      "donor": "HG001",
+      "platform": "Ion Torrent Proton",
+      "capture": "AmpliSeq Exome",
+      "chemistry": "Hi-Q",
+      "reported_runs": 8,
+      "available": false,
+      "status": "archive_timeout"
+    },
+    {
+      "id": "10.1007/s00439-016-1656-8:in_house",
+      "donor": "HG001",
+      "platform": "Ion Torrent Proton",
+      "capture": "AmpliSeq Exome",
+      "chemistry": "two v3 and one Hi-Q",
+      "reported_runs": 3,
+      "available": false,
+      "status": "unresolved_run_accessions"
+    },
+    {
+      "id": "ThermoFisher:CEU_exome_trio",
+      "reported_runs": null,
+      "available": false,
+      "status": "unresolved_other_donor_repeat_series"
+    }
+  ]
+}
