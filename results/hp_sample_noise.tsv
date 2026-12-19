@@ -1,39 +1,68 @@
-sample	n_lax_outliers	n_del	strand_biased_share	n_ins	reads	sample_qc	noisy
-IonXpress_001-B301	1	1	1.0	0	582141		False
-IonXpress_002-B305	1	1	0.0	0	449971		False
-IonXpress_003-B306	0	0	0.0	0	426076		False
-IonXpress_004-B309	2	1	1.0	1	605916		False
-IonXpress_005-B312	1	1	0.0	0	490676		False
-IonXpress_006-B313	2	1	1.0	1	446015		False
-IonXpress_007-B316	1	0	0.0	1	505879		False
-IonXpress_008-B317	0	0	0.0	0	495926		False
-IonXpress_009-B324	1	1	0.0	0	612220		False
-IonXpress_010-B326	5	4	0.6	1	402224		False
-IonXpress_011-B331	3	2	1.0	1	487947		False
-IonXpress_012-B332	2	1	1.0	1	562482		False
-IonXpress_013-B333	1	1	0.0	0	544181		False
-IonXpress_014-B334	2	2	0.5	0	450716		False
-IonXpress_015-B335	1	1	0.0	0	634558		False
-IonXpress_016-B336	1	1	0.0	0	572029		False
-IonXpress_017-B339	2	1	0.0	1	547363		False
-IonXpress_018-B340	59	31	0.695	28	303838		True
-IonXpress_019-B342	1	1	1.0	0	408330		False
-IonXpress_020-B343	2	2	0.5	0	473408	on_target	False
-IonXpress_021-B345	8	4	0.5	4	423785		False
-IonXpress_022-B346	3	2	0.667	1	380321		False
-IonXpress_023-B348	6	2	0.5	4	437842		False
-IonXpress_024-B349	7	5	0.857	2	491216		False
-IonXpress_025-B351_26	6	2	0.833	4	488877		False
-IonXpress_026-B351_27	2	0	1.0	2	490341		False
-IonXpress_027-B354	1	1	1.0	0	546403		False
-IonXpress_028-B355	4	3	0.5	1	543887		False
-IonXpress_029-B355_2	4	0	0.5	4	537129		False
-IonXpress_030-B356	7	1	1.0	6	630386		False
-IonXpress_031-B360	3	2	0.667	1	594747		False
-IonXpress_032-B363	1	0	1.0	1	619985		False
-IonXpress_033-B364	1	1	1.0	0	813173		False
-IonXpress_034-B368	8	1	0.5	7	623532		False
-IonXpress_035-B375	6	0	0.833	6	524499		False
-IonXpress_036-B393	1	1	0.0	0	571754		False
-IonXpress_037-B399	0	0	0.0	0	586794		False
-IonXpress_038-B403	2	2	0.5	0	438348		False
+sample	group	n_lax_outliers	n_del	strand_biased_share	n_ins	cohort_median	noisy	reads	sample_qc
+IonXpress_001-VP_4251_HS_v2	blood	6	2	0.5	4	6.0	False	152075	
+IonXpress_002-VP_4913_HS_v2	blood	9	5	0.778	4	6.0	False	190865	
+IonXpress_003-VP_4366_HS_v2	blood	4	3	0.25	1	6.0	False	128913	
+IonXpress_004-VP_3143_HS_v2	blood	7	2	0.714	5	6.0	False	147128	
+IonXpress_005-VP_4244_HS_v2	blood	7	4	0.714	3	6.0	False	124681	
+IonXpress_006-VP_4255_HS_v2	blood	2	1	1.0	1	6.0	False	129939	
+IonXpress_008-VP_4246_HS_v2	blood	5	3	0.4	2	6.0	False	156107	
+IonXpress_009-VP_4240_HS_v2	blood	6	5	0.833	1	6.0	False	187975	
+IonXpress_012-VP_3462_HS_v2	blood	7	2	0.429	5	6.0	False	128913	
+IonXpress_013-VP_4377_HS_v2	blood	4	2	0.25	2	6.0	False	187450	
+IonXpress_014-VP_3778_HS_v2	blood	0	0	0.0	0	6.0	False	372405	
+IonXpress_015-VP_4264_HS_v2	blood	8	1	0.125	7	6.0	False	197545	
+IonXpress_016-VP_4253_HS_v2	blood	4	2	0.75	2	6.0	False	217264	
+IonXpress_018-VP_3434_HS_v2	blood	48	27	0.542	21	6.0	True	143263	
+IonXpress_019-VP_3438_HS_v2	blood	5	4	0.8	1	6.0	False	131822	
+IonXpress_021-VP_3144_HS_v2	blood	17	3	0.706	14	6.0	False	159936	
+IonXpress_022-VP_4353_HS_v2	blood	6	2	0.5	4	6.0	False	229796	
+IonXpress_023-VP_3592_HS_v2	blood	5	3	0.6	2	6.0	False	209883	
+IonXpress_024-VP_3442_HS_v2	blood	12	8	0.5	4	6.0	False	165423	
+IonXpress_025-VP_4222_HS_v2	blood	7	4	0.429	3	6.0	False	155182	
+IonXpress_026-VP_3436_HS_v2	blood	5	5	0.6	0	6.0	False	151165	
+IonXpress_027-VP_4289_HS_v2	blood	5	2	0.2	3	6.0	False	167970	
+IonXpress_028-VP_4292_HS_v2	blood	4	2	0.5	2	6.0	False	212247	
+IonXpress_029-VP_4224_HS_v2	blood	6	2	0.667	4	6.0	False	168711	
+IonXpress_030-VP_3444_HS_v2	blood	9	2	0.333	7	6.0	False	135807	
+IonXpress_031-VP_4236_HS_v2	blood	1	0	1.0	1	6.0	False	207352	
+IonXpress_032-VP_4364_HS_v2	blood	9	3	0.556	6	6.0	False	150511	
+IonXpress_041-VP_3772_HS_v2	blood	3	0	1.0	3	6.0	False	162175	
+IonXpress_042-VP_3774_HS_v2	blood	7	5	0.571	2	6.0	False	318857	
+IonXpress_001-B301	tumor	1	1	1.0	0	2.0	False	582141	
+IonXpress_002-B305	tumor	1	1	0.0	0	2.0	False	449971	
+IonXpress_003-B306	tumor	0	0	0.0	0	2.0	False	426076	
+IonXpress_004-B309	tumor	2	1	1.0	1	2.0	False	605916	
+IonXpress_005-B312	tumor	1	1	0.0	0	2.0	False	490676	
+IonXpress_006-B313	tumor	2	1	1.0	1	2.0	False	446015	
+IonXpress_007-B316	tumor	1	0	0.0	1	2.0	False	505879	
+IonXpress_008-B317	tumor	0	0	0.0	0	2.0	False	495926	
+IonXpress_009-B324	tumor	1	1	0.0	0	2.0	False	612220	
+IonXpress_010-B326	tumor	5	4	0.6	1	2.0	False	402224	
+IonXpress_011-B331	tumor	3	2	1.0	1	2.0	False	487947	
+IonXpress_012-B332	tumor	2	1	1.0	1	2.0	False	562482	
+IonXpress_013-B333	tumor	1	1	0.0	0	2.0	False	544181	
+IonXpress_014-B334	tumor	2	2	0.5	0	2.0	False	450716	
+IonXpress_015-B335	tumor	1	1	0.0	0	2.0	False	634558	
+IonXpress_016-B336	tumor	1	1	0.0	0	2.0	False	572029	
+IonXpress_017-B339	tumor	2	1	0.0	1	2.0	False	547363	
+IonXpress_018-B340	tumor	59	31	0.695	28	2.0	True	303838	
+IonXpress_019-B342	tumor	1	1	1.0	0	2.0	False	408330	
+IonXpress_020-B343	tumor	2	2	0.5	0	2.0	False	473408	on_target
+IonXpress_021-B345	tumor	8	4	0.5	4	2.0	False	423785	
+IonXpress_022-B346	tumor	3	2	0.667	1	2.0	False	380321	
+IonXpress_023-B348	tumor	6	2	0.5	4	2.0	False	437842	
+IonXpress_024-B349	tumor	7	5	0.857	2	2.0	False	491216	
+IonXpress_025-B351_26	tumor	6	2	0.833	4	2.0	False	488877	
+IonXpress_026-B351_27	tumor	2	0	1.0	2	2.0	False	490341	
+IonXpress_027-B354	tumor	1	1	1.0	0	2.0	False	546403	
+IonXpress_028-B355	tumor	4	3	0.5	1	2.0	False	543887	
+IonXpress_029-B355_2	tumor	4	0	0.5	4	2.0	False	537129	
+IonXpress_030-B356	tumor	7	1	1.0	6	2.0	False	630386	
+IonXpress_031-B360	tumor	3	2	0.667	1	2.0	False	594747	
+IonXpress_032-B363	tumor	1	0	1.0	1	2.0	False	619985	
+IonXpress_033-B364	tumor	1	1	1.0	0	2.0	False	813173	
+IonXpress_034-B368	tumor	8	1	0.5	7	2.0	False	623532	
+IonXpress_035-B375	tumor	6	0	0.833	6	2.0	False	524499	
+IonXpress_036-B393	tumor	1	1	0.0	0	2.0	False	571754	
+IonXpress_037-B399	tumor	0	0	0.0	0	2.0	False	586794	
+IonXpress_038-B403	tumor	2	2	0.5	0	2.0	False	438348	
