@@ -28,3 +28,5 @@ work/
 # organisers materials and data — kept locally, not in git
 BioHackathon_ALT_2026/
 *.pdf
+input/
+notebooks_local/
