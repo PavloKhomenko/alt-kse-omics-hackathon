@@ -1,0 +1,41 @@
+{
+  "categorical": [
+    "base",
+    "left_adjacent",
+    "right_adjacent"
+  ],
+  "coordinates": "hg19 0-based half-open",
+  "feature_sets": {
+    "geometry": [
+      "ref_length",
+      "base",
+      "left_adjacent",
+      "right_adjacent",
+      "flank_gc",
+      "flank_entropy",
+      "same_base_density",
+      "longest_neighbor_run",
+      "dist_to_edge"
+    ],
+    "length": [
+      "ref_length"
+    ],
+    "length_base": [
+      "ref_length",
+      "base"
+    ],
+    "sequence": [
+      "ref_length",
+      "base",
+      "left_adjacent",
+      "right_adjacent",
+      "flank_gc",
+      "flank_entropy",
+      "same_base_density",
+      "longest_neighbor_run"
+    ]
+  },
+  "flank_size_each": 10,
+  "target": "ALT tumor median fraction of retained reads with non-reference length",
+  "version": 1
+}

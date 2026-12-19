@@ -106,7 +106,7 @@ flowchart TD
 | Warm-up: homopolymers ≥ 4, ranked by length | `warmup_homopolymers.tsv` |
 | Main 1: how consistently each homopolymer is read, per sample and across the cohort | `hp_length_counts.tsv`, `hp_cohort_stats.tsv`, `homopolymer_hotspots_strict.bed` (submission format), `homopolymer_hotspots.bed` (same ranking + stats) |
 | Main 2: noise vs germline vs somatic | `hp_variant_classification.tsv` (every allele, with gnomAD), `hp_strand_bias.tsv`, `hp_somatic_candidates.tsv` (tumor outliers with evidence) |
-| Bonus: ML on sequence context | not started |
+| Bonus: ML on sequence context | [Held-out predictions and interpretation](notebooks/04_ml_noise_prediction.ipynb) |
 
 ## How the separate tumor outlier screen works
 
@@ -207,6 +207,62 @@ Generated reports are in `results/strand_bias_report.md` and `results/somatic_ca
 - `openspec/` — change proposals and specs (OpenSpec), one per pipeline step, with design decisions and measured results.
 - `work/` — local intermediate files (minimap2 index, BAMs). Not in git.
 
+## Predicting instability before sequencing
+
+[Notebook 04](notebooks/04_ml_noise_prediction.ipynb) asks whether local sequence context
+helps prioritize unstable loci on unseen amplicons. The target is the median fraction of
+retained tumor reads with a non-reference length at each usable site. This is a design-time
+estimate of instability. It cannot establish the origin of an individual variant.
+
+We keep the original five ALT folds (421 loci, 190 amplicons). Each outer training set
+uses three inner folds grouped by amplicon for selection by pooled MAE. Ridge, Random Forest
+and Gradient Boosting predict either the fraction directly or a correction to the
+training-only median by run length. The baseline can win. The final refit uses all ALT
+training loci and contributes no test predictions.
+
+The length median won all five selections (MAE 1.631 percentage points, Recall@20 0.50).
+On the 287 shared loci, forcing a learned sequence-only strategy increased ALT MAE from
+1.668 to 1.924 points but reduced HG002 MAE from 7.501 to 6.835. Four folds chose a forest
+using length alone. The external difference cannot be attributed to flanking sequence alone.
+
+The [metrics](results/ml/metrics.tsv) include errors in percentage points, Spearman rank
+correlation and expected Recall@20 with fractional credit for boundary ties. Confidence
+intervals resample whole amplicons in pairs on fixed predictions. The
+[feature comparison](results/ml/ablations.tsv) and [permutation results](results/ml/importances.tsv)
+use Ridge on the same held-out groups. HG002 was seen during the earlier pilot, so the
+[shared-site comparison](results/ml/transfer.tsv) is retrospective. Only sequence-based
+predictions are transferred. HG005 remains unused.
+
+### Train and score locally
+
+Use Python 3.12 and the dependencies from environment.yml. Update an existing environment
+with `mamba env update -n alt-hp -f environment.yml`. Training uses the saved warm-up TSV
+and the original GIAB fold assignment. Run from the repository root.
+
+```bash
+conda activate alt-hp
+python scripts/homopolymer_ml.py train
+python scripts/homopolymer_ml.py transfer
+python scripts/homopolymer_ml.py score results/warmup_homopolymers.tsv work/ml/example.tsv
+python scripts/homopolymer_ml.py score results/warmup_homopolymers.tsv work/ml/example_learned.tsv --model-dir work/ml/learned
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+Training writes aggregate results under `results/ml/` and a local model under `work/ml/`.
+The default scorer uses the winning length median. The second scoring command uses the
+best learned alternative from the full ALT inner selection (residual Ridge, length only,
+alpha 10). Both examples illustrate inference on known designs. Use the
+[held-out predictions](results/ml/predictions.tsv) for performance estimates.
+Transfer checks the frozen hashes before reading HG002 observations. For a new panel, replace
+the example input with a tab-separated design table. Use hg19 coordinates, zero-based start
+and exclusive end. Required fields are `chrom`, `start`, `end`, `amplicon`, `length`, `base`,
+`left_flank`, `right_flank`, `dist_to_edge` and `crosses_edge`. Each flank has ten uppercase
+reference bases in genomic order. Negative edge distance means the run crosses a boundary
+and requires `crosses_edge=True`. Crossings and lengths outside 4–8 retain a status and
+an empty prediction. Treat eight-base predictions cautiously given only two training amplicons.
+Scores are fractions in [0, 1]. Use only trusted local joblib artifacts with matching
+library versions from [the run manifest](results/ml/run.json).
+
 ## External check with GIAB
 
 The [Ukrainian report](results/giab/report.md) compares one HG002 Ion Proton run
@@ -239,7 +295,7 @@ after interruption to refresh the status.
 ### Frozen prediction contract
 
 The original pilot used [folds.tsv](results/giab/folds.tsv) with the length baseline alone.
-The following optional
+The ML workflow above reads this split without altering the pilot. The following optional
 interface applies only to a new GIAB pilot.
 For a fresh experiment in a separate workspace before collecting external observations,
 run `python scripts/giab_eval.py freeze` with no prior GIAB outputs. Use the resulting fold
@@ -273,13 +329,14 @@ cohort, strand and somatic steps write byte-identical outputs on re-run.
 ## Reproduce the reports offline
 
 From the repository root, use the existing `alt-hp` environment and checked-in `results/` tables.
-Both reports start in fresh kernels and read local inputs. They require no FASTQ, BAM or population
+All three reports start in fresh kernels and read local inputs. They require no FASTQ, BAM or population
 downloads.
 
 ```bash
 conda activate alt-hp
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_cohort.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/03_classification.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/04_ml_noise_prediction.ipynb
 ```
 
 The QC inventory counts genomic intervals by `chrom, start, end` (0-based hg19, end-exclusive).
