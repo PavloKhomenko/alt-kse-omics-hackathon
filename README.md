@@ -440,3 +440,21 @@ versions listed in [freeze.json](results/recurrence/freeze.json). Platform-depen
 differences can also change the fitted model hash. The reviewed report describes the published run.
 The two endpoints differ. HG002 measures recurrent instability across technical runs and ALT
 uses median tumor instability. Compare ranks and review yield across these experiments.
+
+## Does the HG002 ranking transfer to HG003?
+
+[Ukrainian report](results/hg003/report.md) · [Paired outcomes](results/hg003/paired.tsv) ·
+[Regional differences](results/hg003/regions.tsv) · [Prespecified decision](results/hg003/decision.tsv)
+
+From the project environment, reproduce the numerical analysis from checked-in counts with
+`python scripts/hg003.py report`. This offline command verifies the HG002 freeze, checks coverage
+and instability against the counts, and regenerates HG003 tables. The interpretation is reviewed
+separately. Run `python -m unittest discover -s scripts -p 'test_hg003*.py'` for targeted tests.
+
+To reconstruct counts, use the local indexed hg19 FASTA and `python scripts/hg003.py fetch`.
+This requests about 760 MB from NCBI, including indexed ranges of the four
+[GIAB runs](https://github.com/genome-in-a-bottle/giab_data_indexes/blob/master/AshkenazimTrio/alignment.index.AJtrio_IonTorrent_exome_TMAP_GRCh37_07292015)
+and the HG003 GRCh37 v4.2.1 benchmark. Reuse work/hg003 to resume a transfer or run
+`python scripts/hg003.py replay` to recount from a full local cache with network access disabled.
+The source manifest records checksums for the downloaded ranges. An interrupted acquisition
+records insufficient evidence under work/hg003 and leaves any published results in place.
