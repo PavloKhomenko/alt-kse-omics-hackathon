@@ -1,8 +1,7 @@
 # ALT × KSE Omics Hackathon — homopolymer noise
 
 **Signal or noise?** Ion Torrent miscounts runs of identical bases (`AAAAAA` → `AAAAA` / `AAAAAAA`). We find every
-homopolymer in a 210-amplicon cancer panel, measure how stable each one is across samples, and decide for every
-length variant whether it is **sequencing noise**, an **inherited (germline) variant** or a **tumor (somatic) mutation**.
+homopolymer in a 210-amplicon cancer panel, measure how stable each one is across samples, and assess which length variants are compatible with **sequencing noise**, **germline variation** or **somatic variation**.
 Task: `alt_task.pdf`.
 
 ## The question, on one homopolymer
@@ -16,21 +15,23 @@ Reference:   …C AAAAAA G…            1,000 reads in one sample
 
 | Origin | What it looks like across samples |
 |---|---|
-| Sequencing noise | similar fraction in **every** sample (tumor and blood), often on **one strand** only |
-| Germline (inherited) | **~0%, ~50% or ~100%** depending on the person, both strands |
-| Somatic (tumor) | **one or a few tumors** clearly above all others, absent from blood, both strands, reproduced in a replicate |
+| Sequencing noise | recurrent fractions across samples, sometimes with strong strand dependence |
+| Germline (inherited) | **~0%, ~50% or ~100%** depending on the person, with support on both strands |
+| Somatic (tumor) | support on both strands in a tumor, with orthogonal confirmation and adequate coverage of a verified matched normal |
 
 ## Data
 
 | | Samples | Reads / sample (median) | Depth / amplicon (median) | Who |
 |---|---|---|---|---|
-| Tumor | 38 (36 patients; B351 and B355 sequenced twice) | 515 k | 2,077 | prostate cancer, men |
+| Tumor | 38 (B351 and B355 comparisons have unresolved sample identity) | 515 k | 2,077 | prostate cancer, men |
 | Blood | 29 | 162 k | 667 | whole blood, unrelated women without blood cancer |
 
-Panel: 210 amplicons (~117 bp) in 50 cancer genes, hg19, chr1–22 only. Tumor and blood ran on different chips
-(`368OW` vs `P897M`) and use the same primers (read ends identical in ≥ 96% of amplicons), so the groups differ in noise
-**level** (blood ~2×) but not in **where** noise occurs. Every background is computed per group. Blood is not a matched
-normal: it is a "no prostate tumor DNA" reference.
+Panel: 210 amplicons (~117 bp) in 50 cancer genes, hg19, chr1–22 only. Dataset documentation in
+[the EDA notebook](notebooks/01_eda.ipynb) describes separate chips for tumor and blood (`368OW` and `P897M`),
+with the same primers (read ends identical in ≥96% of amplicons). Noise profiles differ between the cohorts.
+Chip, specimen type and coverage co-vary, so the analysis uses separate backgrounds and leaves the cause
+of the difference open. The unrelated blood cohort provides a cross-sample comparison. Origin assessment
+would require verified normal material from the tumor donor.
 
 ## Pipeline
 
@@ -84,13 +85,13 @@ flowchart TD
 | Main 2: noise vs germline vs somatic | `hp_variant_classification.tsv` (every allele, with gnomAD), `hp_strand_bias.tsv`, `hp_somatic_candidates.tsv` (tumor outliers with evidence) |
 | Bonus: ML on sequence context | not started |
 
-## How a variant is classified
+## How the separate tumor outlier screen works
 
 ```mermaid
 flowchart TD
     V[Variant in a tumor sample<br/>e.g. AAAAAA → AAAAA in 14% of reads] --> O{Far above the same variant<br/>in the other tumors?<br/>robust z ≥ 5, ≥ 5 points, ≥ 10 reads}
     O -- no --> BG[Background:<br/>noise level normal for this spot]
-    O -- yes --> H{Any hard reason?<br/>• one-sided strands<br/>• also present in blood<br/>• missing in the replicate<br/>• excluded site}
+    O -- yes --> H{Any hard reason?<br/>• one-sided strands<br/>• also present in blood<br/>• missing in a name-grouped sample<br/>• excluded site}
     H -- yes --> N[noise]
     H -- no --> R{In more than 3 patients?}
     R -- yes --> REC[recurrent:<br/>germline or site noise,<br/>check gnomAD]
@@ -118,43 +119,46 @@ is just as one-sided as its coverage.
 | PTEN | chr10:89711856 | T×8 | 0.23 |
 | KDR | chr4:55979652 | A×7 | 0.23 |
 
-Full ranking: `results/homopolymer_hotspots.bed`. ERBB4 A×14 and NPM1 T×13 are unreadable (10–36% correct length) and
-excluded as too long; 25 more sites are excluded at primer edges or for low depth (421 of 448 usable).
+[The cohort notebook](notebooks/02_cohort.ipynb) reconciles 448 intervals in the warm-up and QC inventory
+with 444 distinct BED intervals. The BED can have several observed lengths per interval and includes some
+QC-excluded sites. The QC has 421 usable intervals and 27 excluded intervals, with overlapping exclusion
+reasons. IDH1, FGFR3, NPM1 and SMO are absent from the BED at the specific intervals listed in the notebook
+because zero tumor and zero blood samples reached 100 counted reads. For NPM1 T×13 instability is
+unavailable. The compared ATM T×8 interval has measurable instability and a strand-dependent error rate.
 
-**Noise vs germline vs somatic:**
-- **Noise is almost everything.** 16 homopolymers show a 1-base deletion at 13–46% in **all 38 tumors and all 29 blood
-  samples**: a property of the sequence, not of any person. 11 of them are one-sided (e.g. PDGFRA G×4: 1% forward vs
-  87% reverse) and the strand test flags them; 4 are balanced (ATM T×8 ×2, FBXW7 T×6, SMAD4 T×7) and only the cohort
-  background catches them; 1 (STK11) is untestable because its amplicon is read almost only from one strand.
-- **One noisy sample.** Tumor B340 has 59 outlier calls vs a median of 2, mostly one-sided, insertions as often as
-  deletions, in short runs, and the fewest reads: a weak library, not microsatellite instability.
-- **Germline:** no tumor homopolymer variant shows the 0 / 50 / 100% pattern. The classifier finds one likely germline
-  allele in blood: PTEN chr10:89720811 +1 at 52% in VP_4251 (not in gnomAD). The gnomAD lookup confirms the noisiest
-  allele is not a population variant (ATM T×8 −1: one filtered record, AF 0.0001).
-- **Somatic:** 38 tumor outliers → **0 candidates**, 3 low-confidence (all from B340, e.g. VHL T×5 −1 at 14%), 35 noise.
-  The classifier (`hp_variant_classification.tsv`) labels 3 alleles `somatic_candidate`: ALK C×6 −1, PIK3CA C×5 −1
-  and MET T×4 +1, all in B340 at 10–15%. `somatic_candidates.py` marks the same three as noise, because each is also
-  present in at least one blood sample and comes from the noisy sample. Both methods agree that every tumor-specific
-  signal comes from B340; whether to trust any of it is the open call.
-  Two outliers failed the replicate check (B355 STK11 13% vs 4.4% in B355_2). No confident somatic homopolymer
-  mutation at ≥ 5% allele fraction, consistent with the low mutation burden of prostate cancer and a panel whose
-  homopolymers are mostly 4–5-mers.
+**Noise and origin assessment**
 
-Generated reports: `results/strand_bias_report.md`, `results/somatic_candidates_report.md`.
+- **Recurrent noise patterns.** Sixteen intervals show one-base deletions across both cohorts, including
+  strongly strand-dependent PDGFRA and TP53 signals. Recurrent ATM T×8 deletions have a high cohort
+  background. A filtered gnomAD record gives no reliable frequency for the exact ATM allele.
+- **Blood PTEN.** The VP_4251 insertion has 52% pooled support with similar fractions on both strands,
+  consistent with the `likely_germline` label. Independent confirmation and another tissue from the
+  donor would help establish origin. An absent exact gnomAD record leaves its frequency unknown.
+- **Tumor B340.** This sample has 59 outlier calls in the separate QC summary, compared with a tumor
+  median of 2. The saved classifier identifies ALK C×6 −1, PIK3CA C×5 −1 and MET T×4 +1 as
+  `somatic_candidate` with pooled support of 10–15%. The tumor screen calls those same observations
+  `noise` with `in_blood;noisy_sample`. Its 38 tumor outliers include 35 `noise` and 3 `low_confidence`.
+  VP_3434 ranks 1st, 3rd and 1st in adequately covered blood for the three exact alleles. The shared index
+  `018` and the ranks are descriptive. Sample identity, contamination and a shared run require
+  independent evidence. NOTCH1 in B340 remains `uncertain` given strand disagreement and the distinct
+  evidence assessments. PIK3CA passes a 5-point margin and becomes uncertain at 6 points.
+- **Sample relationships.** B351 and B355 have similar profiles within each named comparison.
+  The secondary tumor screen also uses name-based grouping for its replicate checks. These are descriptive
+  comparisons with unresolved identity. Technical reproducibility requires verified same-material repeats.
 
-## Caveats and open points
-- **No ground truth.** Labels are "behaves like noise / like a real variant", backed by independent checks (replicates,
-  blood, strand, cross-sample pattern). `03_classification.ipynb` has a synthetic calibration check of the
-  classifier; in-silico spike-ins of known deletions at 5–30% into real reads would measure sensitivity end to end.
-- **No flow signal.** FASTQ keeps only base calls, not the Ion Torrent flow values the vendor caller uses.
-- **Batch effects.** Tumor (likely FFPE tissue) and blood (fresh whole blood) differ in chip and DNA source.
-- **Two classifiers disagree on 3 B340 alleles** (see Results). Decide which rule the presentation uses.
-- **Not done yet:** ML bonus (predict noise from run length, base, flanking bases, position in amplicon, depth).
+[The classification notebook](notebooks/03_classification.ipynb) shows strand support, eligible blood
+ranks, margin-by-margin decisions and the evidence needed to resolve each candidate. These cases describe
+what the reads support. Clinical interpretation would require verified matched normals and independent
+confirmation. gnomAD lookups distinguish records that are filtered, missing, unavailable or outside the
+lookup shortlist. Those categories supply no reliable frequency. The synthetic check calibrates an
+individual strand model on known counts. The cohort comparison reports agreement between methods.
+
+Generated reports are in `results/strand_bias_report.md` and `results/somatic_candidates_report.md`.
 
 ## Layout
 - `BioHackathon_ALT_2026/` — organisers' data (hg19, FASTQ, BED). Large files are not in git.
 - `notebooks/01_eda.ipynb` — what is in the data and what it means for the pipeline.
-- `notebooks/02_cohort.ipynb` — cohort noise, excluded data and edge cases (amplicon edges, strand bias, long runs, replicates, outliers).
+- `notebooks/02_cohort.ipynb` — cohort noise, coverage and exclusions, strand bias, long runs and sample comparisons.
 - `scripts/warmup_homopolymers.py` → `results/warmup_homopolymers.tsv` — warm-up: all homopolymers ≥4 in the panel, ranked by length.
 - `scripts/align_samples.py` → `work/bam/<sample>.bam` — all 67 FASTQ aligned to hg19 (minimap2 `-ax sr`), restartable.
 - `scripts/alignment_qc.py` → `results/alignment_qc.tsv` (per sample: reads, mapped, on-target, depth, primer overhang, flags),
@@ -195,6 +199,25 @@ jupyter lab notebooks/01_eda.ipynb
 Every step except alignment and classification runs an assert-based self-check before touching data; the counting,
 cohort, strand and somatic steps write byte-identical outputs on re-run.
 
+## Reproduce the reports offline
+
+From the repository root, use the existing `alt-hp` environment and checked-in `results/` tables.
+Both reports start in fresh kernels and read local inputs. They require no FASTQ, BAM or population
+downloads.
+
+```bash
+conda activate alt-hp
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_cohort.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_classification.ipynb
+```
+
+The QC inventory counts genomic intervals by `chrom, start, end` (0-based hg19, end-exclusive).
+The classification and sensitivity reports count full-sample-ID × interval × observed non-reference
+length observations. The blood comparison expands these exact alleles to each covered blood sample
+using the read-filter depths and the length counts, including covered zeros. It ranks pooled fractions
+at depth ≥100, with tied ranks and a flag for either strand below 25 counted reads. Fractions use
+retained reads and are unavailable on strands with zero depth.
+
 ## Variant classification
 
 With an existing environment, use `mamba env update -f environment.yml` to pick up SciPy. The default run reuses
@@ -212,7 +235,7 @@ python scripts/classify_homopolymer_variants.py \
 jupyter nbconvert --to notebook --execute --inplace notebooks/03_classification.ipynb
 ```
 
-The classification TSV has one row per sample, locus and observed length. The `dp_*`, `alt_*` and `af_*`
+The classification TSV has one row per full sample ID, interval and observed non-reference length. The `dp_*`, `alt_*` and `af_*`
 fields record strand evidence. `controls_*`, `median_*` and `q75_*` describe the same-group background after
 holding out the target donor. `tail_*` records exploratory per-strand beta-binomial predictive tails.
 The technical decision is in `noise_assessment` and `noise_reason`. The `label` and `origin_reason` fields
