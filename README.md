@@ -6,7 +6,7 @@ Task: `alt_task.pdf`.
 
 [Research roadmap and next decisions (Українською)](docs/roadmap.md) · [Research sources](docs/research-sources.md)
 
-[Six noisy G4 sites and their read orientations](results/mechanisms/report.md) · [Torrent Suite motif comparison](results/mechanisms/vendor.md) · [HG001 run audit](results/unrelated/report.md)
+[Six noisy G4 sites and their read orientations](results/mechanisms/report.md) · [Paired minimap2 and BWA-MEM analysis](results/realign/report.md) · [Torrent Suite motif comparison](results/mechanisms/vendor.md) · [HG001 run audit](results/unrelated/report.md)
 
 ## The question, on one homopolymer
 
