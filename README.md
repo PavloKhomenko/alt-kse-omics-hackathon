@@ -33,6 +33,29 @@ Chip, specimen type and coverage co-vary, so the analysis uses separate backgrou
 of the difference open. The unrelated blood cohort provides a cross-sample comparison. Origin assessment
 would require verified normal material from the tumor donor.
 
+## Progress
+
+| Line of evidence | Sequencing noise | Germline variant | Somatic variant | Implemented |
+|---|---|---|---|:---:|
+| **Variant allele fraction (VAF)** | Variable; can be high | Typically ~50% or ~100% | Variable, often intermediate or low | ✅ |
+| **Cohort background** | Similar VAF across many samples | Distinct genotype clusters | Elevated VAF in one or several tumors | ✅ |
+| **Strand bias** | Frequently present | Usually balanced | Usually balanced | ✅ |
+| **Read-based phasing** | Often occurs on both haplotypes | Associated with one haplotype if heterozygous | Typically associated with one haplotype | ☐ |
+| **Unrelated healthy samples** | Frequently observed | May occur depending on population frequency | Generally absent above technical background | ✅ |
+| **gnomAD frequency** | Usually absent | Potentially present | Usually absent or rare | ✅ |
+| **Cancer mutation databases** | Occasionally reported as artefacts | May be reported | Potentially recurrent in the same cancer type | ☐ |
+| **Technical replicate concordance** | Variable; systematic errors can reproduce | High | High, given sufficient coverage | ✅ |
+| **Homopolymer instability** | More likely at unstable loci | Not inherently associated | Not inherently associated | ✅ |
+| **Allele-specific read quality** | Potentially lower | Generally high | Generally high | ◐ |
+| **Position within read or amplicon** | May concentrate near boundaries | No expected positional bias | No expected positional bias | ◐ |
+| **Sample-wide noise level** | More frequent in noisy samples | Not directly associated | Not directly associated | ✅ |
+| **DeepVariant (CNN)** | Low variant confidence | High alternative genotype probability | May miss low-VAF variants | ☐ |
+| **DeepSomatic (CNN)** | Low somatic confidence | Predicted non-somatic | High somatic confidence | ☐ |
+| **NeuSomatic (CNN)** | Low somatic confidence | Predicted non-somatic | High somatic confidence | ☐ |
+| **ClairS-TO (deep learning)** | Low somatic confidence | Predicted non-somatic | High somatic confidence in tumor-only data | ☐ |
+| **Strelka2 (statistical model + Random Forest)** | Low variant confidence | High germline confidence | High somatic confidence | ☐ |
+| **Torrent Variant Caller (Ion Torrent-specific)** | Low variant confidence | Supported in germline mode | Supported in somatic mode | ☐ |
+| **Variant caller concordance** | Potential disagreement or shared systematic errors | Greater agreement expected | Greater agreement expected | ☐ |
 ## Pipeline
 
 ```mermaid
