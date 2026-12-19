@@ -82,7 +82,7 @@ flowchart TD
 
     LC --> CS[cohort_stats.py<br/>site QC + background per group]
     CS --> STAB[(hp_cohort_stats.tsv<br/>hp_sample_alleles.tsv)]
-    CS --> HOT[(homopolymer_hotspots.bed<br/>ranked, organisers' format)]
+    CS --> HOT[(homopolymer_hotspots_strict.bed<br/>organisers' 6-column format<br/>+ homopolymer_hotspots.bed with stats)]
 
     LC --> SB[strand_bias_test.py<br/>Fisher: variant split vs coverage split]
     SB --> SBT[(hp_strand_bias.tsv)]
@@ -104,7 +104,7 @@ flowchart TD
 | Task part | Answered by |
 |---|---|
 | Warm-up: homopolymers ≥ 4, ranked by length | `warmup_homopolymers.tsv` |
-| Main 1: how consistently each homopolymer is read, per sample and across the cohort | `hp_length_counts.tsv`, `hp_cohort_stats.tsv`, `homopolymer_hotspots.bed` |
+| Main 1: how consistently each homopolymer is read, per sample and across the cohort | `hp_length_counts.tsv`, `hp_cohort_stats.tsv`, `homopolymer_hotspots_strict.bed` (submission format), `homopolymer_hotspots.bed` (same ranking + stats) |
 | Main 2: noise vs germline vs somatic | `hp_variant_classification.tsv` (every allele, with gnomAD), `hp_strand_bias.tsv`, `hp_somatic_candidates.tsv` (tumor outliers with evidence) |
 | Bonus: ML on sequence context | not started |
 
@@ -192,7 +192,10 @@ Generated reports are in `results/strand_bias_report.md` and `results/somatic_ca
 - `scripts/cohort_stats.py` → `results/hp_site_qc.tsv` (per homopolymer: usable/excluded, reasons, flags),
   `results/hp_cohort_stats.tsv` (site × group × allele: median/IQR allele fraction, per strand, instability),
   `results/hp_sample_alleles.tsv` (each sample's non-reference alleles against its group's background),
-  `results/homopolymer_hotspots.bed` (ranked region list in the organisers' bedDetail format). Tumor and blood are separate backgrounds.
+  `results/homopolymer_hotspots_strict.bed` (**submission file**: exactly the 6 columns of `Homopolymer_Hotspots_Example.bed`,
+  one line per non-reference length allele, ranked by tumor instability, excluded sites last),
+  `results/homopolymer_hotspots.bed` (same ranking, plus the reference-length line and 11 cohort-statistics columns,
+  with a `#` header). Tumor and blood are separate backgrounds.
 - `scripts/strand_bias_test.py` → `results/hp_strand_bias.tsv` (sample × homopolymer × alt length: per-strand counts,
   Fisher p/q, fold, status `balanced` / `strand_biased` / `untestable`), `results/hp_strand_bias_cohort.tsv`
   (homopolymer × alt length × group), `results/strand_bias_report.md` (generated summary).

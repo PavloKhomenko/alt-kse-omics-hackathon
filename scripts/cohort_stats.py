@@ -1,4 +1,5 @@
-"""Cohort homopolymer statistics -> results/hp_site_qc.tsv, hp_cohort_stats.tsv, hp_sample_alleles.tsv, homopolymer_hotspots.bed
+"""Cohort homopolymer statistics -> results/hp_site_qc.tsv, hp_cohort_stats.tsv, hp_sample_alleles.tsv, homopolymer_hotspots.bed,
+homopolymer_hotspots_strict.bed
 
 Usage: python scripts/cohort_stats.py
 
@@ -41,6 +42,16 @@ def ref_obs_anchor(base, ref_length, length, anchor):
     return f'REF={base * ref_length};OBS={base * length};ANCHOR={anchor}'
 
 
+STRICT_COLS = ['chrom', 'start', 'end', 'name', 'detail', 'amplicon']
+
+
+def strict_bed(b):
+    """Exact layout of Homopolymer_Hotspots_Example.bed: six columns, only alleles whose length differs from the
+    reference (the example lists OBS= T, TT, TTTT, TTTTT for REF=TTT but not TTT itself), ranking kept."""
+    run = b.detail.str.extract(r'^REF=([ACGT]*);OBS=([ACGT]*);ANCHOR=')
+    return b.loc[run[0] != run[1], STRICT_COLS]
+
+
 def selfcheck():
     assert site_status(True, 4, 1.0, 1.0, 0.5, 0.0, -2) == ('excluded', 'primer_edge', '')
     assert site_status(False, 14, 1.0, 1.0, 0.02, 0.0, 20) == ('excluded', 'too_long', 'single_strand')
@@ -53,6 +64,11 @@ def selfcheck():
     assert ref_obs_anchor('A', 7, 6, 'C') == 'REF=AAAAAAA;OBS=AAAAAA;ANCHOR=C'
     assert ref_obs_anchor('T', 3, 4, 'A') == 'REF=TTT;OBS=TTTT;ANCHOR=A'
     assert ref_obs_anchor('T', 3, 0, 'A') == 'REF=TTT;OBS=;ANCHOR=A'
+    toy = pd.DataFrame({'chrom': 'chr7', 'start': 140453131, 'end': 140453134, 'name': 'BRAF_x', 'amplicon': 'A1',
+                        'detail': [ref_obs_anchor('T', 3, n, 'A') for n in (4, 3, 0, 2)], 'extra': 0.5})
+    st = strict_bed(toy)
+    assert list(st.columns) == STRICT_COLS
+    assert list(st.detail) == ['REF=TTT;OBS=TTTT;ANCHOR=A', 'REF=TTT;OBS=;ANCHOR=A', 'REF=TTT;OBS=TT;ANCHOR=A']
 
 
 def chrom_key(c):
@@ -176,6 +192,13 @@ def write_bed(b, path):
         b.to_csv(fh, sep='\t', index=False, header=False, float_format='%.4f')
 
 
+def write_strict_bed(b, path):
+    with open(path, 'w') as fh:
+        fh.write('track name="Homopolymer_Hotspots" description="Panel homopolymer length alleles ranked by tumor '
+                 'instability" type=bedDetail\n')
+        strict_bed(b).to_csv(fh, sep='\t', index=False, header=False)
+
+
 if __name__ == '__main__':
     selfcheck()
     counts, filt, hp, aln = load()
@@ -194,12 +217,13 @@ if __name__ == '__main__':
     stats.to_csv(RES / 'hp_cohort_stats.tsv', sep='\t', index=False, float_format='%.4f')
     alleles.to_csv(RES / 'hp_sample_alleles.tsv', sep='\t', index=False, float_format='%.4f')
     write_bed(bed, RES / 'homopolymer_hotspots.bed')
+    write_strict_bed(bed, RES / 'homopolymer_hotspots_strict.bed')
 
     print(f'sites: {len(qc)}  usable: {(qc.status == "usable").sum()}  excluded: {(qc.status == "excluded").sum()}')
     print(qc.reasons.str.split(';').explode().replace('', np.nan).value_counts().to_string())
     print('flags among usable:')
     print(qc[qc.status == 'usable']['flags'].str.split(';').explode().replace('', np.nan).value_counts().to_string())
-    print(f'\nrows: cohort_stats {len(stats)}, sample_alleles {len(alleles)}, bed {len(bed)}')
+    print(f'\nrows: cohort_stats {len(stats)}, sample_alleles {len(alleles)}, bed {len(bed)}, strict bed {len(strict_bed(bed))}')
     top = stats[(stats.group == 'tumor') & (stats.status == 'usable')].drop_duplicates(SITE).nlargest(10, 'instability')
     print('\nmost unstable usable sites (tumor):')
     print(top[['gene', 'chrom', 'start', 'base', 'ref_length', 'instability']].round(3).to_string(index=False))
