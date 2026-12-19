@@ -8,6 +8,7 @@ dependencies:
   - samtools
   - pysam
   - pandas
+  - scipy
   - matplotlib
   - jupyterlab
   - nbformat

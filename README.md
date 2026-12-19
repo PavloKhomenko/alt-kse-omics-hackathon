@@ -18,6 +18,8 @@ across samples, and classify variants as noise / germline / somatic. Task: `alt_
   `results/hp_sample_alleles.tsv` (each sample's non-reference alleles against its group's background),
   `results/homopolymer_hotspots.bed` (ranked region list in the organisers' bedDetail format). Tumor and blood are separate backgrounds.
 - `notebooks/02_cohort.ipynb` — cohort noise, excluded data and edge cases (amplicon edges, strand bias, long runs, replicates, outliers).
+- `scripts/classify_homopolymer_variants.py` → `results/hp_variant_classification.tsv` and `results/hp_population_annotations.tsv`.
+- `notebooks/03_classification.ipynb` — classification summary, case studies, threshold sensitivity, and a comparison with a beta-binomial noise model.
 - `openspec/` — change proposals and specs (OpenSpec).
 - `work/` — local intermediate files (minimap2 index, BAMs). Not in git.
 
@@ -31,5 +33,36 @@ python scripts/align_samples.py                                      # ~25 min o
 python scripts/alignment_qc.py                                       # ~30 s
 python scripts/count_homopolymer_lengths.py                          # ~2 min, 8 workers
 python scripts/cohort_stats.py                                       # seconds
+python scripts/classify_homopolymer_variants.py                       # uses the saved gnomAD annotations
 jupyter lab notebooks/01_eda.ipynb
 ```
+
+## Variant classification
+
+With an existing environment, use `mamba env update -f environment.yml` to pick up SciPy. The default run reuses
+the checked-in gnomAD lookup table and can run offline. To refresh lookups from the original GRCh37
+[gnomAD genomes v2.1.1 sites VCF](https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/genomes/gnomad.genomes.r2.1.1.sites.vcf.bgz)
+into a separate cache, run:
+
+```bash
+mkdir -p work
+curl -fL -o work/gnomad.genomes.r2.1.1.sites.vcf.bgz.tbi \
+  https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/genomes/gnomad.genomes.r2.1.1.sites.vcf.bgz.tbi
+python scripts/classify_homopolymer_variants.py \
+  --population-cache work/hp_population_annotations.tsv \
+  --gnomad-index work/gnomad.genomes.r2.1.1.sites.vcf.bgz.tbi
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_classification.ipynb
+```
+
+The classification TSV has one row per sample, locus and observed length. The `dp_*`, `alt_*` and `af_*`
+fields record strand evidence. `controls_*`, `median_*` and `q75_*` describe the same-group background after
+holding out the target donor. `tail_*` records exploratory per-strand beta-binomial predictive tails.
+The technical decision is in `noise_assessment` and `noise_reason`. The `label` and `origin_reason` fields
+report the final classification. Population lookup statuses distinguish filtered records, missing records,
+unavailable lookups and alleles outside the shortlist.
+
+The BAM check left tumor–blood pairing unresolved. To supply verified pairs, pass `--pairs` with TSV columns
+`tumor`, `blood` and `evidence`. For separately verified technical replicates, pass `--replicates` with
+`sample`, `replicate_group` and `evidence`. Use the full sample IDs from the input TSV. The notebook reports
+cohort concordance between the methods and a separate synthetic calibration check. Tumor origin labels
+remain candidates when matched-normal evidence is unavailable.
