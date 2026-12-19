@@ -1,0 +1,30 @@
+# sequencing data, reference and indexes — too big for git
+data/
+*.zip
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.sam
+*.fa
+*.fa.gz
+*.fasta
+*.fai
+*.mmi
+*.vcf.gz
+*.tbi
+
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+work/
+*.fai
+.agents
+.claude
+# organisers materials and data — kept locally, not in git
+BioHackathon_ALT_2026/
+*.pdf
