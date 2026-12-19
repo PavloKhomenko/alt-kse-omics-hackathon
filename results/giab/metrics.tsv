@@ -1,0 +1,6 @@
+target	source	n	mae_pp	spearman
+tumor	baseline	421	1.631342043	0.5313878856
+tumor_shared	baseline	287	1.668083624	0.536164383
+external	baseline	287	7.50092576	0.5950675541
+external	tumor	287	7.198070116	0.6206299252
+external	blood	286	6.048729613	0.573255608

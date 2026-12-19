@@ -207,6 +207,51 @@ Generated reports are in `results/strand_bias_report.md` and `results/somatic_ca
 - `openspec/` — change proposals and specs (OpenSpec), one per pipeline step, with design decisions and measured results.
 - `work/` — local intermediate files (minimap2 index, BAMs). Not in git.
 
+## External check with GIAB
+
+The [Ukrainian report](results/giab/report.md) compares one HG002 Ion Proton run
+([SRR1767406](https://www.ebi.ac.uk/ena/browser/view/SRR1767406)) with ALT at shared loci.
+The length baseline uses five amplicon-disjoint folds. The same 287 loci give 1.67 percentage
+points of mean absolute error against ALT tumor medians and 7.50 against HG002.
+This single-run comparison cannot establish the cause of the shift or somatic calling accuracy.
+
+From the repository root with the project environment activated, reproduce the report offline
+using the checked-in aggregates and run the isolated tests.
+
+```bash
+python scripts/giab_eval.py report
+python -m unittest discover -s scripts -p test_giab.py
+```
+
+The [run manifest](results/giab/run.json) records sources, hashes, network bytes, cache size
+at startup and elapsed seconds. The [inventory](results/giab/intervals.tsv) uses zero-based,
+half-open coordinates. Empty measurements are unavailable. The [metrics](results/giab/metrics.tsv)
+separate measured cohort agreement from held-out predictions.
+
+To repeat the optional online pilot, provide the local hg19 FASTA and index from Setup, then run
+`python scripts/giab_pilot.py` followed by `python scripts/giab_eval.py report`. This rewrites
+the pilot summaries in results/giab. Only the public benchmark, indexes and selected BAM ranges
+are requested. Reuse work/giab to resume. Each invocation allows 2 GiB of response bodies and
+30 minutes, with a ten-amplicon probe first. A partial run withholds panel metrics. The original
+pilot used about 196 MB of cached inputs and 168 MB of new ranges. Run the report command
+after interruption to refresh the status.
+
+### Frozen prediction contract
+
+The original pilot used [folds.tsv](results/giab/folds.tsv) with the length baseline alone.
+The following optional
+interface applies only to a new GIAB pilot.
+For a fresh experiment in a separate workspace before collecting external observations,
+run `python scripts/giab_eval.py freeze` with no prior GIAB outputs. Use the resulting fold
+assignments to train only on the other four folds of ALT tumor data, with sequence features
+available before sequencing. Optionally rerun `freeze --predictions path/to/predictions.tsv`
+before the pilot. Required tab-separated columns are `chrom start end amplicon fold model
+features train_amplicons prediction`. Supply one row per usable ALT interval, one model name,
+`sequence_only` for features, comma-separated sorted training amplicon IDs for each fold and
+a fraction in [0,1]. The validator checks declared splits. Actual training requires independent
+provenance review. Keep HG002 out of fitting and tuning. The paired bootstrap resamples whole
+amplicons and estimates model minus baseline MAE on fixed predictions.
+
 ## Setup
 ```bash
 mamba env create -f environment.yml
