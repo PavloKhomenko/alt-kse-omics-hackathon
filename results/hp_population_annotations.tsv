@@ -1,0 +1,9 @@
+chrom	pos	ref	alt_allele	population_status	population_af	population_ac	population_an	population_filter	population_source
+chr10	89720811	C	CA	not_found					gnomAD genomes v2.1.1 (GRCh37)
+chr11	108204717	AT	A	not_found					gnomAD genomes v2.1.1 (GRCh37)
+chr11	108204733	AT	A	filtered	9.59386e-05	3	31270	RF	gnomAD genomes v2.1.1 (GRCh37)
+chr13	28592607	GC	G	not_found					gnomAD genomes v2.1.1 (GRCh37)
+chr2	29443611	TC	T	not_found					gnomAD genomes v2.1.1 (GRCh37)
+chr3	178916780	AC	A	not_found					gnomAD genomes v2.1.1 (GRCh37)
+chr7	116411895	G	GT	not_found					gnomAD genomes v2.1.1 (GRCh37)
+chr9	139390815	T	TG	not_found					gnomAD genomes v2.1.1 (GRCh37)

@@ -69,15 +69,19 @@ flowchart TD
     QCT --> SC
     SC --> SCT[(hp_somatic_candidates.tsv<br/>hp_sample_noise.tsv)]
 
+    STAB --> CL[classify_homopolymer_variants.py<br/>held-out background per strand<br/>+ gnomAD lookup]
+    GN[gnomAD v2.1.1 GRCh37] --> CL
+    CL --> CLT[(hp_variant_classification.tsv<br/>hp_population_annotations.tsv)]
+
     classDef out fill:#eef,stroke:#88a
-    class WT,QCT,LC,STAB,HOT,SBT,SCT out
+    class WT,QCT,LC,STAB,HOT,SBT,SCT,CLT out
 ```
 
 | Task part | Answered by |
 |---|---|
 | Warm-up: homopolymers ≥ 4, ranked by length | `warmup_homopolymers.tsv` |
 | Main 1: how consistently each homopolymer is read, per sample and across the cohort | `hp_length_counts.tsv`, `hp_cohort_stats.tsv`, `homopolymer_hotspots.bed` |
-| Main 2: noise vs germline vs somatic | `hp_strand_bias.tsv`, `hp_somatic_candidates.tsv` |
+| Main 2: noise vs germline vs somatic | `hp_variant_classification.tsv` (every allele, with gnomAD), `hp_strand_bias.tsv`, `hp_somatic_candidates.tsv` (tumor outliers with evidence) |
 | Bonus: ML on sequence context | not started |
 
 ## How a variant is classified
@@ -124,8 +128,14 @@ excluded as too long; 25 more sites are excluded at primer edges or for low dept
   background catches them; 1 (STK11) is untestable because its amplicon is read almost only from one strand.
 - **One noisy sample.** Tumor B340 has 59 outlier calls vs a median of 2, mostly one-sided, insertions as often as
   deletions, in short runs, and the fewest reads: a weak library, not microsatellite instability.
-- **Germline:** no homopolymer variant shows the 0 / 50 / 100% pattern across tumors.
+- **Germline:** no tumor homopolymer variant shows the 0 / 50 / 100% pattern. The classifier finds one likely germline
+  allele in blood: PTEN chr10:89720811 +1 at 52% in VP_4251 (not in gnomAD). The gnomAD lookup confirms the noisiest
+  allele is not a population variant (ATM T×8 −1: one filtered record, AF 0.0001).
 - **Somatic:** 38 tumor outliers → **0 candidates**, 3 low-confidence (all from B340, e.g. VHL T×5 −1 at 14%), 35 noise.
+  The classifier (`hp_variant_classification.tsv`) labels 3 alleles `somatic_candidate`: ALK C×6 −1, PIK3CA C×5 −1
+  and MET T×4 +1, all in B340 at 10–15%. `somatic_candidates.py` marks the same three as noise, because each is also
+  present in at least one blood sample and comes from the noisy sample. Both methods agree that every tumor-specific
+  signal comes from B340; whether to trust any of it is the open call.
   Two outliers failed the replicate check (B355 STK11 13% vs 4.4% in B355_2). No confident somatic homopolymer
   mutation at ≥ 5% allele fraction, consistent with the low mutation burden of prostate cancer and a panel whose
   homopolymers are mostly 4–5-mers.
@@ -134,12 +144,12 @@ Generated reports: `results/strand_bias_report.md`, `results/somatic_candidates_
 
 ## Caveats and open points
 - **No ground truth.** Labels are "behaves like noise / like a real variant", backed by independent checks (replicates,
-  blood, strand, cross-sample pattern). Sensitivity is not measured yet: next step is in-silico spike-ins of known
-  deletions at 5–30%.
+  blood, strand, cross-sample pattern). `03_classification.ipynb` has a synthetic calibration check of the
+  classifier; in-silico spike-ins of known deletions at 5–30% into real reads would measure sensitivity end to end.
 - **No flow signal.** FASTQ keeps only base calls, not the Ion Torrent flow values the vendor caller uses.
 - **Batch effects.** Tumor (likely FFPE tissue) and blood (fresh whole blood) differ in chip and DNA source.
-- **Not done yet:** gnomAD lookup for germline confirmation; ML bonus (predict noise from run length, base, flanking
-  bases, position in amplicon, depth).
+- **Two classifiers disagree on 3 B340 alleles** (see Results). Decide which rule the presentation uses.
+- **Not done yet:** ML bonus (predict noise from run length, base, flanking bases, position in amplicon, depth).
 
 ## Layout
 - `BioHackathon_ALT_2026/` — organisers' data (hg19, FASTQ, BED). Large files are not in git.
@@ -162,6 +172,8 @@ Generated reports: `results/strand_bias_report.md`, `results/somatic_candidates_
 - `scripts/somatic_candidates.py` → `results/hp_somatic_candidates.tsv` (tumor alleles far above the other tumors, with
   every reason for/against a real mutation and a verdict `candidate` / `low_confidence` / `recurrent` / `noise`),
   `results/hp_sample_noise.tsv` (outlier profile per tumor), `results/somatic_candidates_report.md`.
+- `scripts/classify_homopolymer_variants.py` → `results/hp_variant_classification.tsv` and `results/hp_population_annotations.tsv`.
+- `notebooks/03_classification.ipynb` — classification summary, case studies, threshold sensitivity, and a comparison with a beta-binomial noise model.
 - `openspec/` — change proposals and specs (OpenSpec), one per pipeline step, with design decisions and measured results.
 - `work/` — local intermediate files (minimap2 index, BAMs). Not in git.
 
@@ -177,7 +189,38 @@ python scripts/count_homopolymer_lengths.py                          # ~2 min, 8
 python scripts/cohort_stats.py                                       # seconds
 python scripts/strand_bias_test.py                                   # ~45 s, no BAM access
 python scripts/somatic_candidates.py                                 # ~2 s
+python scripts/classify_homopolymer_variants.py                       # uses the saved gnomAD annotations
 jupyter lab notebooks/01_eda.ipynb
 ```
-Every step except alignment runs an assert-based self-check before touching data; the counting, cohort, strand and
-somatic steps write byte-identical outputs on re-run.
+Every step except alignment and classification runs an assert-based self-check before touching data; the counting,
+cohort, strand and somatic steps write byte-identical outputs on re-run.
+
+## Variant classification
+
+With an existing environment, use `mamba env update -f environment.yml` to pick up SciPy. The default run reuses
+the checked-in gnomAD lookup table and can run offline. To refresh lookups from the original GRCh37
+[gnomAD genomes v2.1.1 sites VCF](https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/genomes/gnomad.genomes.r2.1.1.sites.vcf.bgz)
+into a separate cache, run:
+
+```bash
+mkdir -p work
+curl -fL -o work/gnomad.genomes.r2.1.1.sites.vcf.bgz.tbi \
+  https://storage.googleapis.com/gcp-public-data--gnomad/release/2.1.1/vcf/genomes/gnomad.genomes.r2.1.1.sites.vcf.bgz.tbi
+python scripts/classify_homopolymer_variants.py \
+  --population-cache work/hp_population_annotations.tsv \
+  --gnomad-index work/gnomad.genomes.r2.1.1.sites.vcf.bgz.tbi
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_classification.ipynb
+```
+
+The classification TSV has one row per sample, locus and observed length. The `dp_*`, `alt_*` and `af_*`
+fields record strand evidence. `controls_*`, `median_*` and `q75_*` describe the same-group background after
+holding out the target donor. `tail_*` records exploratory per-strand beta-binomial predictive tails.
+The technical decision is in `noise_assessment` and `noise_reason`. The `label` and `origin_reason` fields
+report the final classification. Population lookup statuses distinguish filtered records, missing records,
+unavailable lookups and alleles outside the shortlist.
+
+The BAM check left tumor–blood pairing unresolved. To supply verified pairs, pass `--pairs` with TSV columns
+`tumor`, `blood` and `evidence`. For separately verified technical replicates, pass `--replicates` with
+`sample`, `replicate_group` and `evidence`. Use the full sample IDs from the input TSV. The notebook reports
+cohort concordance between the methods and a separate synthetic calibration check. Tumor origin labels
+remain candidates when matched-normal evidence is unavailable.
