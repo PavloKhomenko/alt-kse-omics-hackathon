@@ -1,0 +1,15 @@
+name: alt-hp
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - minimap2
+  - samtools
+  - pysam
+  - pandas
+  - matplotlib
+  - jupyterlab
+  - nbformat
+  - nbconvert
+  - ipykernel
