@@ -419,3 +419,24 @@ matches a left suffix and right prefix with single-base dot wildcards. Reverse m
 reverse complement of the entire context. Identical patterns count once per orientation. This
 approach borrows the context encoding from [Torrent Suite ErrorMotifs](https://github.com/iontorrent/TS/blob/master/Analysis/VariantCaller/Splice/ErrorMotifs.cpp).
 It skips vendor probability calculations and variant filtering. Match counts have no probability units.
+
+## Predicting recurrence across HG002 runs
+
+The [Ukrainian report](results/recurrence/report.md) compares fixed reference-based rankings on
+19 held-out chromosomes and then on ALT. Run offline from the repository root with the project
+environment. For an older environment run `mamba env update -n alt-hp -f environment.yml`
+first. The checked-in results/motifs tables suffice. No BAM, FASTA or downloads are needed.
+
+```sh
+python scripts/recurrence.py train
+python scripts/recurrence.py transfer
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+Training regenerates the HG002 tables and freeze.json in results/recurrence. Transfer checks the
+input and code hashes, versions, HG002 outputs and deterministic model refit before scoring ALT.
+Run both steps in the same environment. Verifying the published freeze directly requires the exact
+versions listed in [freeze.json](results/recurrence/freeze.json). Platform-dependent numerical
+differences can also change the fitted model hash. The reviewed report describes the published run.
+The two endpoints differ. HG002 measures recurrent instability across technical runs and ALT
+uses median tumor instability. Compare ranks and review yield across these experiments.

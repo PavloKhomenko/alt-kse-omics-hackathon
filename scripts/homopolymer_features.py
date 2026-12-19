@@ -83,6 +83,11 @@ def read_design(path):
         raise ValueError(f"Malformed or duplicate design loci at TSV rows {(raw.index[~valid] + 2).tolist()}")
     raw["crosses_edge"] = raw.crosses_edge.eq("True")
     raw = raw.rename(columns={"length": "ref_length"})
+    return raw.join(flank_features(raw))
+
+
+def flank_features(raw):
+    """Shared reference-context descriptors for validated ten-base flanks."""
     rows = []
     for row in raw.itertuples(index=False):
         counts = Counter(row.left_flank + row.right_flank)
@@ -99,7 +104,7 @@ def read_design(path):
             "same_base_density": counts[row.base] / total,
             "longest_neighbor_run": max(neighboring_runs),
         })
-    return raw.join(pd.DataFrame(rows, columns=BLOCKS["flanks"]))
+    return pd.DataFrame(rows, columns=BLOCKS["flanks"], index=raw.index)
 
 
 def validate_windows(frame):
