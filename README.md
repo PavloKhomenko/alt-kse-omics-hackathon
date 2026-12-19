@@ -233,6 +233,13 @@ use Ridge on the same held-out groups. HG002 was seen during the earlier pilot, 
 [shared-site comparison](results/ml/transfer.tsv) is retrospective. Only sequence-based
 predictions are transferred. HG005 remains unused.
 
+### Short-run outliers
+
+Run `python scripts/unexpected_instability.py` with scikit-learn ≥1.6 for the
+[exploratory ranking experiment](results/unexpected/report.md). It evaluates six unusually
+unstable four-base runs at a fixed review budget and repeats grouped splits for two strategies.
+This experiment leaves the main scorer and GIAB results unchanged.
+
 ### Train and score locally
 
 Use Python 3.12 and the dependencies from environment.yml. Update an existing environment
