@@ -1,0 +1,3 @@
+group	samples	reverse_positive	median_fwd_pp	median_rev_pp	one_strand
+blood	9	7	0.0000	3.6000	0
+tumor	14	14	-0.1358	20.2625	9
