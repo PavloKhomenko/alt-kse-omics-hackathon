@@ -6,12 +6,15 @@ dependencies:
   - python=3.12
   - minimap2
   - samtools
+  - bcftools
   - pysam
   - pandas
   - scipy
   - scikit-learn>=1.6
+  - statsmodels
   - matplotlib
   - jupyterlab
   - nbformat
   - nbconvert
   - ipykernel
+  - adjustText
