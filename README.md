@@ -40,7 +40,7 @@ would require verified normal material from the tumor donor.
 | **Variant allele fraction (VAF)** | Variable; can be high | Typically ~50% or ~100% | Variable, often intermediate or low | ✅ |
 | **Cohort background** | Similar VAF across many samples | Distinct genotype clusters | Elevated VAF in one or several tumors | ✅ |
 | **Strand bias** | Frequently present | Usually balanced | Usually balanced | ✅ |
-| **Read-based phasing** | Often occurs on both haplotypes | Associated with one haplotype if heterozygous | Typically associated with one haplotype | ☐ |
+| **Read-based phasing** | Often occurs on both haplotypes | Associated with one haplotype if heterozygous | Typically associated with one haplotype | ✅ |
 | **Unrelated healthy samples** | Frequently observed | May occur depending on population frequency | Generally absent above technical background | ✅ |
 | **gnomAD frequency** | Usually absent | Potentially present | Usually absent or rare | ✅ |
 | **Cancer mutation databases** | Occasionally reported as artefacts | May be reported | Potentially recurrent in the same cancer type | ✅ |
@@ -99,6 +99,10 @@ flowchart TD
     STAB --> CL[classify_homopolymer_variants.py<br/>held-out background per strand<br/>+ gnomAD lookup]
     GN[gnomAD v2.1.1 GRCh37] --> CL
     CL --> CLT[(hp_variant_classification.tsv<br/>hp_population_annotations.tsv)]
+
+    BAM --> PH[phase_homopolymers.py<br/>het SNPs via bcftools,<br/>reads split by SNP allele,<br/>Fisher + strand-stratified CMH]
+    WT --> PH
+    PH --> PHT[(hp_het_snps.tsv<br/>hp_haplotype_counts.tsv<br/>hp_haplotype_evidence.tsv)]
 
     classDef out fill:#eef,stroke:#88a
     class WT,QCT,LC,STAB,HOT,SBT,SCT,CLT,FCT out
@@ -278,6 +282,12 @@ Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_re
 - `scripts/depth_bootstrap.py` → `results/depth_bootstrap.tsv`, `results/depth_bootstrap_report.md` (thinning tumors
   to blood depth keeps the 2× error gap: the gap is the run, not the depth).
 - `scripts/classify_homopolymer_variants.py` → `results/hp_variant_classification.tsv` and `results/hp_population_annotations.tsv`.
+- `scripts/phase_homopolymers.py` → `results/hp_het_snps.tsv` (every heterozygous SNP call per sample, `selected` / `rejected`
+  with reasons), `results/hp_haplotype_counts.tsv` (sample × homopolymer × SNP × haplotype × strand × observed length → reads),
+  `results/hp_haplotype_evidence.tsv` (sample × homopolymer × SNP × alt length: per-haplotype alt fractions, Fisher and
+  strand-stratified CMH p/q, odds ratio, status `haplotype_specific` / `haplotype_one_strand` / `not_associated` / `untestable`).
+  SNP calls are cached in `work/phasing/snps.vcf.gz`. Add `--gnomad-index work/gnomad.genomes.r2.1.1.sites.vcf.bgz.tbi`
+  (index download: see Variant classification) to record the gnomAD status and AF of each selected SNP (~3 min, network).
 - `notebooks/03_classification.ipynb` — classification summary, case studies, threshold sensitivity, and a comparison with a beta-binomial noise model.
 - `openspec/` — change proposals and specs (OpenSpec), one per pipeline step, with design decisions and measured results.
 - `work/` — local intermediate files (minimap2 index, BAMs). Not in git.
@@ -296,6 +306,7 @@ python scripts/strand_bias_test.py                                   # ~45 s, no
 python scripts/fetch_prostate_catalog.py                             # online, ~1 min; output is committed
 python scripts/two_cohort_rules.py                                   # ~3 s, offline
 python scripts/classify_homopolymer_variants.py                       # uses the saved gnomAD annotations
+python scripts/phase_homopolymers.py                                 # bcftools SNP calls (cached) + read phasing
 jupyter lab notebooks/01_eda.ipynb
 ```
 Every step except alignment and classification runs an assert-based self-check before touching data; the counting,
