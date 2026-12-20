@@ -283,8 +283,11 @@ def finish(ev):
         if m.any():
             ev.loc[m, q] = multipletests(ev.loc[m, p], method='fdr_bh')[1]
     assoc = ev.testable & (ev.hap_qvalue < FDR_Q) & (ev.hap_af_diff >= MIN_AF_DIFF)
-    both = ev.hap_strands_shown == ev.hap_strands_checked
-    ev['status'] = np.select([~ev.testable, assoc & both, assoc], ['untestable', 'haplotype_specific', 'haplotype_one_strand'],
+    # Preserve the original CMH/BH family. Lack of strand coverage cannot
+    # establish either agreement or disagreement between directions.
+    insufficient = ~ev.testable | ev.hap_qvalue.isna() | (assoc & (ev.hap_strands_checked < 2))
+    both = ev.hap_strands_shown == 2
+    ev['status'] = np.select([insufficient, assoc & both, assoc], ['untestable', 'haplotype_specific', 'haplotype_one_strand'],
                              'not_associated')
     return ev
 
@@ -344,6 +347,10 @@ def selfcheck():
     # haplotype difference on the reverse strand only (flow-context artefact): associated, not consistent
     one = pair({('A', '+'): (0, 250), ('A', '-'): (10, 240), ('G', '+'): (0, 250), ('G', '-'): (75, 175)})
     assert one.hap_pvalue.iat[0] < 1e-6 and one.status.iat[0] == 'haplotype_one_strand', one
+    partial = pair({('A', '+'): (0, 250), ('G', '+'): (120, 130)})
+    assert partial.hap_qvalue.iat[0] < FDR_Q and partial.status.iat[0] == 'untestable'
+    sparse = pair({('A', '+'): (0, 250), ('G', '+'): (9, 0), ('A', '-'): (0, 9), ('G', '-'): (250, 0)})
+    assert sparse.hap_qvalue.iat[0] < FDR_Q and sparse.status.iat[0] == 'untestable'
     low = pair({('A', '+'): (5, 5), ('A', '-'): (4, 4), ('G', '+'): (200, 50), ('G', '-'): (200, 50)})
     assert low.status.iat[0] == 'untestable'
 
