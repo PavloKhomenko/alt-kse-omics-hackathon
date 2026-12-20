@@ -114,11 +114,13 @@ def site_qc(counts, depth, hp):
     return q.reset_index()
 
 
-def allele_grid(counts, depth):
+def allele_grid(counts, depth, *, shared_lengths=False):
     """Every eligible sample x site x length seen in its group, with alt reads pooled and per strand (0-filled)."""
     elig = depth[depth.dp >= MIN_READS]
-    lengths = counts[[*SITE, 'group', 'length']].drop_duplicates()
-    g = elig.merge(lengths, on=['group', *SITE])
+    # For between-cohort comparisons distinguish zero ALT at covered sites from no eligible depth.
+    keys = SITE if shared_lengths else ['group', *SITE]
+    lengths = counts[[*keys, 'length']].drop_duplicates()
+    g = elig.merge(lengths, on=keys)
     alt = counts.pivot_table(index=['sample', *SITE, 'length'], columns='strand', values='n', aggfunc='sum', fill_value=0)
     alt = alt.rename(columns={'+': 'alt_f', '-': 'alt_r'}).reset_index()
     g = g.merge(alt, how='left').fillna({'alt_f': 0, 'alt_r': 0})

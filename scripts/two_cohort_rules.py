@@ -66,7 +66,9 @@ def label(group, reasons, n_patients, af_f, af_r):
 
 def cohort_verdict(med_t, med_b, p_cancer):
     """Step 2 verdict for one site x allele."""
-    if np.nanmax([med_t, med_b, 0]) < SYSTEMATIC:
+    if pd.isna(med_t) or pd.isna(med_b):
+        return 'insufficient_coverage'
+    if max(med_t, med_b) < SYSTEMATIC:
         return 'background'
     t, b = med_t >= PRESENT, med_b >= PRESENT
     if t and b:
@@ -77,14 +79,25 @@ def cohort_verdict(med_t, med_b, p_cancer):
 
 
 def robust_z(grid):
-    """Per cohort x site x length: median and scaled MAD over eligible samples (zeros included)."""
-    s = grid.groupby(['group', *KEY]).af.agg(cohort_median='median',
-                                             mad=lambda x: (x - x.median()).abs().median()).reset_index()
-    g = grid.merge(s, on=['group', *KEY])
-    g['robust_sd'] = np.maximum(1.4826 * g.mad, SD_FLOOR)
-    g['z'] = (g.af - g.cohort_median) / g.robust_sd
-    g['excess'] = g.af - g.cohort_median
-    return g.drop(columns='mad')
+    """Leave one sample out within each cohort and allele, including observed zeros."""
+    g = grid.reset_index(drop=True).copy()
+    if g.duplicated(['group', *KEY, 'sample']).any():
+        raise ValueError("Expected one row per sample and allele")
+    af = g.af.to_numpy(dtype=float)
+    median = np.full(len(g), np.nan)
+    sd = np.full(len(g), np.nan)
+    for idx in g.groupby(['group', *KEY]).indices.values():
+        n = len(idx)
+        if n < 2:
+            continue
+        peers = np.broadcast_to(af[idx], (n, n))[~np.eye(n, dtype=bool)].reshape(n, n - 1)
+        median[idx] = np.median(peers, axis=1)
+        mad = np.median(np.abs(peers - median[idx, None]), axis=1)
+        sd[idx] = np.maximum(1.4826 * mad, SD_FLOOR)
+    g['cohort_median'], g['robust_sd'] = median, sd
+    g['excess'] = g.af - median
+    g['z'] = g.excess / sd
+    return g
 
 
 def patient(sample):
@@ -167,8 +180,8 @@ def noise_profile(g, lax, sb):
     return pd.concat(rows, ignore_index=True)
 
 
-def outliers(g, lax, sb, noise, aln, cat, pop, qc):
-    c = g[(g.z >= Z_MIN) & (g.excess >= EXCESS_MIN) & (g.alt >= ALT_MIN)].copy()
+def outliers(g, lax, sb, noise, aln, cat, pop, qc, excess_min=EXCESS_MIN):
+    c = g[(g.z >= Z_MIN) & (g.excess >= excess_min) & (g.alt >= ALT_MIN)].copy()
     c = c.merge(sb[['sample', *KEY, 'status', 'sb_fold']].rename(columns={'status': 'strand_status'}),
                 on=['sample', *KEY], how='left')
     c['n_patients'] = c.groupby(['group', *KEY]).patient.transform('nunique')
@@ -223,7 +236,7 @@ def comparison(g, out, cat, studies):
     s = g[g.site_status == 'usable'].groupby(['group', *KEY]).agg(
         median=('af', 'median'), q25=('af', lambda x: x.quantile(.25)), q75=('af', lambda x: x.quantile(.75)),
         carriers=('af', lambda x: int((x >= CARRIER_AF).sum())), n=('af', 'size'),
-        sd=('robust_sd', 'first')).reset_index()
+        sd=('af', lambda x: max(SD_FLOOR, 1.4826 * (x - x.median()).abs().median()))).reset_index()
     s['detection_limit'] = s['median'] + np.maximum(EXCESS_MIN, Z_MIN * s.sd)
     w = s.drop(columns='sd').pivot_table(index=KEY, columns='group').reset_index()
     w.columns = [f'{b}_{a}' if b else a for a, b in w.columns]
@@ -237,13 +250,15 @@ def comparison(g, out, cat, studies):
     rate = np.maximum(w.catalog_rate_max, floor)
     w['p_cancer'] = [binom.sf(k - 1, n, p) if n > 0 else np.nan for k, n, p in
                      zip(w.tumor_carriers.fillna(0).astype(int), w.tumor_n.fillna(0).astype(int), rate)]
-    w['verdict'] = [cohort_verdict(t, b, p) for t, b, p in zip(w.tumor_median.fillna(0), w.blood_median.fillna(0), w.p_cancer)]
+    w['verdict'] = [cohort_verdict(t, b, p) for t, b, p in zip(w.tumor_median, w.blood_median, w.p_cancer)]
+    w.loc[w.verdict == 'insufficient_coverage', 'p_cancer'] = np.nan
     w['tumor_spread'] = (w.tumor_q75 - w.tumor_q25) / w.tumor_median.where(w.tumor_median > 0)
     w = w.merge(g[[*SITE, 'gene', 'base', 'ref_length']].drop_duplicates(), on=SITE)
     w['delta'] = w.length - w.ref_length
     w['position'] = w.chrom + ':' + (w.start + 1).astype(str)
     w['run'] = w.base + '×' + w.ref_length.astype(str)
-    order = {'possible_cancer': 0, 'machine_tumor_run': 1, 'machine_shared': 2, 'machine_blood_run': 3, 'background': 4}
+    order = {'possible_cancer': 0, 'machine_tumor_run': 1, 'machine_shared': 2,
+             'machine_blood_run': 3, 'background': 4, 'insufficient_coverage': 5}
     w = w.assign(_v=w.verdict.map(order), _c=w.chrom.map(chrom_key)).sort_values(
         ['_v', 'tumor_median', '_c', 'start', 'length'], ascending=[True, False, True, True, True])
     cols = ['gene', *SITE, 'position', 'run', 'base', 'ref_length', 'length', 'delta', 'verdict',
@@ -253,7 +268,7 @@ def comparison(g, out, cat, studies):
     w = w[cols]
     for col in [c for c in cols if c.endswith(('median', 'q25', 'q75', 'spread', 'limit', 'rate_max'))]:
         w[col] = w[col].astype(float).round(4)
-    w['p_cancer'] = w.p_cancer.map(lambda p: f'{p:.2e}')
+    w['p_cancer'] = w.p_cancer.map(lambda p: '' if pd.isna(p) else f'{p:.2e}')
     for col in ['tumor_carriers', 'tumor_n', 'blood_carriers', 'blood_n', 'outliers_tumor', 'outliers_blood',
                 'catalog_patients']:
         w[col] = w[col].astype('Int64')
@@ -267,21 +282,24 @@ def report(out, cmp, noise, studies, cat):
          '29 whole blood samples from unrelated women without blood cancer (run P897M). The cohorts are never pooled.', '',
          '## Rules', '',
          f'**Step 1, inside each cohort (sample × allele).** Outlier = robust z ≥ {Z_MIN:g} against the other samples of '
-         f'the same cohort (≥ {MIN_READS} reads), ≥ {EXCESS_MIN:.0%} above the cohort median, ≥ {ALT_MIN} alt reads. '
+         f'the same cohort (≥ {MIN_READS} reads), ≥ {100 * EXCESS_MIN:g} percentage points above the cohort median, ≥ {ALT_MIN} alt reads. '
          f'Vetoes (→ `noise`): {", ".join(HARD)}. Outlier in > {MAX_PATIENTS} patients of the cohort → `recurrent` '
          f'(judged in step 2). Otherwise by allele fraction on both strands: {HET[0]:.0%}–{HET[1]:.0%} or ≥ {HOM:.0%} → '
          '`germline_or_clonal` (tumor; no matched normal to tell them apart) / `germline_like` (blood); lower → '
          '`somatic_candidate` (tumor) / `blood_low_vaf` (blood: noise or clonal blood cells). Confidence is `low` when '
          f'any of {", ".join(SOFT)} applies.', '',
          f'**Step 2, between cohorts (site × allele).** Systematic = cohort median ≥ {SYSTEMATIC:.0%}; a cohort carries '
-         f'it when its median ≥ {PRESENT:.1%}. Systematic in both → `machine_shared` (also in women without prostate '
-         'cancer, on another run). Tumor only (blood below that, or not measured) → compare with public prostate cancers: a sample carries the allele at '
+         f'it when its median ≥ {PRESENT:.1%}. Both above the presence threshold, at least one systematic → `machine_shared` (also in women without prostate '
+         'cancer, on another run). Missing either cohort → `insufficient_coverage`. Tumor only (blood measured below threshold) → compare with public prostate cancers: a sample carries the allele at '
          f'af ≥ {CARRIER_AF:.0%}; binomial p of that many carriers among our tumors at the highest rate seen in any '
          f'prostate study. p < {P_CANCER:g} → `machine_tumor_run`, else `possible_cancer`. Blood only → '
          '`machine_blood_run`.', '',
          f'Prostate catalogue: {len(studies)} cBioPortal studies, {n_cat} sequenced tumors (studies overlap), Illumina; '
          f'{int(cat.pure.sum())} homopolymer length changes at panel sites. The most frequent one is in '
-         f'{cat[cat.pure].groupby(KEY).patient.nunique().max()} patients, i.e. under 1% of prostate cancers.', '',
+         f'{cat[cat.pure].groupby(KEY).patient.nunique().max()} distinct patients.', '',
+         f'The rate floor is 1/{studies.sequenced_samples.max()}. Coverage and platform differences limit '
+         'interpretation. The binomial tail measures compatibility with an assumed carrier rate. '
+         'It does not estimate cancer probability. [Validation](cohort_validation.md).', '',
          '## Step 1 labels', '',
          md_table(out.assign(c=out.confidence.replace('', '-')).groupby(['group', 'label', 'c']).size()
                   .rename('rows').reset_index().rename(columns={'c': 'confidence'})), '',
@@ -304,20 +322,25 @@ def report(out, cmp, noise, studies, cat):
     L += ['### machine_shared, top 10 by tumor median', '', md_table(x[ccols]), '']
     hot = cmp[cmp.catalog_patients >= 2].sort_values('catalog_patients', ascending=False)
     L += ['## Known prostate cancer homopolymer frameshifts: can we see them?', '',
-          'Detection limit = the allele fraction a single tumor must exceed to become a step-1 outlier at that site.', '',
+          'Detection limit is a full-cohort AF reference. Individual calls use leave-one-out median and MAD plus ≥10 alternate reads.', '',
           md_table(hot[['gene', 'position', 'run', 'delta', 'catalog_protein', 'catalog_patients', 'tumor_median',
                         'tumor_detection_limit', 'outliers_tumor', 'verdict']]), '']
     return '\n'.join(L)
 
 
+def screen_grid(counts, filt, qc):
+    g = allele_grid(counts, depth_table(filt), shared_lengths=True)
+    g = g.merge(qc[[*SITE, 'gene', 'base', 'ref_length', 'status', 'flags']].rename(
+        columns={'status': 'site_status', 'flags': 'site_flags'}), on=SITE)
+    g = robust_z(g[g.length != g.ref_length])
+    g['patient'] = patient(g['sample'])
+    return g
+
+
 if __name__ == '__main__':
     selfcheck()
     counts, filt, qc, sb, aln, cat, studies, pop = load()
-    g = robust_z(allele_grid(counts, depth_table(filt)))
-    g = g.merge(qc[[*SITE, 'gene', 'base', 'ref_length', 'status', 'flags']].rename(
-        columns={'status': 'site_status', 'flags': 'site_flags'}), on=SITE)
-    g = g[g.length != g.ref_length]
-    g['patient'] = patient(g['sample'])
+    g = screen_grid(counts, filt, qc)
     lax = (g.z >= LAX_Z) & (g.excess >= LAX_EXCESS)
 
     noise = noise_profile(g, lax, sb)

@@ -139,14 +139,16 @@ flowchart TD
 Confidence is `low` when the strands are untestable, the sample is noisy in its own cohort, or a site or sample QC flag
 is set.
 
-**Step 2, between cohorts (one allele, all samples).** All tumors are the same cancer type, so an allele present in
-most tumors could in principle be a recurrent prostate cancer mutation. It is called machine error when it is also in
-blood (other people, no prostate cancer, other run), or when far more of our tumors carry it than any study of ~4,900
-public prostate cancers sequenced on Illumina would allow (binomial test at the highest rate seen in any one study).
+**Step 2, between cohorts (one allele, all samples).** A covered sample contributes zero when
+the allele is absent. Missing eligible coverage in either cohort leaves the comparison unresolved.
+The catalogue test uses a binomial tail at the highest observed study rate with a floor of 1/2069.
+The studies overlap and coverage varies. This heuristic cannot establish the origin of a variant.
 
 ```mermaid
 flowchart TD
-    A[Allele, cohort medians] --> SYS{Median ≥ 1%<br/>in either cohort?}
+    A[Allele] --> C{Both cohorts covered?}
+    C -- no --> IC[insufficient_coverage]
+    C -- yes --> SYS{Median ≥ 1%<br/>in either cohort?}
     SYS -- no --> BG[background]
     SYS -- yes --> BOTH{Blood median ≥ 0.5%<br/>and tumor median ≥ 0.5%?}
     BOTH -- yes --> MS[machine_shared]
@@ -164,29 +166,16 @@ is just as one-sided as its coverage.
 
 ### In plain words
 
-1. **Almost every homopolymer length difference is the machine.** The same spots carry the same errors at
-   similar levels in tumors and in blood. Blood comes from women without prostate cancer, sequenced on another
-   run, so an error seen in both cannot be prostate cancer: 494 alleles (`machine_shared`), led by ATM T×8,
-   PDGFRA G×4 and TP53 G×4. Blood has ~2× the error of tumors at almost every spot. That comes from the run,
-   not from its lower read depth: cutting tumors down to blood depth keeps their error at 2% vs 3.8%
-   (`depth_bootstrap_report.md`).
-2. **Four errors appear only in tumors, and they are still the machine.** RB1 T×5 ±1, APC A×4 −1 and KRAS
-   T×4 −1 are in 19–28 of our 38 tumors. In ~4,900 public prostate cancers sequenced on Illumina, none of these
-   changes appears. A real cancer mutation cannot be that common in our tumors and absent from 4,900 others
-   (p < 1e-50).
-3. **No convincing cancer mutation.** All 8 tumor alleles above the other tumors are in one sample, B340, which
-   is noisy everywhere (59 odd spots vs 2 in a typical tumor), so all 8 are low confidence. The blood cohort has
-   its own noisy sample, VP_3434.
-4. **One possible inherited variant, in blood.** In VP_4251, 52% of reads (271/522, 48% and 54% per strand)
-   carry PTEN A×6 → A×7, against ~3% in the other blood samples. Half the reads is what one changed copy from
-   birth gives. The change breaks the PTEN protein (N323Kfs*2) and is seen in 8 public prostate cancers. A
-   heritable broken PTEN copy would be clinically significant (PTEN hamartoma tumor syndrome), but this is one
-   sample without a repeat and with no gnomAD record. It needs confirmation by another method on a new sample;
-   we report it to the mentor rather than draw conclusions.
-5. **Limit of the method.** Real prostate homopolymer frameshifts exist but are rare: the most common, APC A×6
-   +1, is in 34 of ~4,900 patients (< 1%). At such spots the machine already misreads 2–9% of reads, so a real
-   mutation must reach about 10% of reads to stand out (5% at clean spots). "No cancer mutation found" means
-   none strong enough to rise above the machine noise. Detection limits per spot are in `two_cohort_report.md`.
+1. **Shared background.** 494 alleles show elevated fractions in both cohorts, including ATM T×8,
+   PDGFRA G×4 and TP53 G×4. Run, tissue and donor differences are confounded.
+2. **Coverage matters.** APC A×4 −1 and KRAS T×4 −1 meet the tumor-run heuristic. Seven alleles
+   lack eligible coverage in one cohort, including RB1 T×5 ±1 at chr13:48953707.
+3. **Eight low-confidence tumor candidates** occur in one noisy sample. Three agree with the
+   primary classifier. Both methods use the same underlying reads.
+4. **One germline-like PTEN insertion** in VP_4251 has 271/522 reads and similar support on both
+   strands. Its origin remains unconfirmed.
+5. **Threshold sensitivity.** Changing the excess threshold from 4 to 8 percentage points yields
+   10 to 3 candidates. See the [validation report](results/cohort_validation.md).
 
 **Where the panel is least stable** (tumor, median share of reads not at the reference length, usable sites):
 
@@ -216,29 +205,20 @@ unavailable. The compared ATM T×8 interval has measurable instability and a str
 - **Blood PTEN.** The VP_4251 insertion has 52% pooled support with similar fractions on both strands,
   consistent with the `likely_germline` label. Independent confirmation and another tissue from the
   donor would help establish origin. An absent exact gnomAD record leaves its frequency unknown.
-- **Tumor B340.** This sample has 59 outlier calls in the separate QC summary, compared with a tumor
+- **Tumor B340.** This sample has 61 lax outlier calls in the separate QC summary, compared with a tumor
   median of 2. The saved classifier identifies ALK C×6 −1, PIK3CA C×5 −1 and MET T×4 +1 as
   `somatic_candidate` with pooled support of 10–15%. The two-cohort rules agree: all 8 tumor
   `somatic_candidate` calls (ALK, VHL, 2× PIK3CA, 2× FGFR3, MET, RB1; 7–16%) are in B340, all with
   `low` confidence because B340 is the noisy sample of the tumor cohort. The blood cohort has its own
-  noisy sample, VP_3434 (48 outliers, cohort median 6).
+  noisy sample, VP_3434 (49 lax outliers, cohort median 7).
   VP_3434 ranks 1st, 3rd and 1st in adequately covered blood for the three exact alleles. The shared index
   `018` and the ranks are descriptive. Sample identity, contamination and a shared run require
   independent evidence. NOTCH1 in B340 remains `uncertain` given strand disagreement and the distinct
   evidence assessments. PIK3CA passes a 5-point margin and becomes uncertain at 6 points.
-- **Cancer or machine?** No recurrent tumor allele looks like prostate cancer. 494 alleles are
-  systematic in both cohorts (`machine_shared`, e.g. ATM T×8 −1, PDGFRA G×4 −1, TP53 G×4 −1); 4 are
-  systematic in tumors only (RB1 T×5 ±1, APC A×4 −1, KRAS T×4 −1) but carried by 19–28 tumors, while no
-  homopolymer indel at these sites appears in the public prostate cohorts (`machine_tumor_run`, p < 1e-50).
-  None is `possible_cancer`. The most frequent real prostate homopolymer frameshift, APC A×6 +1 (T1556Nfs*3),
-  is in 34 of ~4,900 public tumors (< 1%); at that allele our tumors already carry 3.8% machine noise, so a
-  real one must exceed ~10% to be seen. B340 shows it at 10.6%, but on one strand (30% forward, 4% reverse),
-  so it is called noise. Detection limits for all known prostate frameshifts are in
-  `results/two_cohort_report.md`.
-- **Blood PTEN is a known cancer frameshift.** The VP_4251 PTEN A×6 +1 (N323Kfs*2) is reported in 8 public
-  prostate cancers. At 52% on both strands in the blood of a woman without blood cancer, it would be a
-  germline truncating PTEN variant if real. That would be clinically significant, so it needs independent
-  confirmation (another method or another sample from the donor) before any conclusion.
+- **Catalogue context.** APC A×6 +1 (T1556Nfs*3) occurs in 34 distinct catalogue patients.
+  B340 shows 10.6% pooled support with a strong strand imbalance, triggering the noise veto.
+  The VP_4251 PTEN insertion (N323Kfs*2) occurs in six distinct catalogue patients.
+  Catalogue matches alone cannot determine the origin of an individual observation.
 - **Sample relationships.** B351 and B355 have similar profiles within each named comparison.
   The secondary tumor screen also uses name-based grouping for its replicate checks. These are descriptive
   comparisons with unresolved identity. Technical reproducibility requires verified same-material repeats.
@@ -249,6 +229,8 @@ what the reads support. Clinical interpretation would require verified matched n
 confirmation. gnomAD lookups distinguish records that are filtered, missing, unavailable or outside the
 lookup shortlist. Those categories supply no reliable frequency. The synthetic check calibrates an
 individual strand model on known counts. The cohort comparison reports agreement between methods.
+
+Run `python scripts/validate_cohorts.py` after `python scripts/two_cohort_rules.py` to refresh the threshold, agreement and null tables.
 
 Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_report.md` and `results/depth_bootstrap_report.md`.
 
