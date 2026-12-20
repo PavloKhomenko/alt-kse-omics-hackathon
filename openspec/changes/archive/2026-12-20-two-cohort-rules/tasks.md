@@ -14,4 +14,4 @@
 
 - [x] 3.1 Remove `somatic_candidates.py`, its outputs and the unarchived `somatic-candidates` change.
 - [x] 3.2 README: pipeline, rules diagrams, results, layout, setup, progress table.
-- [ ] 3.3 Team review, then archive.
+- [x] 3.3 Team review, then archive.

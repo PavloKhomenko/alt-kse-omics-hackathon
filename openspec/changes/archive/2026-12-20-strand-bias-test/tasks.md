@@ -17,4 +17,4 @@
 - [x] 3.2 Spot-check suspicious sites against `hp_read_filter.tsv` (PDGFRA/KDR/TP53 G×4, ATM T×8) and record in `design.md`
 - [x] 3.3 Re-run and confirm byte-identical outputs
 - [x] 3.4 Add `scipy` to `environment.yml`; update `README.md` with the command and outputs
-- [ ] 3.5 Team review, then archive the change and copy the spec to `openspec/specs/homopolymer-strand-bias/`
+- [x] 3.5 Team review, then archive the change and copy the spec to `openspec/specs/homopolymer-strand-bias/`

@@ -1,4 +1,11 @@
-## ADDED Requirements
+# two-cohort-rules Specification
+
+## Purpose
+
+Judge homopolymer length alleles inside the tumor and blood cohorts separately, then compare the cohorts and public
+prostate cancer data to tell recurrent machine error from possible cancer mutations.
+
+## Requirements
 
 ### Requirement: Cohorts are judged separately
 The step SHALL compute outliers, noisy samples and backgrounds for tumor and blood separately, and SHALL NOT use blood to veto or support a single tumor allele.
@@ -20,3 +27,7 @@ For every non-reference allele at a usable site the step SHALL report both cohor
 
 ### Requirement: Offline and reproducible
 `two_cohort_rules.py` SHALL run offline from committed tables, run assert-based self-checks first, and write byte-identical outputs on re-run. Only `fetch_prostate_catalog.py` uses the network, and it SHALL send only gene names.
+
+#### Scenario: Offline re-run
+- **WHEN** `two_cohort_rules.py` is run twice on the same committed tables without network access
+- **THEN** its self-checks pass first and both runs write byte-identical outputs
