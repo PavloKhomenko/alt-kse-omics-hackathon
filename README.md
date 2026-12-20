@@ -4,6 +4,12 @@
 homopolymer in a 210-amplicon cancer panel, measure how stable each one is across samples, and assess which length variants are compatible with **sequencing noise**, **germline variation** or **somatic variation**.
 Task: `alt_task.pdf`.
 
+> **Start here: [final_results/](final_results/README.md).**
+>
+> It holds the results that answer the task: warm-up, cohort stability (including the BED submission file) and the noise / germline / somatic calls of every method side by side, with a guide on how to read each file. It is rebuilt with `python scripts/build_final_results.py`.
+>
+> `results/` holds every raw output and the exploratory analyses.
+
 [One-minute presentation](docs/branch-explainer.html#tell) · [Interactive findings](docs/branch-explainer.html) · [Glossary](docs/glossary.html) (Ukrainian). Download the HTML files and open them in a browser.
 
 [Research roadmap and next decisions (Українською)](docs/roadmap.md) · [Research sources](docs/research-sources.md)

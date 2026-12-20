@@ -1,0 +1,17 @@
+group	sample	gene	position	run	delta	label	confidence	af	clinvar_records_at_run	clinvar_id	spdi	title	germline_classification	review_status	conditions	somatic_oncogenicity
+blood	IonXpress_018-VP_3434_HS_v2	PTEN	chr10:89685271	T×5	-1	blood_low_vaf	low	0.1121	17	1778529	NC_000010.11:87925513:TTTTT:TTTT	NM_000314.8(PTEN):c.170del (p.Leu57fs)	Pathogenic	criteria provided, multiple submitters, no conflicts	PTEN hamartoma tumor syndrome; Hereditary cancer-predisposing syndrome; Cowden syndrome 1	
+blood	IonXpress_004-VP_3143_HS_v2	PTEN	chr10:89717770	A×6	1	blood_low_vaf	high	0.1784	19	1761635	NC_000010.11:87958012:AAAAAA:AAAAAAA	NM_000314.8(PTEN):c.800dup (p.Asp268fs)	Pathogenic	criteria provided, multiple submitters, no conflicts	not provided; Hereditary cancer-predisposing syndrome; Cowden syndrome 1; PTEN hamartoma tumor syndrome	Likely oncogenic
+blood	IonXpress_001-VP_4251_HS_v2	PTEN	chr10:89720812	A×6	1	germline_like	high	0.5192	20	156511	NC_000010.11:87961054:AAAAAA:AAAAAAA	NM_000314.8(PTEN):c.968dup (p.Asn323fs)	Pathogenic/Likely pathogenic	criteria provided, multiple submitters, no conflicts	Autosomal dominant PTEN-related disorders; Hereditary cancer-predisposing syndrome; not provided; Cowden syndrome 1; PTEN hamartoma tumor syndrome	Likely oncogenic
+blood	IonXpress_042-VP_3774_HS_v2	ATM	chr11:108204718	T×8	1	blood_low_vaf	high	0.152	1	553639	NC_000011.10:108333990:TTTTTTTT:TTTTTTTTT	NM_000051.4(ATM):c.8010+30dup	Benign	criteria provided, multiple submitters, no conflicts	not specified; not provided; Hereditary breast and ovarian cancer syndrome	
+blood	IonXpress_024-VP_3442_HS_v2	FLT3	chr13:28592608	C×4	-1	blood_low_vaf	low	0.2145	1			no matching record				
+tumor	IonXpress_018-B340	RB1	chr13:48942663	T×4	-1	somatic_candidate	low	0.0732	8	859870	NC_000013.11:48368526:TTTT:TTT	NM_000321.3(RB1):c.1053del (p.Phe351fs)	Pathogenic	criteria provided, single submitter	Retinoblastoma	
+tumor	IonXpress_018-B340	ALK	chr2:29443612	C×6	-1	somatic_candidate	low	0.1547	23	4746952	NC_000002.12:29220745:CCCCCC:CCCCC	NM_004304.5(ALK):c.3605del (p.Gly1202fs)	Uncertain significance	criteria provided, single submitter	Neuroblastoma, susceptibility to, 3	
+blood	IonXpress_018-VP_3434_HS_v2	ALK	chr2:29443612	C×6	-1	blood_low_vaf	low	0.1154	23	4746952	NC_000002.12:29220745:CCCCCC:CCCCC	NM_004304.5(ALK):c.3605del (p.Gly1202fs)	Uncertain significance	criteria provided, single submitter	Neuroblastoma, susceptibility to, 3	
+tumor	IonXpress_018-B340	VHL	chr3:10191456	T×5	-1	somatic_candidate	low	0.1416	10			no matching record				
+tumor	IonXpress_018-B340	PIK3CA	chr3:178916781	C×5	-1	somatic_candidate	low	0.0968	3			no matching record				
+tumor	IonXpress_018-B340	PIK3CA	chr3:178916857	T×6	-1	somatic_candidate	low	0.126	1			no matching record				
+tumor	IonXpress_018-B340	FGFR3	chr4:1803482	G×4	1	somatic_candidate	low	0.0653	3			no matching record				
+tumor	IonXpress_018-B340	FGFR3	chr4:1803492	G×5	1	somatic_candidate	low	0.1203	1			no matching record				
+blood	IonXpress_018-VP_3434_HS_v2	EGFR	chr7:55241605	C×7	-1	blood_low_vaf	low	0.3581	17	1046363	NC_000007.14:55173911:CCCCCCC:CCCCCC	NM_005228.5(EGFR):c.2062-3del	Conflicting classifications of pathogenicity	criteria provided, conflicting classifications	EGFR-related lung cancer; Malignant neoplasm of lung; Hereditary cancer-predisposing syndrome	
+tumor	IonXpress_018-B340	MET	chr7:116411896	T×4	1	somatic_candidate	low	0.1129	2			no matching record				
+blood	IonXpress_018-VP_3434_HS_v2	GNAQ	chr9:80409491	C×5	-1	blood_low_vaf	low	0.1772	0			no matching record				
