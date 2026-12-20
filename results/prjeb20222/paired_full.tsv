@@ -1,0 +1,2 @@
+chrom	start	gene	marker_pos1	ref	alt	paired_n	forward_median_pp	forward_positive	reverse_median_pp	reverse_positive
+chr10	43613771	RET	43613843	G	T	0				

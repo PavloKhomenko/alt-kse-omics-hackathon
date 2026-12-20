@@ -203,7 +203,7 @@ def report(phases, gate):
             f"[Покриття]({stage}_transfer_coverage.tsv)",
             "",
             (f"Із {len(directional)} локусів ALT із сильною асиметрією оцінено {eligible}. "
-             f"Поріг відтворення пройшли {replicated}. " if eligible else
+             f"Кількість відтворених локусів — {replicated}. " if eligible else
              "Для оцінки відтворення бракує зразків. ") + f"[Напрямок делецій]({stage}_directional.tsv)",
             "",
             "| Локус | Придатні зразки | ALT кров, Δ | ALT пухлини, Δ | PRJEB20222, Δ | Результат |",
@@ -221,8 +221,8 @@ def report(phases, gate):
         lines.extend([
             "",
             f'Фіксовані оцінки є для {combined["frozen_loci"]} локусів ALT, з яких '
-            f'{combined["covered_loci"]} мають покриття. До порівняння придатні '
-            f'{combined["eligible_loci"]} локусів, позитивних — {combined["positives"]}. '
+            f'{combined["covered_loci"]} мають покриття. Кількість придатних локусів — '
+            f'{combined["eligible_loci"]}, позитивних — {combined["positives"]}. '
             f'[Локуси рейтингу]({stage}_ranking_loci.tsv)',
             "",
         ])

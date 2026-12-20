@@ -7,5 +7,5 @@
 - [x] 2.2 Assess nine-site phasing and paired RET fractions.
 
 ## 3. Verification
-- [ ] 3.1 Run pilot and gated expansion, document results and limitations in Ukrainian.
-- [ ] 3.2 Run regression tests, validate change and link findings in presentation.
+- [x] 3.1 Run pilot and gated expansion, document results and limitations in Ukrainian.
+- [x] 3.2 Run regression tests, validate change and link findings in presentation.

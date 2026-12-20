@@ -8,6 +8,8 @@ Task: `alt_task.pdf`.
 
 [Research roadmap and next decisions (Українською)](docs/roadmap.md) · [Research sources](docs/research-sources.md)
 
+[External Ion PGM panel evaluation (PRJEB20222)](results/prjeb20222/report.md) · [Reproduction steps](results/prjeb20222/reproduce.md)
+
 [Six noisy G4 sites and their read orientations](results/mechanisms/report.md) · [Paired minimap2 and BWA-MEM analysis](results/realign/report.md) · [Torrent Suite motif comparison](results/mechanisms/vendor.md) · [HG001 run audit](results/unrelated/report.md)
 
 ## The question, on one homopolymer

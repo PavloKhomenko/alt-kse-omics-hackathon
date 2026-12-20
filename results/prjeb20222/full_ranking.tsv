@@ -1,0 +1,3 @@
+strategy	frozen_loci	covered_loci	eligible_loci	positives	budget	hits_at_20
+combined	295	264	242	6	20	2.0
+base_rate	295	264	242	6	20	1.702127659574468
