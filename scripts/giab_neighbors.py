@@ -97,7 +97,7 @@ def calls(reads, args):
     return result
 
 
-def analyze(job):
+def analyze(job, collect=None):
     donor, run, header, chunks, sites, catalog_map = job
     rows, inventory = [], []
     assigned = set()
@@ -160,6 +160,8 @@ def analyze(job):
                         x = np.array([target[i][0] for i in valid])
                         y = np.array([neighbor[i][0] for i in valid])
                         scores = np.array([target[i][1] for i in valid])
+                        if collect and rank == 1 and len(valid) >= 25 and key['length'] == 4:
+                            collect(key, args, catalog_map[chrom, p][1], reads, valid, x, y, scores)
                         rows.append(key | dict(neighbor=p, rank=rank, shared=len(shared),
                                                neighbor_length=len_run(catalog_map[chrom, p][1]))
                                     | compare(x, y, scores))
@@ -171,7 +173,7 @@ def len_run(args):
     return args[1]-args[0]
 
 
-def main():
+def jobs_for_runs():
     son, father, plans = counts.inputs()
     jobs = []
     with pysam.FastaFile(str(pilot.FASTA)) as fa:
@@ -180,6 +182,11 @@ def main():
             for run, (header, chunks) in plans.items():
                 if (run in hg003.RUNS) == (donor == 'HG003'):
                     jobs.append((donor, run, header, chunks, sites, mapping))
+    return jobs
+
+
+def main():
+    jobs = jobs_for_runs()
     with ProcessPoolExecutor(4) as pool:
         inventory, pairs = zip(*pool.map(analyze, jobs))
     sites = pd.DataFrame(sum(inventory, []))
