@@ -1,5 +1,7 @@
 """Offline GIAB length-three recount with frozen cohort and per-strand parity."""
+import argparse
 import json
+from statistics import median
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -7,6 +9,7 @@ import pandas as pd
 import pysam
 
 import giab_pilot as pilot
+from ion_offsets import read_offset
 import hg002_repeats as son
 import hg003 as father
 from hg002_repeats import KEY, COUNTS
@@ -77,12 +80,15 @@ def inputs():
     return sites, selected, plans
 
 
-def count(site, reads, fa):
+def count(site, reads, fa, controls=False):
     left = fa.fetch(site.chrom, site.start - 3, site.start).upper()
     right = fa.fetch(site.chrom, site.end, site.end + 3).upper()
     if fa.fetch(site.chrom, site.start, site.end).upper() != site.base * 4:
         raise ValueError("Reference mismatch")
     counts = dict.fromkeys([*COUNTS, "del_f", "del_r"], 0)
+    offsets = {"f": [], "r": []}
+    if controls:
+        counts.update(ins_f=0, ins_r=0)
     for read in reads:
         if read.reference_end <= site.start - 3 or read.reference_start >= site.end + 3:
             continue
@@ -92,10 +98,16 @@ def count(site, reads, fa):
             counts["dp_" + suffix] += 1
             counts["alt_" + suffix] += int(length != 4)
             counts["del_" + suffix] += int(length == 3)
+            if controls:
+                counts["ins_" + suffix] += int(length == 5)
+                offsets[suffix].append(read_offset(read, site.start, site.end))
+    if controls:
+        for suffix, positions in offsets.items():
+            counts["offset_" + suffix] = median(positions) if positions else None
     return counts
 
 
-def recount(sites, header, chunks, fa, folder):
+def recount(sites, header, chunks, fa, folder, controls=False):
     path = folder / "header.bam"
     path.write_bytes(header + pilot.EOF)
     compact = folder / "compact.bam"
@@ -110,7 +122,8 @@ def recount(sites, header, chunks, fa, folder):
     rows = {}
     for path, offset, last, ids in chunks:
         targets = sites.loc[ids]
-        targets = targets[targets.base.isin(["C", "G"])]
+        if not controls:
+            targets = targets[targets.base.isin(["C", "G"])]
         if targets.empty:
             continue
         reads = pilot.read_window(path, prefix, offset, last, targets.chrom.iloc[0],
@@ -118,21 +131,22 @@ def recount(sites, header, chunks, fa, folder):
         for site in targets.itertuples():
             if site.Index in rows:
                 raise ValueError("Repeated site")
-            rows[site.Index] = count(site, reads, fa)
+            rows[site.Index] = count(site, reads, fa, controls)
     return sites.loc[list(rows), KEY + ["base", "genotype"]].join(pd.DataFrame.from_dict(rows, orient="index"))
 
 
-def main():
+def main(controls=False):
     sites, selected, plans = inputs()
     print("Verified frozen inputs", len(sites), len(plans), flush=True)
     frames = []
+    subset = sites if controls else sites[sites.base.isin(["G", "C"])]
     with pysam.FastaFile(str(pilot.FASTA)) as fa, TemporaryDirectory() as tmp:
         father.verify_fasta(fa)
         for donor, targets, archive in [("HG002", sites, son.OUT), ("HG003", selected, father.OUT)]:
             expected = pd.read_csv(archive / "runs.tsv", sep="\t").merge(
-                sites.loc[sites.base.isin(["G", "C"]), KEY], on=KEY, validate="many_to_one")
+                subset[KEY], on=KEY, validate="many_to_one")
             for run in sorted(expected.run.unique()):
-                frame = recount(targets, *plans[run], fa, Path(tmp))
+                frame = recount(targets, *plans[run], fa, Path(tmp), controls)
                 frame["qc"] = [pilot.depth_reason(a, b) for a, b in zip(frame.dp_f, frame.dp_r)]
                 cols = [*COUNTS, "qc"]
                 pd.testing.assert_frame_equal(frame.set_index(KEY)[cols].sort_index(),
@@ -141,11 +155,20 @@ def main():
                 frames.append(frame.assign(donor=donor, run=run))
                 print(run, len(frame), "matched", flush=True)
     result = pd.concat(frames).sort_values(["donor", *KEY, "run"])
-    if len(frames) != 8 or len(result) != 8 * 519:
+    if len(frames) != 8 or len(result) != 8 * len(subset):
         raise ValueError("Incomplete archive")
-    OUT.mkdir(exist_ok=True)
-    result.to_csv(OUT / "counts.tsv", sep="\t", index=False)
+    folder = OUT
+    if controls:
+        previous = pd.read_csv(OUT / "counts.tsv", sep="\t")
+        cg = result.loc[result.base.isin(["C", "G"]), previous.columns].reset_index(drop=True)
+        pd.testing.assert_frame_equal(cg, previous, check_exact=True)
+        result = result.merge(sites[KEY + ["window"]], on=KEY, validate="many_to_one")
+        folder = OUT.parent / "c_controls"
+    folder.mkdir(exist_ok=True)
+    result.to_csv(folder / "counts.tsv", sep="\t", index=False)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--controls", action="store_true", help="Include A/T, insertions and offsets")
+    main(parser.parse_args().controls)
