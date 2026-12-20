@@ -184,6 +184,17 @@ is just as one-sided as its coverage.
    strands. Its origin remains unconfirmed.
 5. **Threshold sensitivity.** Changing the excess threshold from 4 to 8 percentage points yields
    10 to 3 candidates. See the [validation report](results/cohort_validation.md).
+6. **Sample-level instability.** The [MSI-like screen](results/msi_report.md) flags B340 and
+   VP_3434, both with barcode IonXpress_018 in different runs. Across 27 shared barcodes the
+   reported Spearman correlation is 0.42. This motivates technical review. The data cannot
+   establish a barcode effect or diagnose repair deficiency.
+7. **Needlestack comparison.** With `-B -Q 0`, Needlestack recovers the PTEN signal and four
+   balanced B340 alleles. Of 58 calls, 27 involve barcode 018 and 45 show strand bias in our
+   test. See the [comparison](results/needlestack_report.md) for parameter sensitivity.
+8. **Public cohort context.** Of 3,591 deduplicated prostate cancers, 92 carry a panel
+   homopolymer mutation and six carry multiple such mutations. All six are hypermutated.
+   The [catalog analysis](results/catalog_cooccurrence_report.md) provides context for B340.
+   This panel cannot establish its repair status.
 
 **Where the panel is least stable** (tumor, median share of reads not at the reference length, usable sites):
 
@@ -240,7 +251,22 @@ individual strand model on known counts. The cohort comparison reports agreement
 
 Run `python scripts/validate_cohorts.py` after `python scripts/two_cohort_rules.py` to refresh the threshold, agreement and null tables.
 
-Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_report.md` and `results/depth_bootstrap_report.md`.
+Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_report.md`, `results/depth_bootstrap_report.md`,
+`results/msi_report.md`, `results/needlestack_report.md` and `results/catalog_cooccurrence_report.md`.
+
+## Related methods
+
+Our rules follow published designs for deep targeted sequencing without matched normals:
+
+| Method | Idea we share | Why we did not just run it |
+|---|---|---|
+| shearwater / deepSNV ([Gerstung 2014](https://academic.oup.com/bioinformatics/article/30/9/1198/234115)) | Error profile per position from many unmatched samples (beta-binomial), samples with high VAF left out of the background | Built for SNVs |
+| AmpliSolve ([Kleftogiannis 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6679440)) | Ion AmpliSeq: noise estimated per position **and per strand** from normal samples | SNVs only |
+| Needlestack ([Delhomme 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7182099)) | Robust regression of error counts across the cohort; a sample far above the fit is a variant Indels supported: run as an independent check (`needlestack_report.md`) |
+| MSIsensor-pro ([Jia 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393535)) | Run-length distribution per microsatellite vs baseline; score = share of unstable sites | Needs long microsatellites; we reuse the idea in `msi_score.py` |
+| Yeo et al. ([2012](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3446914/)) | Ion homopolymer indel errors are removed by allele-fraction filters and grow with depth | Matches our depth bootstrap: more reads do not remove them |
+
+Not applicable here: Torrent Variant Caller (needs the flow signal, absent from FASTQ), PureCN (needs copy number and many germline SNPs; our panel is too small), ClairS-TO (long reads), DeepVariant (no Ion Torrent model), RareVar (SNVs, needs a pooled benchmark sample).
 
 ## Layout
 - `BioHackathon_ALT_2026/` — organisers' data (hg19, FASTQ, BED). Large files are not in git.
@@ -269,6 +295,15 @@ Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_re
   label, confidence, reasons, prostate catalogue and gnomAD support), `results/hp_cohort_comparison.tsv` (allele ×
   both cohorts: medians, carriers, detection limit, catalogue rate, verdict), `results/hp_sample_noise.tsv` (outlier
   profile per sample, per cohort), `results/two_cohort_report.md`.
+- `scripts/run_needlestack.sh` → `results/needlestack/{tumor,blood}.vcf.gz` (Needlestack v2.0.0 per cohort on the
+  homopolymers, Docker, `-B -Q 0`); `scripts/needlestack_compare.py` → `results/needlestack_comparison.tsv`,
+  `results/needlestack_report.md` (each call matched to our fraction, z, strand test and label).
+- `scripts/msi_score.py` → `results/msi_scores.tsv`, `results/msi_report.md` (MSI-like score per sample within its
+  cohort, deletion and strand pattern, barcode effect across the two runs; a flagged sample is labelled technical
+  first by the barcode partner in the other run and by the blood negative control).
+- `scripts/catalog_cooccurrence.py` → `results/prostate_catalog_samples.tsv` (fetched once: tumor mutation burden, MSI
+  score, truncating MLH1/MSH2/MSH6/PMS2 per public sample), `results/catalog_cooccurrence.tsv` (one row per person),
+  `results/catalog_cooccurrence_report.md` (shuffle test and repair signs).
 - `scripts/depth_bootstrap.py` → `results/depth_bootstrap.tsv`, `results/depth_bootstrap_report.md` (thinning tumors
   to blood depth keeps the 2× error gap: the gap is the run, not the depth).
 - `scripts/classify_homopolymer_variants.py` → `results/hp_variant_classification.tsv` and `results/hp_population_annotations.tsv`.
@@ -403,6 +438,10 @@ python scripts/cohort_stats.py                                       # seconds
 python scripts/strand_bias_test.py                                   # ~45 s, no BAM access
 python scripts/fetch_prostate_catalog.py                             # online, ~1 min; output is committed
 python scripts/two_cohort_rules.py                                   # ~3 s, offline
+python scripts/msi_score.py                                          # ~3 s
+python scripts/catalog_cooccurrence.py                               # online once (~20 s), then ~6 s offline
+bash scripts/run_needlestack.sh                                      # Docker, ~1 h on 10 cores; VCFs are committed
+python scripts/needlestack_compare.py                                # seconds
 python scripts/classify_homopolymer_variants.py                       # uses the saved gnomAD annotations
 python scripts/phase_homopolymers.py                                 # bcftools SNP calls (cached) + read phasing
 jupyter lab notebooks/01_eda.ipynb

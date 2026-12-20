@@ -31,4 +31,4 @@ BioHackathon_ALT_2026
 *.pdf
 input/
 work/
-
+!results/needlestack/*.vcf.gz
