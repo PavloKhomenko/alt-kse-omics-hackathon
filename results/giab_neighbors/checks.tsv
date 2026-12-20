@@ -1,0 +1,3 @@
+donor	min_run_gain_pp	min_omit_gain_pp	below25	empty	retained_strata	before10	after10	down	up
+HG002	0.19708738	0.24704902	64	0	4971	724	618	113	7
+HG003	0.13289525	0.14680746	39	1	5000	333	292	43	2
