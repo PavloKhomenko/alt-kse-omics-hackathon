@@ -18,5 +18,19 @@
 - **WHEN** the people with a repair sign are removed
 - **THEN** the shuffle test is repeated on the rest and reported
 
+### Requirement: Measured detection limit
+`spike_in.py` SHALL plant each catalogue homopolymer allele (>= 2 patients, usable site) into every eligible sample at 1–50% of reads by moving real reads to the mutant length, and judge it with the step-1 rules of `two_cohort_rules.py` unchanged.
+
+#### Scenario: Planted mutation well above the noise
+- **WHEN** a known mutation is planted at 15% or more into a tumor
+- **THEN** it is found in every tumor
+
+### Requirement: MSI on excess over the machine
+`pooled_msi.py` and `msi_score.py` SHALL judge deletions only as the excess over the leave-one-out cohort rate at the same site, because the machine itself misreads mostly as deletions.
+
+#### Scenario: Noisy barcode
+- **WHEN** B340's long A/T runs are pooled
+- **THEN** it is not MSI-like, and its extra deletions are on one strand
+
 ### Requirement: Offline and reproducible
 `msi_score.py` SHALL run an assert-based self-check first and write byte-identical outputs on re-run.

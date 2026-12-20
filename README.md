@@ -180,18 +180,27 @@ is just as one-sided as its coverage.
    the 27 barcodes used in both runs the noise level of the tumor and the blood sample goes together (Spearman 0.42,
    p = 0.03). An MSI-like score (MSIsensor-pro idea) flags B340 (13% unstable sites) and VP_3434 (10%). Blood of a
    woman without blood cancer cannot be microsatellite-unstable, and the same barcode is flagged in both runs, so
-   B340's noise is technical and follows the barcode (`msi_report.md`). Their deletion share (58%) is weak evidence on
-   its own: broken repair gives mostly, not only, deletions (Kim 2013; COSMIC ID1 and ID2).
+   B340's noise is technical and follows the barcode (`msi_report.md`). "Mostly deletions" cannot show broken repair
+   here, because the machine itself misreads mostly as deletions (point 8); counting only the extra reads beyond the
+   other samples, B340's are 52% deletions. A pooled test over all 25 long A/T runs finds no MSI-like sample in
+   either cohort; B340's extra deletions there are on the forward strand only. Planted synthetic MSI is found in 74%
+   of tumors when 5% of reads lose a base at every long A/T run and in all at 8% (`pooled_msi_report.md`).
 4. **One possible inherited variant, in blood.** In VP_4251, 52% of reads (271/522, 48% and 54% per strand)
    carry PTEN A×6 → A×7, against ~3% in the other blood samples. Half the reads is what one changed copy from
    birth gives. The change breaks the PTEN protein (N323Kfs*2) and is seen in 6 public prostate cancers. A
    heritable broken PTEN copy would be clinically significant (PTEN hamartoma tumor syndrome), but this is one
-   sample without a repeat and with no gnomAD record. It needs confirmation by another method on a new sample;
-   we report it to the mentor rather than draw conclusions.
+   sample without a repeat and with no gnomAD record. ClinVar lists exactly this change, PTEN c.968dup
+   (p.Asn323fs, ClinVar 156511), as **Pathogenic/Likely pathogenic** for Cowden syndrome / PTEN-related disorders
+   (multiple submitters, no conflicts). It needs confirmation by another method on a new sample; we report it to
+   the mentor rather than draw conclusions.
 5. **Limit of the method.** Real prostate homopolymer frameshifts exist but are rare: the most common, APC A×6
    +1, is in 34 of ~4,900 patients (< 1%). At such spots the machine already misreads 2–9% of reads, so a real
    mutation must reach about 10% of reads to stand out (5% at clean spots). "No cancer mutation found" means
    none strong enough to rise above the machine noise. Detection limits per spot are in `two_cohort_report.md`.
+   **Tested by spike-in:** the 16 known prostate homopolymer mutations, planted into our real reads one sample at a
+   time and judged by the unchanged rules, are found in 28% of tumors at 5% of reads, 85% at 7.5%, 93% at 10% and all
+   from 15%; at 50% they are labelled inherited-like in 99%. The planted levels where they are found match the
+   calculated limits (`spike_in_report.md`).
 6. **A published caller agrees.** Needlestack v2.0.0 (same idea, published form: robust negative binomial
    regression across each cohort) was run separately on tumors and blood. Its allele fractions match our counts
    (correlation 0.98). It calls the PTEN variant in VP_4251 at 50% with its maximum score, and the same four
@@ -207,6 +216,14 @@ is just as one-sided as its coverage.
    in repair-broken tumors (8 of 11 carriers), the VP_4251 spot mostly with normal repair (7 of 10). Our panel cannot
    test repair directly (no MSH2/MSH6/PMS2, one 110-base piece of MLH1, too small for mutation burden), so this is
    the reference picture B340 is compared with (`catalog_cooccurrence_report.md`).
+8. **How the machine misreads.** Errors rise steeply with run length (A/T × 8: 23% of reads one or more bases short
+   in the tumor run) and are mostly deletions: 63% of misread reads in the tumor run, 60% in the blood run, 71–81%
+   in A/T runs of 6–8 (`error_pattern_report.md`). Since broken repair also gives mostly deletions, the MSI checks
+   compare each sample with the other samples at the same sites instead (point 3).
+9. **A known disease variant is not proof of a real one.** 8 of our 15 non-noise calls are exact ClinVar entries
+   (`clinvar_hits.tsv`), e.g. PTEN c.170del (Pathogenic) at 11% in VP_3434, the noisy barcode-018 blood sample.
+   Homopolymer frameshifts are what the machine produces and also what breaks tumor-suppressor genes, so a ClinVar
+   match only adds weight when the reads already look real, as for VP_4251 (point 4).
 
 **Where the panel is least stable** (tumor, median share of reads not at the reference length, usable sites):
 
@@ -271,7 +288,8 @@ lookup shortlist. Those categories supply no reliable frequency. The synthetic c
 individual strand model on known counts. The cohort comparison reports agreement between methods.
 
 Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_report.md`, `results/depth_bootstrap_report.md`
-`results/msi_report.md`, `results/needlestack_report.md` and `results/catalog_cooccurrence_report.md`.
+`results/msi_report.md`, `results/needlestack_report.md`, `results/catalog_cooccurrence_report.md`,
+`results/spike_in_report.md`, `results/error_pattern_report.md` and `results/pooled_msi_report.md`.
 
 ## Related methods
 
@@ -323,6 +341,16 @@ Not applicable here: Torrent Variant Caller (needs the flow signal, absent from 
 - `scripts/catalog_cooccurrence.py` → `results/prostate_catalog_samples.tsv` (fetched once: tumor mutation burden, MSI
   score, truncating MLH1/MSH2/MSH6/PMS2 per public sample), `results/catalog_cooccurrence.tsv` (one row per person),
   `results/catalog_cooccurrence_report.md` (shuffle test and repair signs).
+- `scripts/spike_in.py` → `results/spike_in.tsv`, `results/spike_in_summary.tsv`, `results/spike_in.png`,
+  `results/spike_in_report.md` (known prostate homopolymer mutations planted into real reads at 1–50%, judged by the
+  unchanged step-1 rules: from which level are they found?).
+- `scripts/error_pattern.py` → `results/error_pattern.tsv`, `results/error_pattern.png`, `results/error_pattern_report.md`
+  (deletions vs insertions by run length, base and run).
+- `scripts/pooled_msi.py` → `results/pooled_msi.tsv`, `results/pooled_msi_power.tsv`, `results/pooled_msi.png`,
+  `results/pooled_msi_report.md` (extra deletions beyond the machine pooled over long A/T runs, per strand; power
+  from synthetic MSI).
+- `scripts/fetch_clinvar.py` → `results/clinvar_hits.tsv` (ClinVar records that are exactly our non-noise alleles;
+  online once, sends positions only).
 - `scripts/depth_bootstrap.py` → `results/depth_bootstrap.tsv`, `results/depth_bootstrap_report.md` (thinning tumors
   to blood depth keeps the 2× error gap: the gap is the run, not the depth).
 - `scripts/classify_homopolymer_variants.py` → `results/hp_variant_classification.tsv` and `results/hp_population_annotations.tsv`.
@@ -351,6 +379,10 @@ python scripts/fetch_prostate_catalog.py                             # online, ~
 python scripts/two_cohort_rules.py                                   # ~3 s, offline
 python scripts/msi_score.py                                          # ~3 s
 python scripts/catalog_cooccurrence.py                               # online once (~20 s), then ~6 s offline
+python scripts/fetch_clinvar.py                                      # online, ~1 min; output is committed
+python scripts/spike_in.py                                           # ~10 s
+python scripts/error_pattern.py                                      # seconds
+python scripts/pooled_msi.py                                         # ~10 s, after msi_score.py
 bash scripts/run_needlestack.sh                                      # Docker, ~1 h on 10 cores; VCFs are committed
 python scripts/needlestack_compare.py                                # seconds
 python scripts/classify_homopolymer_variants.py                       # uses the saved gnomAD annotations
