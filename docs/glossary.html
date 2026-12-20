@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Словник гомополімерного шуму</title>
+<meta name="claude:search" content="Інтерактивний словник термінів біоінформатики для задачі про гомополімерний шум у таргетному секвенуванні раку. Угорі жива модель пачки рідів на повторі AAAAAAA, де можна перемикати шум, germline-гетерозиготу і соматичну мутацію. Нижче кроки пайплайну від FASTQ до класифікації і пошуковий глосарій з фільтрами за темами. Схоже на шпаргалку або довідник для новачка в геноміці.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101216);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5b606b,#a3a9b5);
+--line:light-dark(#e3e5ea,#2a2e36);--band:light-dark(#f5f5f7,#171a20);
+--a:#d7263d;--c:light-dark(#2b2d42,#c9ccd8);--g:#8d99ae;--t:#f29ca3;--acc:#d7263d;--ok:#1f8a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:10px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 10px;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;margin-top:18px;white-space:nowrap}
+nav a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;flex:none}
+button{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:26px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:16px}
+.ctl label{font-weight:600;display:block;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--acc);height:44px}
+.out{border-top:2px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.out b{display:block;font:700 30px/1 "Space Grotesk",sans-serif}
+.out span{font-size:13px;color:var(--mute)}
+.verdict{font-size:16px;background:var(--band);border-radius:10px;padding:12px 14px}
+.pile{font:500 13px/1 "IBM Plex Mono",monospace;display:grid;gap:3px;overflow-x:auto;padding-bottom:4px}
+.r{display:flex;gap:2px;align-items:center}
+.r i{font-style:normal;width:21px;height:21px;display:grid;place-items:center;border-radius:4px;flex:none;color:#fff}
+.r i.A{background:var(--a)}.r i.C{background:#2b2d42}.r i.G{background:var(--g)}.r i.T{background:var(--t);color:#3a1a1d}
+.r i.del{background:none;border:1.5px dashed var(--mute)}
+.r i.ins{outline:2.5px solid var(--ink);outline-offset:-1px}
+.r i.pad{background:none}
+.r em{font-style:normal;width:30px;color:var(--mute);text-align:center;flex:none}
+.r.ref i:not(.pad){box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.r.ref em{color:var(--ink);font-weight:700}
+.r.mut i.A{background:#8e0f22}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.note{font-size:13px;color:var(--mute)}
+
+/* pipeline */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:18px;border-top:2px solid var(--ink)}
+.step{padding:16px 16px 18px 0;border-bottom:1px solid var(--line)}
+.step small{display:inline-block;font-weight:600;font-size:13px;padding:2px 9px;border-radius:999px;margin-bottom:8px;background:var(--line)}
+.step small.done{background:var(--ok);color:#fff}
+.step p{font-size:15px;margin:6px 0 0}
+.step code{font:500 13px "IBM Plex Mono",monospace}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:26px}
+.facts b{display:block;font:700 clamp(30px,4vw,42px)/1 "Space Grotesk",sans-serif;color:var(--acc)}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* glossary */
+.gbar{display:grid;gap:12px;margin:16px 0 20px}
+#q{font:inherit;font-size:16px;width:100%;max-width:520px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px}
+.term{border-top:1px solid var(--line);padding:16px 0 18px}
+.term h3 span{font:400 14px "IBM Plex Sans",sans-serif;color:var(--mute);margin-left:6px}
+.term .cat{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.term p{font-size:15.5px}
+.term .here{border-left:3px solid var(--acc);padding-left:10px;font-size:15px}
+.term .rel{font-size:14px;color:var(--mute)}
+.term .rel a{color:var(--ink);text-underline-offset:3px;cursor:pointer}
+.term.flash{animation:fl 1.4s ease}
+@keyframes fl{0%{background:color-mix(in srgb,var(--acc) 18%,transparent)}100%{background:transparent}}
+@media(prefers-reduced-motion:reduce){.term.flash{animation:none}}
+#empty{color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<h1>Сигнал чи шум на гомополімері</h1>
+<p class="lead" style="margin-top:12px">Словник і пояснення до задачі ALT × KSE: ріди на повторі однакових літер іноді коротші чи довші за референс. Нижче модель показує, як три різні причини виглядають у даних, і чому відрізнити їх складно.</p>
+<nav class="scroll" aria-label="Розділи"><a href="#model">Модель</a><a href="#pipeline">Що ми робимо</a><a href="#glossary">Словник</a></nav>
+
+<div class="hero" id="model">
+<div class="ctl">
+<div>
+<label>Що насправді в зразку</label>
+<div class="row" id="scen" role="group" aria-label="Сценарій"></div>
+</div>
+<div>
+<label for="len">Довжина повтору в референсі: <span id="lenv"></span> літер</label>
+<input type="range" id="len" min="4" max="14" step="1">
+</div>
+<div class="row">
+<button id="bias" aria-pressed="false">Strand bias</button>
+<button id="reroll">Нова вибірка рідів</button>
+</div>
+<div class="out">
+<div><b id="o-ref"></b><span>рідів з точною довжиною</span></div>
+<div><b id="o-vaf"></b><span>VAF делеції −1</span></div>
+<div><b id="o-str"></b><span>−1 на ланцюгах + / −</span></div>
+</div>
+<div class="verdict" id="verdict"></div>
+</div>
+<div>
+<div class="pile" id="pile" aria-label="Ріди, вирівняні на гомополімер"></div>
+<div class="key">
+<span><i style="background:var(--a)"></i>A</span>
+<span><i style="border:1.5px dashed var(--mute)"></i>втрачена літера (делеція)</span>
+<span><i style="background:var(--a);outline:2.5px solid var(--ink);outline-offset:-1px"></i>зайва літера (інсерція)</span>
+<span><i style="background:#8e0f22"></i>рід зі справжньою зміною</span>
+<span>+/− ланцюг ДНК</span>
+</div>
+<p class="note" style="margin-top:8px">Ілюстративна модель, а не наші дані: частота помилок росте з довжиною повтору приблизно так, як ми побачили в EDA (на 7–8 літерах правильну довжину дають ~55–85% рідів).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="pipeline">
+<div class="wrap">
+<h2>Що ми робимо, крок за кроком</h2>
+<p class="lead">З сирих рідів до списку «шум / germline / соматика» для кожного гомополімера панелі.</p>
+<div class="steps" id="steps"></div>
+<div class="facts">
+<div><b>67</b><span>зразків: 38 пухлин і 29 крові, від різних людей</span></div>
+<div><b>210</b><span>ампліконів у панелі, 50 генів</span></div>
+<div><b>448</b><span>гомополімерів довжиною ≥4; лише 16 довжиною ≥7</span></div>
+<div><b>~0,5 млн</b><span>рідів на пухлину, ~0,18 млн на кров</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="glossary">
+<div class="wrap">
+<h2>Словник</h2>
+<p class="lead">Кожен термін: що це взагалі і що це означає саме в нашому проєкті. Натисни на пов'язаний термін, щоб до нього перейти.</p>
+<div class="gbar">
+<input id="q" type="search" placeholder="Пошук: VAF, амплікон, strand…" aria-label="Пошук термінів">
+<div class="row" id="cats" role="group" aria-label="Тема"></div>
+</div>
+<div id="list"></div>
+<p id="empty" hidden>Нічого не знайдено. Спробуй інше слово або тему «Усі».</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<footer>Цифри в розділі «Що ми робимо» взято з ноутбука <code>notebooks/01_eda.ipynb</code> і скрипта розминки. Модель угорі спрощена і потрібна лише для інтуїції.</footer>
+</div>
+</section>
+
+<script>
+{
+const T = [
+// Біологія
+['dna','ДНК','DNA','bio','Молекула, що зберігає спадкову інформацію. Для нас це просто довгий текст з чотирьох літер: A, C, G, T.','Увесь проєкт — робота з цим текстом: шукаємо місця, де текст пацієнта відрізняється від референсу.',['nucleotide','genome','reference']],
+['nucleotide','Нуклеотид','nucleotide / base','bio','Одна «літера» ДНК: A (аденін), C (цитозин), G (гуанін), T (тимін). Їх ще називають основами (bases).','Колонка base у таблиці розминки — яка літера повторюється в гомополімері.',['dna','homopolymer']],
+['genome','Геном','genome','bio','Уся ДНК організму. У людини це ~3,1 млрд літер, розкладених по 23 парах хромосом.','Ми читаємо не весь геном, а лише ~25 тис. літер у 210 ампліконах.',['chromosome','panel']],
+['gene','Ген','gene','bio','Ділянка ДНК, що кодує білок чи іншу функціональну молекулу. Мутації в деяких генах (TP53, KRAS, EGFR…) запускають рак.','Панель покриває 50 генів, пов\'язаних з раком. У таблиці розминки ген підписано для кожного гомополімера.',['panel','mutation']],
+['chromosome','Хромосома','chromosome','bio','Окремий «том» геному. Кожна хромосома є у двох копіях: одна від матері, одна від батька. Тому в кожній позиції є два алелі.','Через дві копії germline-варіант видно приблизно в 50% рідів (одна копія) або в 100% (обидві).',['heterozygous','homozygous','allele']],
+['allele','Алель','allele','bio','Конкретний варіант послідовності в даній позиції. Референсний алель збігається з hg19, альтернативний відрізняється.','Для гомополімера алель — це його довжина: A×7 (референс), A×6, A×8…',['heterozygous','vaf']],
+['mutation','Мутація / варіант','mutation / variant','bio','Будь-яка відмінність від референсу. «Варіант» — нейтральне слово, «мутація» зазвичай про шкідливу чи набуту зміну.','Наша задача — вирішити, які з «варіантів» на гомополімерах справжні, а які створив секвенатор.',['snv','indel','somatic','germline']],
+['snv','Заміна (SNV)','single-nucleotide variant','bio','Одна літера замінена іншою: ACGTA → ACCTA.','Нас цікавлять не заміни, а зміни довжини повтору, тобто інделі.',['indel']],
+['insertion','Інсерція','insertion','bio','Вставлена зайва літера: ACGTA → ACGGTA. На гомополімері виглядає як повтор, довший на 1–2.','У моделі вгорі інсерції обведено рамкою. Ion Torrent «додає» літеру рідше, ніж губить.',['indel','deletion']],
+['deletion','Делеція','deletion','bio','Втрачена літера: ACGTA → ACTA. На гомополімері виглядає як повтор, коротший на 1–2.','Найчастіша помилка Ion Torrent на гомополімерах. На KDR A×7 її бачимо в ~15% рідів у кожному зразку.',['indel','insertion']],
+['indel','Індел','indel','bio','Спільна назва для інсерцій і делецій.','Основна задача — інделі на гомополімерах. Вирівнювач може поставити один і той самий індел у будь-яке місце повтору, тому ми міряємо довжину всього повтору між якорями.',['insertion','deletion','anchor','leftalign']],
+['homopolymer','Гомополімер','homopolymer','bio','Кілька однакових літер підряд, наприклад AAAAAAA. У задачі — довжина від 4.','448 гомополімерів у панелі. Найдовші: A×14 в ERBB4 і T×13 в NPM1, і вони майже нечитабельні.',['flow','noise']],
+['germline','Germline-варіант','germline variant','bio','Успадкований варіант, присутній у кожній клітині тіла, зокрема в крові. Частка рідів ~50% або ~100%.','Кров у нас — від інших людей, тож germline у пухлині не можна просто «перевірити в крові». Допомагають VAF ~50/100% і популяційні частоти.',['heterozygous','homozygous','popfreq','pon']],
+['somatic','Соматична мутація','somatic mutation','bio','Мутація, що виникла протягом життя в клітинах пухлини. Її немає в нормальних тканинах, а частка рідів може бути будь-якою.','Головна мета: не пропустити справжню соматику і не назвати шум мутацією. Шукаємо її лише в пухлинах.',['purity','vaf','germline']],
+['heterozygous','Гетерозигота','heterozygous','bio','Варіант у одній з двох копій хромосоми. Очікувано ~50% рідів його показують.','На гомополімері 50% «розмивається» шумом: частина рідів з алелем −1 сама отримує ще −1 чи +1.',['homozygous','chromosome']],
+['homozygous','Гомозигота','homozygous','bio','Варіант в обох копіях хромосоми, тож ~100% рідів його показують.','Легко впізнати навіть на шумному гомополімері: референсна довжина майже зникає.',['heterozygous']],
+['tumor','Пухлина і кров','tumor / blood sample','bio','Пухлинний зразок містить і пухлинні, і нормальні клітини. Кров — нормальна тканина, у ній немає соматичних мутацій.','38 пухлин (B3xx) і 29 зразків крові (VP_xxxx). ID не збігаються, тож це не пари.',['pon','purity']],
+['purity','Чистота пухлини','tumor purity','bio','Частка пухлинних клітин у зразку. Якщо пухлинних клітин 40%, гетерозиготна соматична мутація дасть VAF ≈ 20%.','Тому в соматики немає «правильного» VAF, і вона може ховатися на рівні шуму.',['somatic','vaf']],
+['loh','LOH','loss of heterozygosity','bio','Пухлина втратила одну копію хромосоми. Germline-гетерозигота тоді може мати VAF 30% чи 80% замість 50%.','Причина, чому поріг «VAF близько 50% → germline» не завжди працює в пухлинах.',['germline','heterozygous']],
+['strand','Ланцюг ДНК (+/−)','DNA strand','bio','ДНК має два комплементарні ланцюги. Рід може читати прямий (+) або зворотний (−) ланцюг.','Справжній варіант видно однаково на обох ланцюгах. Якщо лише на одному, це підозра на артефакт.',['strandbias']],
+// Секвенування
+['ngs','NGS','next-generation sequencing','seq','Масове паралельне секвенування: ДНК ріжуть на шматки, копіюють і зчитують мільйони шматків одночасно.','Наші дані — результат NGS-запусків на Ion Torrent.',['read','iontorrent']],
+['read','Рід','read','seq','Один зчитаний шматок ДНК: послідовність літер плюс якість кожної літери.','~0,5 млн рідів на пухлину, ~0,18 млн на кров; медіанна довжина ~128 літер.',['fastq','depth','phred']],
+['iontorrent','Ion Torrent','Ion Torrent','seq','Платформа Thermo Fisher. Вимірює зміну pH, коли до ДНК приєднуються літери, і погано відрізняє 7 однакових літер від 8.','Усі наші зразки з Ion Torrent: файли IonXpress_*, імена рідів виду RUN:row:col.',['flow','homopolymer']],
+['flow','Flow / сигнал','flow signal','seq','Ion Torrent подає по одній літері по черзі. Якщо в ДНК 7 A підряд, вони вбудуються за один «flow», а сигнал буде у 7 разів сильніший. Відрізнити 7× від 8× важко.','Це фізична причина, чому шум росте з довжиною гомополімера.',['iontorrent','homopolymer']],
+['panel','Таргетна панель','targeted panel','seq','Набір праймерів, що вибірково розмножує лише потрібні ділянки генома. Дешевше й глибше, ніж читати весь геном.','Наша панель — OncoPanel на 210 ампліконів (BED від організаторів).',['amplicon','primer','ampliseq']],
+['amplicon','Амплікон','amplicon','seq','Ділянка ДНК, розмножена ПЛР між двома праймерами. У нашій панелі 65–140 літер.','194 з 210 ампліконів містять гомополімери. Повтори біля краю амплікона міряти ненадійно.',['primer','panel']],
+['primer','Праймер','primer','seq','Короткий синтетичний шматок ДНК, з якого починається копіювання. Його послідовність у ріді — не ДНК пацієнта.','67 гомополімерів лежать ближче ніж за 5 літер до краю амплікона, а 22 виходять за край.',['amplicon']],
+['ampliseq','AmpliSeq','Ion AmpliSeq','seq','Технологія Thermo Fisher для ампліконних панелей. CHPv2 (Cancer Hotspot Panel v2) — її стандартна ракова панель на 207 ампліконів.','Файли крові мають суфікс HS_v2. Схоже на CHPv2, але покриття збігається з нашою 210-панеллю.',['panel','hotspot']],
+['barcode','Штрихкод','barcode','seq','Коротка мітка, яку додають до ДНК кожного зразка, щоб читати кілька зразків на одному чипі й потім розділити.','IonXpress_001…042 — це штрихкоди. Про пацієнта вони нічого не кажуть: той самий номер є і в tumor, і в blood.',['run']],
+['run','Запуск / чип','run / chip','seq','Один прогін секвенатора. Шум може відрізнятися між чипами.','Усі пухлини на чипі 368OW, уся кров на P897M. Тому різниця tumor/blood змішана з різницею чипів.',['batch']],
+['depth','Глибина покриття','depth / coverage','seq','Скільки рідів перекрили позицію. Більша глибина дає точніший VAF.','Сотні–тисячі рідів на амплікон. Варіант з VAF 2–5% ще видно, нижче він тоне в шумі.',['vaf','ontarget']],
+['ontarget','On-target','on-target rate','seq','Частка рідів, що лягли в цільові ампліконні ділянки.','~91% у пухлині, ~95% у крові. Обидві групи покривають ті самі 210 ампліконів.',['panel','depth']],
+['phred','Якість Phred','Phred quality','seq','Оцінка ймовірності помилки в літері: Q20 = 1%, Q30 = 0,1%.','Середня якість рідів Q27–29. Але якість окремої літери погано відбиває помилку довжини гомополімера.',['fastq','read']],
+['adapter','Адаптер','adapter','seq','Службова послідовність, яку додають до фрагментів для секвенування. Перед аналізом її обрізають.','FASTQ, схоже, експортовані з Torrent Suite, тож адаптери, ймовірно, вже обрізані.',['fastq']],
+// Файли
+['fastq','FASTQ','FASTQ','file','Текстовий файл рідів: 4 рядки на рід (ім\'я, послідовність, +, якість).','Наші FASTQ впорядковані за координатою генома. Підвибірку робимо тільки рівномірним кроком по файлу, не першими N рідами.',['read','phred','bam']],
+['fasta','FASTA','FASTA','file','Текстовий файл послідовностей: рядок >назва, далі літери.','hg19.fasta — увесь референсний геном, 3 ГБ. Малими літерами в ньому позначено повтори.',['reference']],
+['reference','Референс hg19','reference genome','file','Еталонна послідовність людського генома, з якою порівнюють зразки. hg19 = GRCh37, збірка 2009 року.','Усі координати в панелі й результатах — у hg19.',['fasta','coords']],
+['bed','BED','BED','file','Таблиця ділянок генома: хромосома, початок, кінець, далі будь-які поля.','Три BED від організаторів: панель (210 ампліконів), хотспоти CHPv2, приклад виходу.',['coords','beddetail']],
+['beddetail','bedDetail / формат виходу','bedDetail','file','BED з додатковими полями. У прикладі виходу: REF=TTT;OBS=TT;ANCHOR=A — один рядок на кожен спостережений алель довжини.','Такий формат чекають для основної задачі. Порожнє OBS= означає, що зник увесь повтор.',['anchor','allele']],
+['coords','Координати 0-based / 1-based','coordinate systems','file','BED рахує з 0 і не включає кінець: [start, end). VCF, IGV і люди рахують з 1.','У таблиці розминки є обидва варіанти: start/end (BED) і region (1-based для IGV).',['bed']],
+['bam','BAM / SAM','BAM / SAM','file','Вирівняні ріди: для кожного ріда — де він лежить у геномі і як саме збігається (CIGAR). SAM текстовий, BAM — стиснений.','Організатори BAM не дали. Робимо самі: minimap2 → samtools sort → BAM.',['cigar','minimap2']],
+['cigar','CIGAR','CIGAR string','file','Опис вирівнювання ріда: 50M1D30M = 50 збігів, 1 делеція, 30 збігів.','Ми не довіряємо позиції інделу в CIGAR, а міряємо відстань між якорями навколо повтору.',['leftalign','anchor']],
+['index','Індекс (.fai, .mmi, .bai)','index files','file','Допоміжні файли для швидкого доступу: .fai до FASTA, .mmi для minimap2, .bai до BAM.','work/hg19.mmi займає 8 ГБ, будується один раз за ~5 хвилин.',['minimap2','samtools']],
+['vcf','VCF','Variant Call Format','file','Стандартний формат списку варіантів: позиція, REF, ALT, якість, генотип.','Для виходу не обов\'язковий, але знадобиться для порівняння з gnomAD/dbSNP.',['popfreq']],
+// Інструменти
+['minimap2','minimap2','minimap2','tool','Швидкий вирівнювач рідів на референс. Пресет -x sr — для коротких рідів.','Вирівнюємо ним усі 67 FASTQ на hg19. Працює лише на CPU, GPU тут не допоможе.',['bam','index']],
+['samtools','samtools','samtools','tool','Набір утиліт для SAM/BAM: сортування, індексація, перегляд ділянок, faidx для FASTA.','samtools faidx використали, щоб звірити послідовності гомополімерів з розминки.',['bam','index']],
+['pysam','pysam','pysam','tool','Python-обгортка над htslib: читати BAM, FASTA, FASTQ з Python.','Через нього рахуємо довжину повтору в кожному ріді.',['bam']],
+['conda','conda / mamba','conda','tool','Менеджер оточень, що ставить і Python-пакети, і бінарні тули з bioconda.','Оточення alt-hp з environment.yml.',[]],
+// Статистика й класифікація
+['vaf','VAF','variant allele frequency','stat','Частка рідів з варіантом: ріди з варіантом / глибина.','Ключова метрика. ~50% / ~100% вказує на germline, низький стабільний по когорті — на шум, нетиповий для позиції — на кандидата в соматику.',['depth','germline','somatic','noise']],
+['noise','Шум / артефакт','noise / artifact','stat','Відмінність, яку створив процес секвенування, а не біологія.','На 7–8-літерних повторах 15–45% рідів мають неправильну довжину навіть без жодної мутації.',['background','strandbias']],
+['background','Фон шуму на позицію','per-site background','stat','Скільки помилок звично для конкретного гомополімера, оцінене по багатьох зразках.','Шум однаковий від зразка до зразка (KDR −1: 14% і 17%), тож фон для кожної позиції — основа класифікації.',['cohort','betabinom','pon']],
+['strandbias','Strand bias','strand bias','stat','Варіант видно здебільшого на одному ланцюгу. Типова ознака артефакту.','KDR A×7: делеція на + ланцюгу у 40–54% рідів, на − лише у 3–4%.',['strand','noise']],
+['cohort','Когорта','cohort','stat','Уся група зразків, яку аналізують разом.','67 зразків: 38 пухлин + 29 крові. Статистику «наскільки нестабільний регіон» рахуємо саме по когорті.',['background','pon']],
+['pon','Panel of normals','panel of normals','stat','Набір нормальних зразків, з яких вчать «як виглядає шум», щоб відсіювати його в пухлинах.','29 зразків крові — природна panel of normals: соматики там немає, лише шум і germline.',['tumor','background']],
+['replicates','Технічні повтори','technical replicates','stat','Той самий зразок, прочитаний двічі. Справжній варіант має відтворитися.','B351_26/B351_27 і B355/B355_2 — безкоштовна перевірка відтворюваності.',['noise']],
+['batch','Batch effect','batch effect','stat','Систематична різниця через умови обробки (чип, день, реагенти), а не біологію.','Пухлини й кров читали на різних чипах, тож порівнювати їх напряму треба обережно.',['run']],
+['popfreq','Популяційна частота','population allele frequency','stat','Як часто варіант трапляється в людей. Бази: gnomAD, dbSNP (rs-номери).','Частий у gnomAD → майже напевно germline. Але гомополімерні індели в gnomAD самі бувають артефактами.',['germline','vcf']],
+['cosmic','COSMIC','COSMIC','stat','База соматичних мутацій раку. ID виду COSM30594.','Панель будували навколо COSMIC-хотспотів (поле SUBMITTED_REGION у BED).',['hotspot','somatic']],
+['hotspot','Хотспот','hotspot','stat','Позиція, де в раку часто виникає мутація (напр. BRAF V600E).','Відома хотспот-позиція на гомополімері — привід уважніше дивитися на «шумний» сигнал.',['cosmic']],
+['betabinom','Бета-біноміальна модель','beta-binomial','stat','Модель кількості рідів з варіантом, де сама частка помилок теж трохи коливається між зразками. Добре описує шум.','Кандидат у сигнал — зразок, чий VAF статистично вибивається з фону позиції.',['background','vaf']],
+['groundtruth','Ground truth','ground truth','stat','Відомі правильні відповіді для перевірки методу.','Їх немає. Перевіряємо через внутрішню узгодженість: повтори, частоти gnomAD, відомі хотспоти.',['replicates','popfreq']],
+['leftalign','Неоднозначність інделу','indel placement ambiguity','stat','Делецію однієї A в AAAAAAA можна вирівняти на будь-яку з 7 позицій. Тули зсувають її вліво (left-align) для однаковості.','Через це ми не рахуємо «індели в позиції X», а міряємо довжину повтору в кожному ріді.',['anchor','cigar']],
+['anchor','Якір','anchor base','stat','Літера перед (і після) повтору, що однозначно прив\'язує рід до місця. У формулі виходу — поле ANCHOR.','Довжина повтору в ріді = відстань між лівим і правим якорем мінус 1.',['leftalign','beddetail']],
+// ML
+['context','Контекст послідовності','sequence context','ml','Що оточує гомополімер: сусідні літери, GC-вміст, інші повтори поруч.','Ознаки для ML-бонусу: довжина, літера, фланги (left/right_flank), позиція в ампліконі, глибина.',['gc','homopolymer']],
+['gc','GC-вміст','GC content','ml','Частка літер G і C в ділянці. Впливає на ефективність ПЛР і якість читання.','Кандидат в ознаку для передбачення шуму.',['context']],
+['groupcv','Групова крос-валідація','grouped cross-validation','ml','Валідація, де зв\'язані об\'єкти (з одного амплікона) потрапляють разом або в train, або в test.','Без цього метрики ML будуть завищені: сусідні гомополімери в одному ампліконі схожі.',['leakage']],
+['leakage','Витік даних','data leakage','ml','Модель «підглядає» відповідь через ознаку, недоступну в реальному застосуванні.','Ціль ML — шум, тож справжні germline-варіанти треба прибрати з цілі, інакше модель вчитиметься не того.',['groupcv']],
+];
+const CATS = {all:'Усі',bio:'Біологія',seq:'Секвенування',file:'Файли й формати',tool:'Інструменти',stat:'Статистика й класифікація',ml:'ML-бонус'};
+const STEPS = [
+ ['done','Розвідка даних','Що в FASTQ і BED, які зразки, яка панель.','notebooks/01_eda.ipynb'],
+ ['done','Розминка','Усі гомополімери ≥4 у панелі з координатами, геном, флангами.','results/warmup_homopolymers.tsv'],
+ ['next','Вирівнювання','FASTQ → minimap2 → BAM для всіх 67 зразків.','minimap2 -ax sr'],
+ ['next','Довжина повтору в кожному ріді','Для 448 гомополімерів: скільки рідів показують −2, −1, 0, +1, +2, окремо по ланцюгах.','pysam'],
+ ['next','Статистика по когорті','Фон шуму для кожної позиції, розкид між зразками, рейтинг нестабільних регіонів.','pandas'],
+ ['next','Класифікація','Шум / germline / соматика за VAF, глибиною, фоном, strand bias і gnomAD.','формат bedDetail'],
+ ['later','ML-бонус','Передбачити шумність гомополімера за його контекстом для дизайну нових панелей.','scikit-learn'],
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(T.map(t => [t[0], t]));
+let S = {q:'', cat:'all', scen:'noise', L:7, bias:true, seed:7};
+
+/* pipeline */
+$('steps').innerHTML = STEPS.map(([s,h,p,c]) => `<div class="step"><small class="${s==='done'?'done':''}">${s==='done'?'Готово':s==='next'?'Далі':'Бонус'}</small><h3>${h}</h3><p>${p}</p><p><code>${c}</code></p></div>`).join('');
+
+/* model */
+const SCEN = {noise:['Лише шум','Справжньої зміни немає'], germ:['Germline гетерозигота','Половина клітин має повтор на 1 коротший'], som:['Соматика 15%','15% клітин мають повтор на 1 коротший']};
+$('scen').innerHTML = Object.entries(SCEN).map(([k,v]) => `<button data-s="${k}" title="${v[1]}">${v[0]}</button>`).join('');
+const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function model(){
+  const r = rng(S.seed * 97 + S.L), L = S.L, N = 24;
+  const err = Math.min(0.65, 0.02 * (L - 3) ** 1.6);
+  const truth = S.scen === 'germ' ? 0.5 : S.scen === 'som' ? 0.15 : 0;
+  const reads = [];
+  for (let i = 0; i < N; i++){
+    const strand = i % 2 ? '−' : '+';
+    const mut = r() < truth;
+    let n = mut ? L - 1 : L;
+    const e = err * (S.bias ? (strand === '+' ? 1.7 : 0.3) : 1);
+    if (r() < e){ const x = r(); n += x < 0.62 ? -1 : x < 0.9 ? 1 : x < 0.96 ? -2 : 2; }
+    reads.push({n, strand, mut});
+  }
+  return reads;
+}
+function drawModel(){
+  const reads = model(), L = S.L, max = Math.max(L, ...reads.map(r => r.n));
+  const cells = (n, ref) => {
+    let h = '<i class="C">C</i><i class="T">T</i>';
+    for (let k = 0; k < max; k++){
+      if (k < Math.min(n, L)) h += '<i class="A">A</i>';
+      else if (k < L) h += '<i class="del"></i>';
+      else if (k < n) h += '<i class="A ins">A</i>';
+      else h += '<i class="pad"></i>';
+    }
+    return h + '<i class="G">G</i><i class="C">C</i>';
+  };
+  $('pile').innerHTML = `<div class="r ref"><em>ref</em>${cells(L, true)}</div>` +
+    reads.map(r => `<div class="r${r.mut ? ' mut' : ''}"><em>${r.strand}</em>${cells(r.n)}</div>`).join('');
+  const N = reads.length, ref = reads.filter(r => r.n === L).length, d1 = reads.filter(r => r.n === L - 1);
+  const pl = reads.filter(r => r.strand === '+'), mi = reads.filter(r => r.strand === '−');
+  const f = b => b.length ? Math.round(100 * b.filter(r => r.n === L - 1).length / b.length) : 0;
+  $('o-ref').textContent = Math.round(100 * ref / N) + '%';
+  $('o-vaf').textContent = Math.round(100 * d1.length / N) + '%';
+  $('o-str').textContent = f(pl) + ' / ' + f(mi) + '%';
+  $('lenv').textContent = L;
+  const sk = Math.abs(f(pl) - f(mi)) >= 20;
+  const v = {
+    noise: `Мутації немає, але ${Math.round(100 * (N - ref) / N)}% рідів мають іншу довжину.${sk ? ' Делеції сидять переважно на одному ланцюгу — класичний артефакт.' : ''} Такий сам рівень буде в інших зразках на цій позиції, і по ньому будують фон шуму.`,
+    germ: 'Справжній варіант в одній копії хромосоми: −1 приблизно в половині рідів, на обох ланцюгах. Шум розмиває ці 50%, але вони все одно далеко над фоном. У популяційній базі такий варіант, швидше за все, знайдеться.',
+    som: `Справжня мутація лише в 15% клітин. На повторі довжиною ${L} її VAF порівнянний з шумом: відрізнити можна тільки статистично, порівнюючи з фоном цієї позиції в інших зразках і перевіряючи обидва ланцюги.`
+  }[S.scen];
+  $('verdict').textContent = v;
+  document.querySelectorAll('#scen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === S.scen));
+  $('bias').setAttribute('aria-pressed', S.bias);
+  $('len').value = L;
+}
+
+/* glossary */
+$('cats').innerHTML = Object.entries(CATS).map(([k,v]) => `<button data-c="${k}">${v}</button>`).join('');
+const norm = s => s.toLowerCase();
+function visible(){
+  const q = norm(S.q.trim());
+  return T.filter(t => (S.cat === 'all' || t[3] === S.cat) && (!q || norm(t[1] + ' ' + t[2] + ' ' + t[4] + ' ' + t[5]).includes(q)));
+}
+function drawList(){
+  const vis = visible();
+  $('list').innerHTML = vis.map(([id, name, en, cat, def, here, rel]) => `<article class="term" id="t-${id}">
+<h3>${esc(name)}<span>${esc(en)}</span></h3>
+<div class="cat">${CATS[cat]}</div>
+<p>${esc(def)}</p>
+<p class="here"><b>У нас:</b> ${esc(here)}</p>
+${rel.length ? `<p class="rel">Див. також: ${rel.filter(r => byId[r]).map(r => `<a data-go="${r}" tabindex="0">${esc(byId[r][1])}</a>`).join(', ')}</p>` : ''}
+</article>`).join('');
+  $('empty').hidden = vis.length > 0;
+  document.querySelectorAll('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.cat));
+}
+function go(id){
+  if (!visible().some(t => t[0] === id)){ S.q = ''; S.cat = 'all'; $('q').value = ''; drawList(); }
+  const el = $('t-' + id); if (!el) return;
+  el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+/* events */
+$('scen').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ S.scen = b.dataset.s; drawModel(); } });
+$('len').addEventListener('input', e => { S.L = +e.target.value; drawModel(); });
+$('bias').addEventListener('click', () => { S.bias = !S.bias; drawModel(); });
+$('reroll').addEventListener('click', () => { S.seed++; drawModel(); });
+$('q').addEventListener('input', e => { S.q = e.target.value; drawList(); });
+$('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ S.cat = b.dataset.c; drawList(); } });
+$('list').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) go(a.dataset.go); });
+$('list').addEventListener('keydown', e => { const a = e.target.closest('[data-go]'); if (a && e.key === 'Enter') go(a.dataset.go); });
+addEventListener('claude:export', e => e.detail.setRows('#list', T.map(t => ({'Термін': t[1], 'English': t[2], 'Тема': CATS[t[3]], 'Що це': t[4], 'У нашому проєкті': t[5]}))));
+
+const start = d => { S = {...S, ...(d || {})}; $('q').value = S.q; drawModel(); drawList(); };
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
