@@ -1,0 +1,7 @@
+study	name	sequenced_samples	mutations_in_panel_genes
+prad_tcga_pan_can_atlas_2018	Prostate Adenocarcinoma (TCGA, PanCancer Atlas)	494	237
+prad_p1000	Prostate Adenocarcinoma (MSK/DFCI, Nature Genetics 2018)	1013	645
+prad_su2c_2019	Metastatic Prostate Adenocarcinoma (SU2C/PCF Dream Team, PNAS 2019)	444	455
+prad_msk_stopsack_2021	Race Differences in Prostate Cancer (MSK, 2021)	2069	1956
+prad_cpcg_2017	Prostate Adenocarcinoma (CPC-GENE, Nature 2017)	477	65
+prad_mcspc_mskcc_2020	Metastatic castration-sensitive prostate cancer (MSK, Clin Cancer Res 2020)	424	471

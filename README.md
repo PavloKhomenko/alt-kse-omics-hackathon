@@ -47,7 +47,7 @@ would require verified normal material from the tumor donor.
 | **Read-based phasing** | Often occurs on both haplotypes | Associated with one haplotype if heterozygous | Typically associated with one haplotype | ☐ |
 | **Unrelated healthy samples** | Frequently observed | May occur depending on population frequency | Generally absent above technical background | ✅ |
 | **gnomAD frequency** | Usually absent | Potentially present | Usually absent or rare | ✅ |
-| **Cancer mutation databases** | Occasionally reported as artefacts | May be reported | Potentially recurrent in the same cancer type | ☐ |
+| **Cancer mutation databases** | Occasionally reported as artefacts | May be reported | Potentially recurrent in the same cancer type | ✅ |
 | **Technical replicate concordance** | Variable; systematic errors can reproduce | High | High, given sufficient coverage | ✅ |
 | **Homopolymer instability** | More likely at unstable loci | Not inherently associated | Not inherently associated | ✅ |
 | **Allele-specific read quality** | Potentially lower | Generally high | Generally high | ◐ |
@@ -91,40 +91,69 @@ flowchart TD
     LC --> SB[strand_bias_test.py<br/>Fisher: variant split vs coverage split]
     SB --> SBT[(hp_strand_bias.tsv)]
 
-    LC --> SC[somatic_candidates.py<br/>tumor outliers + evidence]
+    CB[cBioPortal: ~4,900 prostate cancers<br/>Illumina, hg19] --> FC[fetch_prostate_catalog.py<br/>indels at panel homopolymers]
+    FC --> FCT[(prostate_catalog_hits.tsv)]
+    LC --> SC[two_cohort_rules.py<br/>step 1: outliers inside each cohort<br/>step 2: tumor vs blood vs prostate catalogue]
     CS --> SC
     SBT --> SC
     QCT --> SC
-    SC --> SCT[(hp_somatic_candidates.tsv<br/>hp_sample_noise.tsv)]
+    FCT --> SC
+    SC --> SCT[(hp_cohort_outliers.tsv<br/>hp_cohort_comparison.tsv<br/>hp_sample_noise.tsv)]
 
     STAB --> CL[classify_homopolymer_variants.py<br/>held-out background per strand<br/>+ gnomAD lookup]
     GN[gnomAD v2.1.1 GRCh37] --> CL
     CL --> CLT[(hp_variant_classification.tsv<br/>hp_population_annotations.tsv)]
 
     classDef out fill:#eef,stroke:#88a
-    class WT,QCT,LC,STAB,HOT,SBT,SCT,CLT out
+    class WT,QCT,LC,STAB,HOT,SBT,SCT,CLT,FCT out
 ```
 
 | Task part | Answered by |
 |---|---|
 | Warm-up: homopolymers ≥ 4, ranked by length | `warmup_homopolymers.tsv` |
 | Main 1: how consistently each homopolymer is read, per sample and across the cohort | `hp_length_counts.tsv`, `hp_cohort_stats.tsv`, `homopolymer_hotspots_strict.bed` (submission format), `homopolymer_hotspots.bed` (same ranking + stats) |
-| Main 2: noise vs germline vs somatic | `hp_variant_classification.tsv` (every allele, with gnomAD), `hp_strand_bias.tsv`, `hp_somatic_candidates.tsv` (tumor outliers with evidence) |
+| Main 2: noise vs germline vs somatic | `hp_variant_classification.tsv` (every allele, with gnomAD), `hp_strand_bias.tsv`, `hp_cohort_outliers.tsv` (outliers inside each cohort), `hp_cohort_comparison.tsv` (cancer or machine, per allele) |
 | Bonus: ML on sequence context | [Held-out predictions and interpretation](notebooks/04_ml_noise_prediction.ipynb) |
 
-## How the separate tumor outlier screen works
+## How the two-cohort rules work
+
+Tumor (38 men with prostate cancer, run 368OW) and blood (29 unrelated women without blood cancer, run P897M) differ
+in people, tissue and sequencing run, and blood has ~2× the homopolymer error. They are never pooled: each sample is
+judged only against its own cohort, and the cohorts are compared only at the level of a whole allele.
+
+**Step 1, inside one cohort (one sample, one allele):**
 
 ```mermaid
 flowchart TD
-    V[Variant in a tumor sample<br/>e.g. AAAAAA → AAAAA in 14% of reads] --> O{Far above the same variant<br/>in the other tumors?<br/>robust z ≥ 5, ≥ 5 points, ≥ 10 reads}
-    O -- no --> BG[Background:<br/>noise level normal for this spot]
-    O -- yes --> H{Any hard reason?<br/>• one-sided strands<br/>• also present in blood<br/>• missing in a name-grouped sample<br/>• excluded site}
+    V[Allele in one sample<br/>e.g. AAAAAA → AAAAA in 14% of reads] --> O{Far above the same allele<br/>in the other samples of the SAME cohort?<br/>robust z ≥ 5, ≥ 5 points, ≥ 10 reads}
+    O -- no --> BG[background noise]
+    O -- yes --> H{Technical veto?<br/>• one-sided strands<br/>• missing in the replicate<br/>• excluded site}
     H -- yes --> N[noise]
-    H -- no --> R{In more than 3 patients?}
-    R -- yes --> REC[recurrent:<br/>germline or site noise,<br/>check gnomAD]
-    R -- no --> S{Any soft reason?<br/>• strands untestable<br/>• noisy sample<br/>• site / sample QC flag}
-    S -- yes --> LOW[low_confidence]
-    S -- no --> C[candidate somatic]
+    H -- no --> R{Outlier in more than<br/>3 patients of the cohort?}
+    R -- yes --> REC[recurrent → step 2]
+    R -- no --> F{Fraction on both strands<br/>35–65% or ≥ 85%?}
+    F -- yes --> G[tumor: germline_or_clonal<br/>blood: germline_like]
+    F -- no --> S[tumor: somatic_candidate<br/>blood: blood_low_vaf]
+```
+
+Confidence is `low` when the strands are untestable, the sample is noisy in its own cohort, or a site or sample QC flag
+is set.
+
+**Step 2, between cohorts (one allele, all samples).** All tumors are the same cancer type, so an allele present in
+most tumors could in principle be a recurrent prostate cancer mutation. It is called machine error when it is also in
+blood (other people, no prostate cancer, other run), or when far more of our tumors carry it than any study of ~4,900
+public prostate cancers sequenced on Illumina would allow (binomial test at the highest rate seen in any one study).
+
+```mermaid
+flowchart TD
+    A[Allele, cohort medians] --> SYS{Median ≥ 1%<br/>in either cohort?}
+    SYS -- no --> BG[background]
+    SYS -- yes --> BOTH{Blood median ≥ 0.5%<br/>and tumor median ≥ 0.5%?}
+    BOTH -- yes --> MS[machine_shared]
+    BOTH -- "tumor only" --> P{Too many tumor carriers<br/>for a prostate cancer mutation?<br/>p < 1e-6}
+    P -- yes --> MT[machine_tumor_run]
+    P -- no --> PC[possible_cancer]
+    BOTH -- "blood only" --> MB[machine_blood_run]
 ```
 
 The strand test compares the variant's fraction on the forward strand with its fraction on the reverse strand, not
@@ -132,6 +161,32 @@ its share against 50/50: some amplicons (STK11, FGFR3) are read almost only from
 is just as one-sided as its coverage.
 
 ## Results
+
+### In plain words
+
+1. **Almost every homopolymer length difference is the machine.** The same spots carry the same errors at
+   similar levels in tumors and in blood. Blood comes from women without prostate cancer, sequenced on another
+   run, so an error seen in both cannot be prostate cancer: 494 alleles (`machine_shared`), led by ATM T×8,
+   PDGFRA G×4 and TP53 G×4. Blood has ~2× the error of tumors at almost every spot. That comes from the run,
+   not from its lower read depth: cutting tumors down to blood depth keeps their error at 2% vs 3.8%
+   (`depth_bootstrap_report.md`).
+2. **Four errors appear only in tumors, and they are still the machine.** RB1 T×5 ±1, APC A×4 −1 and KRAS
+   T×4 −1 are in 19–28 of our 38 tumors. In ~4,900 public prostate cancers sequenced on Illumina, none of these
+   changes appears. A real cancer mutation cannot be that common in our tumors and absent from 4,900 others
+   (p < 1e-50).
+3. **No convincing cancer mutation.** All 8 tumor alleles above the other tumors are in one sample, B340, which
+   is noisy everywhere (59 odd spots vs 2 in a typical tumor), so all 8 are low confidence. The blood cohort has
+   its own noisy sample, VP_3434.
+4. **One possible inherited variant, in blood.** In VP_4251, 52% of reads (271/522, 48% and 54% per strand)
+   carry PTEN A×6 → A×7, against ~3% in the other blood samples. Half the reads is what one changed copy from
+   birth gives. The change breaks the PTEN protein (N323Kfs*2) and is seen in 8 public prostate cancers. A
+   heritable broken PTEN copy would be clinically significant (PTEN hamartoma tumor syndrome), but this is one
+   sample without a repeat and with no gnomAD record. It needs confirmation by another method on a new sample;
+   we report it to the mentor rather than draw conclusions.
+5. **Limit of the method.** Real prostate homopolymer frameshifts exist but are rare: the most common, APC A×6
+   +1, is in 34 of ~4,900 patients (< 1%). At such spots the machine already misreads 2–9% of reads, so a real
+   mutation must reach about 10% of reads to stand out (5% at clean spots). "No cancer mutation found" means
+   none strong enough to rise above the machine noise. Detection limits per spot are in `two_cohort_report.md`.
 
 **Where the panel is least stable** (tumor, median share of reads not at the reference length, usable sites):
 
@@ -163,12 +218,27 @@ unavailable. The compared ATM T×8 interval has measurable instability and a str
   donor would help establish origin. An absent exact gnomAD record leaves its frequency unknown.
 - **Tumor B340.** This sample has 59 outlier calls in the separate QC summary, compared with a tumor
   median of 2. The saved classifier identifies ALK C×6 −1, PIK3CA C×5 −1 and MET T×4 +1 as
-  `somatic_candidate` with pooled support of 10–15%. The tumor screen calls those same observations
-  `noise` with `in_blood;noisy_sample`. Its 38 tumor outliers include 35 `noise` and 3 `low_confidence`.
+  `somatic_candidate` with pooled support of 10–15%. The two-cohort rules agree: all 8 tumor
+  `somatic_candidate` calls (ALK, VHL, 2× PIK3CA, 2× FGFR3, MET, RB1; 7–16%) are in B340, all with
+  `low` confidence because B340 is the noisy sample of the tumor cohort. The blood cohort has its own
+  noisy sample, VP_3434 (48 outliers, cohort median 6).
   VP_3434 ranks 1st, 3rd and 1st in adequately covered blood for the three exact alleles. The shared index
   `018` and the ranks are descriptive. Sample identity, contamination and a shared run require
   independent evidence. NOTCH1 in B340 remains `uncertain` given strand disagreement and the distinct
   evidence assessments. PIK3CA passes a 5-point margin and becomes uncertain at 6 points.
+- **Cancer or machine?** No recurrent tumor allele looks like prostate cancer. 494 alleles are
+  systematic in both cohorts (`machine_shared`, e.g. ATM T×8 −1, PDGFRA G×4 −1, TP53 G×4 −1); 4 are
+  systematic in tumors only (RB1 T×5 ±1, APC A×4 −1, KRAS T×4 −1) but carried by 19–28 tumors, while no
+  homopolymer indel at these sites appears in the public prostate cohorts (`machine_tumor_run`, p < 1e-50).
+  None is `possible_cancer`. The most frequent real prostate homopolymer frameshift, APC A×6 +1 (T1556Nfs*3),
+  is in 34 of ~4,900 public tumors (< 1%); at that allele our tumors already carry 3.8% machine noise, so a
+  real one must exceed ~10% to be seen. B340 shows it at 10.6%, but on one strand (30% forward, 4% reverse),
+  so it is called noise. Detection limits for all known prostate frameshifts are in
+  `results/two_cohort_report.md`.
+- **Blood PTEN is a known cancer frameshift.** The VP_4251 PTEN A×6 +1 (N323Kfs*2) is reported in 8 public
+  prostate cancers. At 52% on both strands in the blood of a woman without blood cancer, it would be a
+  germline truncating PTEN variant if real. That would be clinically significant, so it needs independent
+  confirmation (another method or another sample from the donor) before any conclusion.
 - **Sample relationships.** B351 and B355 have similar profiles within each named comparison.
   The secondary tumor screen also uses name-based grouping for its replicate checks. These are descriptive
   comparisons with unresolved identity. Technical reproducibility requires verified same-material repeats.
@@ -180,7 +250,7 @@ confirmation. gnomAD lookups distinguish records that are filtered, missing, una
 lookup shortlist. Those categories supply no reliable frequency. The synthetic check calibrates an
 individual strand model on known counts. The cohort comparison reports agreement between methods.
 
-Generated reports are in `results/strand_bias_report.md` and `results/somatic_candidates_report.md`.
+Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_report.md` and `results/depth_bootstrap_report.md`.
 
 ## Layout
 - `BioHackathon_ALT_2026/` — organisers' data (hg19, FASTQ, BED). Large files are not in git.
@@ -203,9 +273,14 @@ Generated reports are in `results/strand_bias_report.md` and `results/somatic_ca
 - `scripts/strand_bias_test.py` → `results/hp_strand_bias.tsv` (sample × homopolymer × alt length: per-strand counts,
   Fisher p/q, fold, status `balanced` / `strand_biased` / `untestable`), `results/hp_strand_bias_cohort.tsv`
   (homopolymer × alt length × group), `results/strand_bias_report.md` (generated summary).
-- `scripts/somatic_candidates.py` → `results/hp_somatic_candidates.tsv` (tumor alleles far above the other tumors, with
-  every reason for/against a real mutation and a verdict `candidate` / `low_confidence` / `recurrent` / `noise`),
-  `results/hp_sample_noise.tsv` (outlier profile per tumor), `results/somatic_candidates_report.md`.
+- `scripts/fetch_prostate_catalog.py` → `results/prostate_catalog_hits.tsv`, `results/prostate_catalog_studies.tsv`
+  (indels at panel homopolymers in 6 public prostate cancer studies from cBioPortal; the only online step, output committed).
+- `scripts/two_cohort_rules.py` → `results/hp_cohort_outliers.tsv` (sample × allele outliers inside each cohort, with
+  label, confidence, reasons, prostate catalogue and gnomAD support), `results/hp_cohort_comparison.tsv` (allele ×
+  both cohorts: medians, carriers, detection limit, catalogue rate, verdict), `results/hp_sample_noise.tsv` (outlier
+  profile per sample, per cohort), `results/two_cohort_report.md`.
+- `scripts/depth_bootstrap.py` → `results/depth_bootstrap.tsv`, `results/depth_bootstrap_report.md` (thinning tumors
+  to blood depth keeps the 2× error gap: the gap is the run, not the depth).
 - `scripts/classify_homopolymer_variants.py` → `results/hp_variant_classification.tsv` and `results/hp_population_annotations.tsv`.
 - `notebooks/03_classification.ipynb` — classification summary, case studies, threshold sensitivity, and a comparison with a beta-binomial noise model.
 - `openspec/` — change proposals and specs (OpenSpec), one per pipeline step, with design decisions and measured results.
@@ -330,12 +405,13 @@ python scripts/alignment_qc.py                                       # ~30 s
 python scripts/count_homopolymer_lengths.py                          # ~2 min, 8 workers
 python scripts/cohort_stats.py                                       # seconds
 python scripts/strand_bias_test.py                                   # ~45 s, no BAM access
-python scripts/somatic_candidates.py                                 # ~2 s
+python scripts/fetch_prostate_catalog.py                             # online, ~1 min; output is committed
+python scripts/two_cohort_rules.py                                   # ~3 s, offline
 python scripts/classify_homopolymer_variants.py                       # uses the saved gnomAD annotations
 jupyter lab notebooks/01_eda.ipynb
 ```
 Every step except alignment and classification runs an assert-based self-check before touching data; the counting,
-cohort, strand and somatic steps write byte-identical outputs on re-run.
+cohort, strand, two-cohort and bootstrap steps write byte-identical outputs on re-run.
 
 ## Reproduce the reports offline
 
