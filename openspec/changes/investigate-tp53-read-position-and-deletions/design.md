@@ -1,0 +1,20 @@
+## Context
+
+The three sites were selected after seeing ALT and external summaries. The parked GIAB analysis motivates a 5′-distance check. Its off-panel observation is background only. PRJEB20222 is an external comparison already examined. [Orsini et al., Table S3](https://doi.org/10.1038/s41598-018-30330-y) records recurrent calls on MinION. [Singh et al., Fig. 5B](https://www.jmdjournal.org/article/S1525157813000901/pdf#page=13) illustrates another sequence in exon 4. Neither establishes the strand mechanism here.
+
+## Goals / Non-Goals
+
+Measure marginal, shared-read and conditional one-base loss rates. Assess whether available start variation can separate position from locus. Exclude causal chemistry claims, clinical classification, model changes, new downloads and GIAB processing including HG005.
+
+## Decisions
+
+1. Fix hg19 chr17 half-open intervals [7579409,7579413), [7579432,7579436), [7579462,7579466) as A, B, C. Verify CAGGGGCC and ALT amplicon AMPL7171268243. Keep ALT tumor, ALT blood and the 89 selected PRJEB20222 accessions separate. Do not assume identical primer boundaries or independent patients.
+2. Classify each site on each primary alignment using the existing flank, clipping and mapping rules. A loss is observed length three. Keep other counted lengths in the denominator and repeat with lengths three and four only. Missing calls remain missing. Compare single-site, pairwise and all-three support, including the eight binary patterns on complete reads. Reconcile with results/hp_length_counts.tsv and work/prjeb20222/full_counts.tsv before interpretation.
+3. Use CIGAR-mapped upstream flank anchors to count query bases before each run from the sequenced end. Reverse query indices on reverse alignments, include soft clips, flag hard-clipped reads with unknown distance. Use aligned reference distance from the 5′ boundary for grouping so an upstream deletion cannot itself shift the distance category. Exclude clipped reads from the primary distance contrast. Report the effect of including soft clips separately. Neither distance measures flow cycle.
+4. For each sample, site and strand compare the nearest and farthest occupied 10-base reference-distance bins with ≥25 counted reads each and median distance separation ≥10 bases. Select bins by support alone. Report far minus near in percentage points and the start distribution. If starts are fixed, cross-site contrasts remain descriptive.
+5. Primary pair B → A on reverse reads targets the strongest ALT locus. Report all three G4 pairs in sequencing order on both strands. For each sample and strand tabulate both losses, earlier only, later only and neither. Estimate the later loss rate difference given earlier loss versus earlier reference length. Use the same earlier classes for the paired table, tabulating other earlier lengths separately. Require ≥10 reads per earlier class for a rate contrast. Also stratify by aligned 5′ start bin and report observed versus expected joint counts, summing products of marginal counts divided by stratum size. Show strata with no variation and repeat on complete triples.
+6. Report medians across eligible samples and descriptive 95% percentile intervals from 2,000 sample-level bootstrap resamples with seed 2026 when ≥10 samples contribute. Show exact support below that threshold. Other pairs and the intervening G5 at 7579419 and the adjacent G6 at 7579470 are exploratory. For G5/G6 use reference length minus one. Report how many intervening runs were callable before interpreting temporal order.
+
+## Risks / Trade-offs
+
+Shared read quality, clipping, amplicon geometry and selection of spanning reads can create associations. Check the primary pair within start bins and after excluding low-quality flanks (minimum base quality 20 on both sites). Shared read order cannot prove error propagation. Keep read identities local. Publish aggregate tables and a Ukrainian report in results/tp53_reads/ and link it from the presentation, including negative or unavailable findings.
