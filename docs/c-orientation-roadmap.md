@@ -8,7 +8,7 @@
 
 ## 1. Зовнішня перевірка на HG002 і HG003
 
-[OpenSpec](../openspec/changes/validate-giab-c-orientation/proposal.md) · [дизайн](../openspec/changes/validate-giab-c-orientation/design.md) · [завдання](../openspec/changes/validate-giab-c-orientation/tasks.md)
+[OpenSpec](../openspec/changes/archive/2026-12-20-validate-giab-c-orientation/proposal.md) · [дизайн](../openspec/changes/archive/2026-12-20-validate-giab-c-orientation/design.md) · [завдання](../openspec/changes/archive/2026-12-20-validate-giab-c-orientation/tasks.md)
 
 Із 964 зафіксованих позапанельних локусів 273 мають референс CCCC і 246 — GGGG. За [попереднім обліком покриття](../results/hg003/loci.tsv) повні дані обох донорів очікуємо на 241 CCCC та 203 GGGG. Це перевірка доступності, частоти делецій ще належить виміряти. Чотири прогони на донора — технічні повтори. HG002 і HG003 споріднені.
 
