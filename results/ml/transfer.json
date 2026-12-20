@@ -1,0 +1,18 @@
+{
+  "alt_frozen_sha256": {
+    "configuration.json": "8afdea8fd32b3d7bf1c19ab66dc8442f7547209293972b6c1e0c1c1d6bc6985b",
+    "feature_schema.json": "2cbea24d3c226ca2852ea3eb81489892052c913fb04f3385a1dab263b2f94321",
+    "features.tsv": "d18e53b8683169141640083b78dbdcd1c1cd9dc3f80321b8740fa9949134d528",
+    "predictions.tsv": "633e8cf023b5bd770fe49f2ace710f9cb2e4e43464bf59706d4002b6d5f33b2b",
+    "splits.json": "9f40d0bdecb0bbdf4f5535ac4b36d8ca753a9c3a4ff8170720f1fc19ad19e56a"
+  },
+  "donor": "HG002",
+  "hg005_used": false,
+  "independent_validation": false,
+  "pilot_frozen_sha256": {
+    "folds.tsv": "7cb8d1229bb08242166b60d19d4cde7f443527beb72a550b7bf6556a421e407f"
+  },
+  "pilot_intervals_sha256": "a366b6e7021b25b4ebb3eb2887130b5ffab845812f9242f18ffa8687692d27f4",
+  "retrospective": true,
+  "shared_sites": 287
+}

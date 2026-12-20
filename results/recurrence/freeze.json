@@ -1,0 +1,100 @@
+{
+  "budget": 20,
+  "configuration": {
+    "base_rate": {
+      "column": "base",
+      "fallback": "training prevalence"
+    },
+    "combined": [
+      "ref_length",
+      "base",
+      "left_adjacent",
+      "right_adjacent",
+      "flank_gc",
+      "flank_entropy",
+      "same_base_density",
+      "longest_neighbor_run",
+      "forward",
+      "reverse"
+    ],
+    "constant": 0.5,
+    "group": "chrom",
+    "logistic": {
+      "C": 1.0,
+      "options": {
+        "alpha": 1.0,
+        "class_weight": null,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "solver": "lbfgs"
+      },
+      "penalty": "l2"
+    },
+    "motif": {
+      "columns": [
+        "forward",
+        "reverse"
+      ],
+      "reduction": "max"
+    },
+    "preprocessing": {
+      "categorical": [
+        "base",
+        "left_adjacent",
+        "right_adjacent"
+      ],
+      "encoder": "OneHotEncoder(handle_unknown=ignore)",
+      "numeric": "StandardScaler"
+    },
+    "sequence": [
+      "ref_length",
+      "base",
+      "left_adjacent",
+      "right_adjacent",
+      "flank_gc",
+      "flank_entropy",
+      "same_base_density",
+      "longest_neighbor_run"
+    ],
+    "strategies": [
+      "constant",
+      "base_rate",
+      "motif",
+      "sequence",
+      "combined"
+    ]
+  },
+  "draws": 2000,
+  "event_threshold": 0.1,
+  "fitted_hash": "0159e484a4ff1600f4d8b01e209ececee0ae5590",
+  "min_events": 3,
+  "outputs": {
+    "hg_scores.tsv": "2410668291353f250763198c502912ea38b9382f8d4c141de6ce5534d0af34ae",
+    "metrics.tsv": "6aaf5a70f8ef528cd11a0f33a888cdd9fc1e8cbf0926d98e963523f38a843183",
+    "omission_scores.tsv": "e7d5a56a6bcce5266b46effb9b47f859e2ca8e5f50568c181becb1ac0b4cc06b",
+    "regions.tsv": "4577bb8d6eb6c7606986232f187708f5399ab2e3f843ec53cb0b50c9e84f536d",
+    "sensitivity.tsv": "40269a42ffe4dffc723f0c87eb571075737cc6c13def1a515d1ec4404bc6ddcf"
+  },
+  "promising": true,
+  "seed": 2026,
+  "sha256": {
+    "results/motifs/cohort.tsv": "8f73d52c107b7ac2c5b64cca1bc8718e4b4a0239d534b94a5d47d239a129c600",
+    "results/motifs/recurrence.tsv": "36affa01cbcfc8a312d55e77cad3cb55d8624cd9fd206996739196f71e32a190",
+    "results/motifs/runs.tsv": "e911ee256da25f192ff948306d1202eefdd5099f9a5e96829f3fc56059b9d9bc",
+    "scripts/giab_pilot.py": "69663b61e6e4e262c9e524199fdbdbafb27ecdbdce4b283d2ac066a551ad735b",
+    "scripts/hg002_repeats.py": "26e81f6534565c9d990a563067819a71d944f838b46a7cc07c1b8deb23bcd058",
+    "scripts/homopolymer_features.py": "1d732a7e80fc1321d75a286f8411a8191b41df736da22266296b01ddd9fe454b",
+    "scripts/homopolymer_metrics.py": "38b15a50bc47b624b7aa1a94eb2a1383993caf7cbdfafebda4498137629a8036",
+    "scripts/recurrence.py": "e2343793e4b8e304b01f1fb46699cf73c9bfa65d1a2fda223b0b51fa70e7eea4",
+    "scripts/recurrence_data.py": "bbae00d0fb2f6ade8a7ddaacd76ae9edefa3fd3655af2f12344abf6b245975b4",
+    "scripts/recurrence_metrics.py": "1c54da3f48c7686aa3e838fd9be25f3a76d8c5343438332f8bded08a1add2c7f",
+    "scripts/recurrence_models.py": "fc792bfe3d2811a08a03cc70607591ec90667a02bf5245004dc72a890f900738"
+  },
+  "split": "leave one chromosome out",
+  "versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.10.0"
+  }
+}

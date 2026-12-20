@@ -1,0 +1,15 @@
+group	method	n	flagged_sample	needlestack	samples	loci	rule_shortlist	cohort_shortlist
+blood	balanced	19069	2	1	13	15	1	1
+blood	z	19069	7	8	11	18	1	1
+blood	lof	19069	3	2	13	17	1	1
+blood	isolation	19069	1	0	18	4	0	0
+blood	local_if	19069	0	0	13	9	0	0
+blood	evidence	19069	6	3	12	19	1	1
+blood	review	19069	6	3	12	19	1	1
+tumor	balanced	28151	5	5	10	9	3	4
+tumor	z	28151	17	10	4	20	3	4
+tumor	lof	28151	1	0	10	12	0	0
+tumor	isolation	28151	2	0	15	5	0	0
+tumor	local_if	28151	0	0	14	3	0	0
+tumor	evidence	28151	7	5	11	12	3	5
+tumor	review	28151	7	5	11	12	3	5

@@ -1,0 +1,94 @@
+{
+  "baseline_map": {
+    "4": 0.0141,
+    "5": 0.037500000000000006,
+    "6": 0.0912,
+    "7": 0.1714,
+    "8": 0.30295
+  },
+  "dependencies": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.16",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "model": {
+    "family": "baseline",
+    "features": "length",
+    "objective": "median",
+    "parameter": null
+  },
+  "model_sha256": "be848118dcabd5fbd8d5ade097b6c8dad82440e97ede092ed270cf4b6a4c718c",
+  "reload_atol": 1e-12,
+  "schema": {
+    "categorical": [
+      "base",
+      "left_adjacent",
+      "right_adjacent"
+    ],
+    "coordinates": "hg19 0-based half-open",
+    "feature_sets": {
+      "geometry": [
+        "ref_length",
+        "base",
+        "left_adjacent",
+        "right_adjacent",
+        "flank_gc",
+        "flank_entropy",
+        "same_base_density",
+        "longest_neighbor_run",
+        "dist_to_edge"
+      ],
+      "length": [
+        "ref_length"
+      ],
+      "length_base": [
+        "ref_length",
+        "base"
+      ],
+      "sequence": [
+        "ref_length",
+        "base",
+        "left_adjacent",
+        "right_adjacent",
+        "flank_gc",
+        "flank_entropy",
+        "same_base_density",
+        "longest_neighbor_run"
+      ]
+    },
+    "flank_size_each": 10,
+    "target": "ALT tumor median fraction of retained reads with non-reference length",
+    "version": 1
+  },
+  "source_sha256": {
+    "results/giab/folds.tsv": "7cb8d1229bb08242166b60d19d4cde7f443527beb72a550b7bf6556a421e407f",
+    "results/warmup_homopolymers.tsv": "4098f945a4762cf75cdc17aedbfe029b069a410e276eddc17aa4a65ef3708d29"
+  },
+  "training_support": {
+    "4": {
+      "amplicons": 171,
+      "loci": 295
+    },
+    "5": {
+      "amplicons": 72,
+      "loci": 92
+    },
+    "6": {
+      "amplicons": 21,
+      "loci": 22
+    },
+    "7": {
+      "amplicons": 8,
+      "loci": 8
+    },
+    "8": {
+      "amplicons": 2,
+      "loci": 4
+    }
+  },
+  "version": 1
+}

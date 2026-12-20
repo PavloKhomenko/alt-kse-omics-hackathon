@@ -86,14 +86,15 @@ for both groups and the QC status.
 - **THEN** column 5 is `REF=AAAAAAA;OBS=AAAAAA;ANCHOR=<base before the run>`
 
 ### Requirement: Explanatory notebook
-`notebooks/02_cohort.ipynb` SHALL run top to bottom from the result tables alone, without BAMs. It SHALL contain, each with
-at least one figure or table and a short interpretation in Ukrainian: the site exclusion funnel, the tumor vs blood batch
-effect, homopolymers near and across amplicon edges, strand coverage and strand-specific error, the long-run problem, the
-instability ranking, and odd samples and sites (replicate concordance, the B343 sample, outlier alleles).
+`notebooks/02_cohort.ipynb` SHALL run top to bottom from the result tables alone, without BAMs. It SHALL include a figure or table and a short Ukrainian interpretation for each of the following topics — site exclusion funnel, tumor versus blood differences and possible batch effects, homopolymers near and across amplicon edges, strand coverage and strand-specific error, the long-run problem, instability ranking, replicate concordance where verified, B343 and outlier alleles. It SHALL distinguish descriptive similarity from verified replication and leave biological origin unresolved without supporting evidence.
 
 #### Scenario: Clean execution
 - **WHEN** the notebook is executed with `jupyter nbconvert --execute`
 - **THEN** it finishes without errors and its figures are stored in the notebook
+
+#### Scenario: Unverified repeat samples
+- **WHEN** the B351 or B355 comparisons lack verified replicate evidence
+- **THEN** the report describes similarity only and draws no estimate of technical reproducibility from these comparisons
 
 ### Requirement: Reproducible and checkable
 The step SHALL be one command, deterministic for the same inputs, and SHALL run an assert-based self-check of the QC
@@ -102,3 +103,21 @@ rules and the `REF/OBS/ANCHOR` formatting before reading the result tables.
 #### Scenario: Re-run gives identical outputs
 - **WHEN** the step is run twice
 - **THEN** all four output files are byte-identical
+
+### Requirement: Measurement coverage accounting
+The report SHALL reconcile all warm-up intervals against the QC inventory and distinct ranked intervals, list missing intervals with exclusion reasons and eligible sample counts per group, and explain the effect of read rejection on measured fractions.
+
+#### Scenario: No eligible measurements
+- **WHEN** the current NPM1 13-base run has no samples reaching 100 counted reads
+- **THEN** the report identifies it as unmeasurable, shows its read rejection breakdown and leaves instability unavailable
+
+### Requirement: Strict region list in the organisers' format
+The step SHALL also write `results/homopolymer_hotspots_strict.bed`: the `bedDetail` track line, then exactly six tab-separated columns per line as in `Homopolymer_Hotspots_Example.bed` (chrom, start, end, name, `REF=<run>;OBS=<observed run>;ANCHOR=<base before the run>`, amplicon), with no header line. It SHALL contain only alleles whose length differs from the reference, in the same order as `homopolymer_hotspots.bed`.
+
+#### Scenario: Reference length is not listed
+- **WHEN** the lines for an 8-base T run are read
+- **THEN** no line has `OBS` equal to `REF`, and deletions of the whole run appear as `OBS=`
+
+#### Scenario: Same ranking as the detailed file
+- **WHEN** the strict file is compared with `homopolymer_hotspots.bed` after removing reference-length lines and extra columns
+- **THEN** the two are identical

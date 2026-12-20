@@ -1,0 +1,11 @@
+chrom	start	end	group	sample	left_pp	right_pp	shift_pp	flip	large	subset	left	right	gene	amplicon	positive	category
+chr19	1220311	1220315	tumor	IonXpress_023-B348	-2.605660738	0.1721170396	2.777777778	True	False	own	original	bwa	STK11	AMPL7174412586	False	G4_control
+chr5	149433600	149433604	blood	IonXpress_005-VP_4244_HS_v2	-8.571428571	-3.03030303	5.541125541	False	True	own	original	bwa	CSF1R	AMPL7171033123	False	G4_control
+chr5	149433600	149433604	blood	IonXpress_018-VP_3434_HS_v2	-21.42857143	-4.864864865	16.56370656	False	True	own	original	bwa	CSF1R	AMPL7171033123	False	G4_control
+chr7	116411850	116411854	tumor	IonXpress_023-B348	0.07226617594	-0.0737173451	-0.145983521	True	False	own	original	bwa	MET	AMPL7171032979	False	G4_control
+chr9	21971132	21971136	blood	IonXpress_012-VP_3462_HS_v2	0.331056227	-0.1214136775	-0.4524699045	True	False	own	original	bwa	CDKN2A	AMPL7171268230	False	G4_control
+chr19	1220311	1220315	tumor	IonXpress_023-B348	-2.605660738	0.1721170396	2.777777778	True	False	own	mini	bwa	STK11	AMPL7174412586	False	G4_control
+chr5	149433600	149433604	blood	IonXpress_005-VP_4244_HS_v2	-8.571428571	-3.03030303	5.541125541	False	True	own	mini	bwa	CSF1R	AMPL7171033123	False	G4_control
+chr5	149433600	149433604	blood	IonXpress_018-VP_3434_HS_v2	-21.42857143	-4.864864865	16.56370656	False	True	own	mini	bwa	CSF1R	AMPL7171033123	False	G4_control
+chr7	116411850	116411854	tumor	IonXpress_023-B348	0.07226617594	-0.0737173451	-0.145983521	True	False	own	mini	bwa	MET	AMPL7171032979	False	G4_control
+chr9	21971132	21971136	blood	IonXpress_012-VP_3462_HS_v2	0.331056227	-0.1214136775	-0.4524699045	True	False	own	original	mini	CDKN2A	AMPL7171268230	False	G4_control

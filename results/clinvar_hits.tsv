@@ -14,3 +14,4 @@ tumor	IonXpress_018-B340	FGFR3	chr4:1803482	G×4	1	somatic_candidate	low	0.0653	
 tumor	IonXpress_018-B340	FGFR3	chr4:1803492	G×5	1	somatic_candidate	low	0.1203	1			no matching record				
 blood	IonXpress_018-VP_3434_HS_v2	EGFR	chr7:55241605	C×7	-1	blood_low_vaf	low	0.3581	17	1046363	NC_000007.14:55173911:CCCCCCC:CCCCCC	NM_005228.5(EGFR):c.2062-3del	Conflicting classifications of pathogenicity	criteria provided, conflicting classifications	EGFR-related lung cancer; Malignant neoplasm of lung; Hereditary cancer-predisposing syndrome	
 tumor	IonXpress_018-B340	MET	chr7:116411896	T×4	1	somatic_candidate	low	0.1129	2			no matching record				
+blood	IonXpress_018-VP_3434_HS_v2	GNAQ	chr9:80409491	C×5	-1	blood_low_vaf	low	0.1772	0			no matching record				

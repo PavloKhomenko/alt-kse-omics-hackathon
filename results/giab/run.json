@@ -1,0 +1,378 @@
+{
+  "benchmark": "GRCh37 v4.2.1",
+  "bytes": 167593845,
+  "cached_bytes_at_start": 195995391,
+  "donor": "HG002",
+  "elapsed": 87.275,
+  "frozen": {
+    "folds.tsv": "7cb8d1229bb08242166b60d19d4cde7f443527beb72a550b7bf6556a421e407f"
+  },
+  "hits": 7,
+  "intervals_sha256": "a366b6e7021b25b4ebb3eb2887130b5ffab845812f9242f18ffa8687692d27f4",
+  "limit": 2147483648,
+  "probe": {
+    "amplicons": [
+      "AMPL7153171366",
+      "AMPL7157187804",
+      "AMPL7163239705",
+      "AMPL7169216908",
+      "AMPL7170080161",
+      "AMPL7170097062",
+      "AMPL7170097240",
+      "AMPL7170135608",
+      "AMPL7170325655",
+      "AMPL7171257895"
+    ],
+    "bytes": 18449389,
+    "eligible": 17,
+    "estimated_seconds": 68,
+    "median_depth": 140.0,
+    "remaining_span_bytes": 149144456,
+    "seconds": 8.98,
+    "sites": 21
+  },
+  "reference": "GRCh37 autosomes M5 verified",
+  "resources": {
+    "0-262144.bgzf": {
+      "sha256": "d7168da522c8fab3b43e6fa19e3017c199594a0e01c9228cc04e934c92ad8383",
+      "size": 262144,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "10117794513-10118860750.bgzf": {
+      "sha256": "b0e4797f0456cdca035ba6781219683e091e92842f302667609f33be2a9b89c4",
+      "size": 1066237,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "10265210555-10266767963.bgzf": {
+      "sha256": "dc510705b57a08e6147c9c42a41c934fa7013e17ad38b44ba13b89f453a23529",
+      "size": 1557408,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "12425491697-12430504151.bgzf": {
+      "sha256": "b5cd1e58415c9733800baeb4e2e80b2bdd16d799c0e9d17670bf7f0ef38735f6",
+      "size": 5012454,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "12890312739-12893775915.bgzf": {
+      "sha256": "a70a85c59fd41fa43eae8f9dd6dc590e14f5cb5de1791d2f371c30095c0ccbab",
+      "size": 3463176,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "13463252199-13467316586.bgzf": {
+      "sha256": "873267664ae50ba6755312f62efad393698095aa81fe5c3573a6ac52419bcf64",
+      "size": 4064387,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "13467441975-13469320278.bgzf": {
+      "sha256": "3e422e69b81269d8980164a7170e77c5b4575d43288242aad67ff580a36f80a8",
+      "size": 1878303,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "13469541200-13478141612.bgzf": {
+      "sha256": "7a7aef9edd4024569c277e13b97ae369572aa28b6a9ec1168779fc393eccc176",
+      "size": 8600412,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "14391698335-14393844483.bgzf": {
+      "sha256": "b2288fe1ba9259b81b10e565df933e4c9196bd8109084dd1263dd742efabb464",
+      "size": 2146148,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "15718596295-15725179576.bgzf": {
+      "sha256": "37f565c705a775bbc2f651b31728e6d0c6124eee25e352543638fea7dfd67b0c",
+      "size": 6583281,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "16489769332-16496934615.bgzf": {
+      "sha256": "2caae559daad6c9910b315aaa8779f4c2bec9f45d84e0504c9215f83e4885839",
+      "size": 7165283,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "16805621542-16805895556.bgzf": {
+      "sha256": "27598b3169efce66191037d899f8f4d0b6e106d3d3a4339a45a722953e28e1bc",
+      "size": 274014,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "1718693291-1724448337.bgzf": {
+      "sha256": "01bda94a29edc3996e227a3fcc7bd7073b3c71c25ac6d9e17e5a4eb663d68075",
+      "size": 5755046,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "20546731355-20552330347.bgzf": {
+      "sha256": "76654068469d559f17bc2f3bf1e2a81d0be5019b9cf022b31593793aaaa025af",
+      "size": 5598992,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "21554056933-21556235155.bgzf": {
+      "sha256": "5f09bbca5b261ae0af95b3443f7a04ae6d9c816ea322ac4fc016321ca86f2e9c",
+      "size": 2178222,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "21556559729-21560138841.bgzf": {
+      "sha256": "23db86c11af08938f6f2cfc8268976adfd33dff0a72b0e6144b7087c10f31c85",
+      "size": 3579112,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "21729086079-21732656132.bgzf": {
+      "sha256": "5f6a3316bc676aa62c7a1db9c7e254b4e08e3fc78d854497fa1163997858e03b",
+      "size": 3570053,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "21931412613-21932941605.bgzf": {
+      "sha256": "44e9bc80b34b560d4637faed2a9b6106ec4a11a1a4c6566e04e5ca22589c0aeb",
+      "size": 1528992,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "22082811549-22085025408.bgzf": {
+      "sha256": "dbe527bd78679097ad4f94a34cf5482766c4f6ecbeadca0465017617b32f8c2c",
+      "size": 2213859,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "22905876582-22910001656.bgzf": {
+      "sha256": "5bb8640cf76799555602a801748fadc3ead90f1970f758d6cce58a30fbe5404a",
+      "size": 4125074,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "24140866364-24142406313.bgzf": {
+      "sha256": "6cb8d3ed673762aee55c15d063a9c51d51f48a03e6b05f0496121f05250bea6f",
+      "size": 1539949,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "24319905024-24320284361.bgzf": {
+      "sha256": "fcfc1d1308de661b2f1129502537e9669f3a996c1dffe90b8c5e764fc9deb4e7",
+      "size": 379337,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "24828006561-24828308519.bgzf": {
+      "sha256": "99dab40f49c1527b5b3867a17d47af6544360487ae65da700c078cef155395a9",
+      "size": 301958,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "25895124204-25898838971.bgzf": {
+      "sha256": "15b0de1f0597b1c8c44307d8f4591a8225943be3815e57fe4aa95d8aaaf9d7f1",
+      "size": 3714767,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "26187193106-26194667103.bgzf": {
+      "sha256": "90e7413341202f334f623b272edadab0f76381c667c2ad7ada549a81da114eb7",
+      "size": 7473997,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "262144-2097152.bgzf": {
+      "sha256": "f7bc9fdd76a626e85b1b1a178961becc5859b3bb9e3cd915f8e4edd51d1e537c",
+      "size": 1835008,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "26795746042-26800921520.bgzf": {
+      "sha256": "6bd991ef272df02e5c5bfe25192b0995f62f0ae7b61b6e0875e9005701c4a3e2",
+      "size": 5175478,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "27495767173-27496745845.bgzf": {
+      "sha256": "56ea2f25b55c5149f6fd3a84668a7ed37c810971c7e18f89d8f18a1c7d4236e4",
+      "size": 978672,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "27496890883-27498129648.bgzf": {
+      "sha256": "9d7c6c0402f9413a5b15a612d9fa693112b55a5cdfd9dcb85b32364cda9c203a",
+      "size": 1238765,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "28229105272-28230429055.bgzf": {
+      "sha256": "56a7213a836da09f72e7d8ad95136e9e8ea8f2a1242d8166be3ade149b7bccc9",
+      "size": 1323783,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "28496605630-28497676976.bgzf": {
+      "sha256": "912c8b664efddeee7d158ca8800db588ace92d68c1951798423d2fecccae0f09",
+      "size": 1071346,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "2910266692-2911309735.bgzf": {
+      "sha256": "9064a3485b61c577e2d47cfd95589f22418b2d8cb1bcbaf724396ebbd6671a83",
+      "size": 1043043,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "31118938209-31121663340.bgzf": {
+      "sha256": "91b7f7386c5e8ab750fe796e5b80c10ae8bccf7b3980adc3910a20fca9b98bd0",
+      "size": 2725131,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "31123046317-31126087849.bgzf": {
+      "sha256": "2bf573c8bf701b8e4c41db3fbf4f02e879c9398f985d7aaa6c12530270817bf3",
+      "size": 3041532,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "31126986243-31130718192.bgzf": {
+      "sha256": "ba47c658520ad78d5470eb14a81fd282933de6f1732eeccb44e94182acc5ec80",
+      "size": 3731949,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "32386427421-32386983529.bgzf": {
+      "sha256": "b519387f547d2678dcff63cc93cfce667430bf8063e61fb51013e1dc88a0f1bc",
+      "size": 556108,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "32387367308-32387727537.bgzf": {
+      "sha256": "c2e62ca6cfd66936c747ae146eafe576365992dd14468c18ca9ce5b3a82518bd",
+      "size": 360229,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "34178462571-34179563248.bgzf": {
+      "sha256": "2df514c12981cc863c92bdafed9db55bbb7693e23e553e11a7f57acbc849b7a1",
+      "size": 1100677,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "34180123103-34181275881.bgzf": {
+      "sha256": "d6970a9f8e55a2d4964d55b55087f68fa7a5e80875ea68e21d908761c09becff",
+      "size": 1152778,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "34382221102-34385173458.bgzf": {
+      "sha256": "4772b199d8c5162ced7387efeae9ed9c11e6152d1a6335fc6cde6a0ac0ac87f9",
+      "size": 2952356,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "34878650565-34882259260.bgzf": {
+      "sha256": "29a07ead9d0c8b667af7960ec120f9a3b570b14b3e2a8a475f4c86ab2d5b6b6e",
+      "size": 3608695,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "35151759548-35154331925.bgzf": {
+      "sha256": "0bdac96eab8483f6a3845a82c3fdb0044a1a7b21661e7e5d940e4242c1f0afc3",
+      "size": 2572377,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "35154851122-35156759524.bgzf": {
+      "sha256": "32422a67c6a244f4edec07b29b4bcebfefe01d016aad72cb7b63ae92fa1d564c",
+      "size": 1908402,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "37223681045-37227579057.bgzf": {
+      "sha256": "adee0ae54838ce1db5abac58cb0b5e90d178720dc86d3d9ad4562b354b151c08",
+      "size": 3898012,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "39014943054-39019313977.bgzf": {
+      "sha256": "ada943e30f3a226dede8cf577f15de4bd64c9cc2cce59b046e82744f7ff6a786",
+      "size": 4370923,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "40997381071-41001701662.bgzf": {
+      "sha256": "80c0df3b94fd37db2ca575901511ec283880cff1d07e956540ad44e49546c956",
+      "size": 4320591,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "42120201878-42123024453.bgzf": {
+      "sha256": "37e474be40d36355a93ca7c96287d66d578cd5e773b2ea26fd892e017689c48c",
+      "size": 2822575,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "43203178444-43209014436.bgzf": {
+      "sha256": "54e1833e14786eac45a43e7ecc1d27dbf18199e0c6f28ce7bcd8403078ae08f7",
+      "size": 5835992,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "45601160051-45604157272.bgzf": {
+      "sha256": "f4d62a89a7956cad7ede7e90f44e2e8b14f535749bb960833d9b30529241c9ab",
+      "size": 2997221,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "45918628846-45920472010.bgzf": {
+      "sha256": "3d2ed3298f6e99fe02053dee5dd9a33adfe9e05958a8fbd5cf6d8075e1014c0b",
+      "size": 1843164,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "46046151654-46047711302.bgzf": {
+      "sha256": "a5ad8a8c19fe252be7a826c63fea98e67c27d4344584e55ea3fdb938fd1bc1c9",
+      "size": 1559648,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "47195539222-47200845186.bgzf": {
+      "sha256": "58ff0cd60d3943677d9e0a30e3c94442323ab307929b4c65af19e7eea81e1363",
+      "size": 5305964,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "50040190593-50042734317.bgzf": {
+      "sha256": "97fffe8aba1fa3d85d875e3a88dab9cd09f96d9754e87b8fee6941ce488074f7",
+      "size": 2543724,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "50530678530-50533080293.bgzf": {
+      "sha256": "29c018acb9fe65b3e0ec5183c1f276f6932c62f9fb5296a5103180715b4c9b35",
+      "size": 2401763,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "51562697652-51563889614.bgzf": {
+      "sha256": "0b73729873193482c9bc7c3642f5849e1f0c6aa15adb7a0c2aedb098e2406f4b",
+      "size": 1191962,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "51564003872-51566231661.bgzf": {
+      "sha256": "3118b18f87496b0e9192836fdbca972ade9f41929f367659da2455dc22c5cdb4",
+      "size": 2227789,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "6307132720-6310677112.bgzf": {
+      "sha256": "991d3945b2c6bff57f1d5299fa3f36cbcc3d5e8e1bb9141c785e024ae572496e",
+      "size": 3544392,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "8887016899-8887936007.bgzf": {
+      "sha256": "376af902c5492d6a8df9fc0a810727896a8b5235c432e210e51e852626a33a11",
+      "size": 919108,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "8936468670-8936944473.bgzf": {
+      "sha256": "e47aa770cb4d1f969a56068b3970f4b8d06ca0dd8618a552ccd55e2e0bcfad88",
+      "size": 475803,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "8937724069-8939407091.bgzf": {
+      "sha256": "a5c3cdc65394f1dcc92991015269cc8502ead2a053dd22ca94f12100920dcaba",
+      "size": 1683022,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "8939487354-8939897898.bgzf": {
+      "sha256": "277c80c5b26ac30e3ec70cb266b1f04cf6362ac662e1d890bf3e063642a94601",
+      "size": 410544,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "9800269544-9801199410.bgzf": {
+      "sha256": "66da22382dc762dbaaea78de27ad9f54b7db86d9aab3bec5cb42c693e8cb891b",
+      "size": 929866,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam"
+    },
+    "bam_identity": "Thu, 22 Jan 2015 05:16:37 GMT",
+    "benchmark.bed": {
+      "sha256": "e8c5926783b9b2cf0c181891a978959a8591862e444151cf55f4a073352d8115",
+      "size": 9799769,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh37/HG002_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed"
+    },
+    "benchmark.vcf.gz": {
+      "sha256": "a40525db0ecba79a7e5c28e7765b97a265f3a143fd1141c66b1f5fd7c6092e69",
+      "size": 176274136,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh37/HG002_GRCh37_1_22_v4.2.1_benchmark.vcf.gz"
+    },
+    "benchmark.vcf.gz.tbi": {
+      "sha256": "a67da54fc965bbb4268c649a58763ad9f641c8f3746a9faf7bbc5d10b58b630f",
+      "size": 1645774,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh37/HG002_GRCh37_1_22_v4.2.1_benchmark.vcf.gz.tbi"
+    },
+    "run.bai": {
+      "sha256": "c38da7a4d45ca2b24d8fa951dd35211b1ab1ccf8347ec393539edfdd097aff5f",
+      "size": 6178560,
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam.bai"
+    }
+  },
+  "run": "SRR1767406",
+  "seconds": 1800,
+  "status": "complete",
+  "urls": {
+    "bam": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam",
+    "benchmark.bed": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh37/HG002_GRCh37_1_22_v4.2.1_benchmark_noinconsistent.bed",
+    "benchmark.vcf.gz": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh37/HG002_GRCh37_1_22_v4.2.1_benchmark.vcf.gz",
+    "benchmark.vcf.gz.tbi": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/NISTv4.2.1/GRCh37/HG002_GRCh37_1_22_v4.2.1_benchmark.vcf.gz.tbi",
+    "run.bai": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam.bai"
+  }
+}

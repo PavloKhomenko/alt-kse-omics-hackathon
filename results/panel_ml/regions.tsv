@@ -1,0 +1,12 @@
+panel	model	n	positives	ap	hits20
+HG002	combined	902	111	0.153744672	3
+HG002	extended	902	111	0.19072981	4
+HG003	combined	787	32	0.0617561205	3
+HG003	extended	787	32	0.0497478968	0
+ALT	combined	295	6	0.359686488	4
+ALT	extended	295	6	0.222553329	2
+PRJEB20222	combined	242	6	0.0737644143	2
+PRJEB20222	extended	242	6	0.0463931152	1
+ALT_grouped	combined	295	6	0.159320957	3
+ALT_grouped	extended	295	6	0.106649671	2
+ALT_grouped	with_geometry	295	6	0.0806454232	1

@@ -1,0 +1,314 @@
+{
+  "ablation_family": "ridge",
+  "boosting_rate": 0.05,
+  "boosting_stages": 100,
+  "bootstrap_draws": 1000,
+  "candidates": [
+    {
+      "family": "baseline",
+      "features": "length",
+      "objective": "median",
+      "parameter": null
+    },
+    {
+      "family": "ridge",
+      "features": "length",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "length",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "ridge",
+      "features": "length_base",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "length_base",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "ridge",
+      "features": "sequence",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "sequence",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "ridge",
+      "features": "geometry",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "geometry",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "ridge",
+      "features": "length",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "length",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "ridge",
+      "features": "length_base",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "length_base",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "ridge",
+      "features": "sequence",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "sequence",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "ridge",
+      "features": "geometry",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "ridge",
+      "features": "geometry",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "length",
+      "objective": "direct",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "length",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "length_base",
+      "objective": "direct",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "length_base",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "sequence",
+      "objective": "direct",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "sequence",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "geometry",
+      "objective": "direct",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "geometry",
+      "objective": "direct",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "length",
+      "objective": "residual",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "length",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "length_base",
+      "objective": "residual",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "length_base",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "sequence",
+      "objective": "residual",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "sequence",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "random_forest",
+      "features": "geometry",
+      "objective": "residual",
+      "parameter": 3
+    },
+    {
+      "family": "random_forest",
+      "features": "geometry",
+      "objective": "residual",
+      "parameter": 10
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length",
+      "objective": "direct",
+      "parameter": 2
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length_base",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length_base",
+      "objective": "direct",
+      "parameter": 2
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "sequence",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "sequence",
+      "objective": "direct",
+      "parameter": 2
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "geometry",
+      "objective": "direct",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "geometry",
+      "objective": "direct",
+      "parameter": 2
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length",
+      "objective": "residual",
+      "parameter": 2
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length_base",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "length_base",
+      "objective": "residual",
+      "parameter": 2
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "sequence",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "sequence",
+      "objective": "residual",
+      "parameter": 2
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "geometry",
+      "objective": "residual",
+      "parameter": 1
+    },
+    {
+      "family": "gradient_boosting",
+      "features": "geometry",
+      "objective": "residual",
+      "parameter": 2
+    }
+  ],
+  "forest_trees": 200,
+  "inner_folds": 3,
+  "permutation_repeats": 20,
+  "seed": 2026,
+  "tie_break": [
+    "baseline",
+    "fewer_features",
+    "ridge",
+    "random_forest",
+    "gradient_boosting",
+    "grid_order"
+  ]
+}

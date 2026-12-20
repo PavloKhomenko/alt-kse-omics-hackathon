@@ -1,0 +1,11 @@
+{
+  "eligible_distinct_runs_by_protocol": {
+    "giab_psp4": 1
+  },
+  "hits_at_20": null,
+  "locked_runs": [],
+  "matched_coverage": null,
+  "regional_ap_delta": null,
+  "replication_verdict": null,
+  "status": "no_qualified_quartet"
+}

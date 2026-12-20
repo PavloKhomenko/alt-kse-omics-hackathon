@@ -1,0 +1,17 @@
+table	subset	direction	n	agree	disagree	tie	missing	ambiguous	median_pp	median_f_minus_r	reverse_higher
+HiQ	all	both	1	0	0	0	0	1		-3.52	1
+HiQ	all	forward	31	23	7	1	0	0	0.46	0.46	7
+HiQ	all	none	226	0	0	0	0	226		-0.035	115
+HiQ	all	reverse	37	24	12	1	0	0	0.23	-0.23	24
+ProtonI	all	both	6	0	0	0	0	6		0.42	2
+ProtonI	all	forward	37	19	16	2	0	0	0.1	0.1	16
+ProtonI	all	none	209	0	0	0	0	209		0	104
+ProtonI	all	reverse	43	25	18	0	0	0	0.15	-0.15	25
+HiQ	below	both	1	0	0	0	0	1		-3.52	1
+HiQ	below	forward	31	23	7	1	0	0	0.46	0.46	7
+HiQ	below	none	223	0	0	0	0	223		-0.03	113
+HiQ	below	reverse	34	21	12	1	0	0	0.22	-0.22	21
+ProtonI	below	both	6	0	0	0	0	6		0.42	2
+ProtonI	below	forward	36	19	15	2	0	0	0.105	0.105	15
+ProtonI	below	none	204	0	0	0	0	204		0	100
+ProtonI	below	reverse	43	25	18	0	0	0	0.15	-0.15	25

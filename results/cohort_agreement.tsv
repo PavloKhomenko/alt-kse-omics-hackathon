@@ -1,0 +1,72 @@
+group	sample	chrom	start	end	length	label_screen	confidence	reasons	label_primary	gene
+blood	IonXpress_001-VP_4251_HS_v2	chr10	89720811	89720817	7	germline_like	high		likely_germline	PTEN
+blood	IonXpress_004-VP_3143_HS_v2	chr10	89717769	89717775	7	blood_low_vaf	high		uncertain	PTEN
+blood	IonXpress_005-VP_4244_HS_v2	chr18	48575132	48575136	3	noise		strand_biased	uncertain	SMAD4
+blood	IonXpress_005-VP_4244_HS_v2	chr19	17954170	17954174	5	noise		strand_biased	uncertain	JAK3
+blood	IonXpress_009-VP_4240_HS_v2	chr18	48575132	48575136	3	noise		strand_biased	uncertain	SMAD4
+blood	IonXpress_012-VP_3462_HS_v2	chr19	17954156	17954161	6	noise		strand_biased	uncertain	JAK3
+blood	IonXpress_015-VP_4264_HS_v2	chr7	140481508	140481514	5	noise		excluded_site;strand_biased	uncertain	BRAF
+blood	IonXpress_018-VP_3434_HS_v2	chr10	89624199	89624204	4	noise		strand_biased;noisy_sample	uncertain	PTEN
+blood	IonXpress_018-VP_3434_HS_v2	chr10	89685270	89685275	4	blood_low_vaf	low	noisy_sample	uncertain	PTEN
+blood	IonXpress_018-VP_3434_HS_v2	chr10	89720892	89720896	5	noise		strand_biased;noisy_sample;site_flag	uncertain	PTEN
+blood	IonXpress_018-VP_3434_HS_v2	chr11	108155097	108155101	3	noise		strand_biased;noisy_sample	uncertain	ATM
+blood	IonXpress_018-VP_3434_HS_v2	chr11	108218101	108218105	3	noise		strand_biased;noisy_sample	uncertain	ATM
+blood	IonXpress_018-VP_3434_HS_v2	chr18	48575121	48575126	4	noise		strand_biased;noisy_sample	uncertain	SMAD4
+blood	IonXpress_018-VP_3434_HS_v2	chr19	17954149	17954154	6	noise		strand_biased;noisy_sample	uncertain	JAK3
+blood	IonXpress_018-VP_3434_HS_v2	chr19	17954170	17954174	5	noise		strand_biased;noisy_sample	uncertain	JAK3
+blood	IonXpress_018-VP_3434_HS_v2	chr2	29443611	29443617	5	blood_low_vaf	low	noisy_sample	uncertain	ALK
+blood	IonXpress_018-VP_3434_HS_v2	chr3	178917028	178917032	5	noise		strand_biased;noisy_sample;site_flag	uncertain	PIK3CA
+blood	IonXpress_018-VP_3434_HS_v2	chr4	1808897	1808902	6	noise		strand_biased;noisy_sample	uncertain	FGFR3
+blood	IonXpress_018-VP_3434_HS_v2	chr5	112175377	112175381	5	noise		strand_biased;noisy_sample	uncertain	APC
+blood	IonXpress_018-VP_3434_HS_v2	chr5	149433600	149433604	3	noise		strand_biased;noisy_sample;site_flag	uncertain	CSF1R
+blood	IonXpress_018-VP_3434_HS_v2	chr7	55241604	55241611	6	blood_low_vaf	low	strand_untestable;noisy_sample	uncertain	EGFR
+blood	IonXpress_018-VP_3434_HS_v2	chr8	38285942	38285946	3	noise		strand_biased;noisy_sample	uncertain	FGFR1
+blood	IonXpress_018-VP_3434_HS_v2	chr9	80409490	80409495	4	blood_low_vaf	low	noisy_sample	uncertain	GNAQ
+blood	IonXpress_018-VP_3434_HS_v2	chr9	139390815	139390819	5	noise		strand_biased;noisy_sample	uncertain	NOTCH1
+blood	IonXpress_021-VP_3144_HS_v2	chr13	48953712	48953717	6	noise		strand_biased	uncertain	RB1
+blood	IonXpress_021-VP_3144_HS_v2	chr17	37881006	37881010	5	noise		strand_biased	uncertain	ERBB2
+blood	IonXpress_021-VP_3144_HS_v2	chr7	116412032	116412036	5	noise		strand_biased	uncertain	MET
+blood	IonXpress_024-VP_3442_HS_v2	chr13	28592607	28592611	3	blood_low_vaf	low	site_flag	uncertain	FLT3
+blood	IonXpress_024-VP_3442_HS_v2	chr5	149452996	149453001	6	noise		strand_biased	uncertain	CSF1R
+blood	IonXpress_025-VP_4222_HS_v2	chr9	133738347	133738352	4	noise		strand_biased	uncertain	ABL1
+blood	IonXpress_030-VP_3444_HS_v2	chr17	37881535	37881539	5	noise		strand_biased;site_flag	uncertain	ERBB2
+blood	IonXpress_041-VP_3772_HS_v2	chr11	108123592	108123597	6	noise		strand_biased	uncertain	ATM
+blood	IonXpress_042-VP_3774_HS_v2	chr11	108204717	108204725	9	blood_low_vaf	high		uncertain	ATM
+tumor	IonXpress_004-B309	chr11	108155097	108155101	3	noise		strand_biased	uncertain	ATM
+tumor	IonXpress_010-B326	chr19	1220325	1220329	5	noise		strand_biased;site_flag	uncertain	STK11
+tumor	IonXpress_015-B335	chr8	38282249	38282253	5	noise		excluded_site;site_flag	uncertain	FGFR1
+tumor	IonXpress_018-B340	chr10	89624199	89624204	4	noise		strand_biased;noisy_sample	uncertain	PTEN
+tumor	IonXpress_018-B340	chr10	89720892	89720896	5	noise		strand_biased;noisy_sample;site_flag	uncertain	PTEN
+tumor	IonXpress_018-B340	chr11	108155097	108155101	3	noise		strand_biased;noisy_sample	uncertain	ATM
+tumor	IonXpress_018-B340	chr11	108218120	108218125	4	noise		strand_biased;noisy_sample	uncertain	ATM
+tumor	IonXpress_018-B340	chr13	28602294	28602298	5	noise		strand_biased;noisy_sample	uncertain	FLT3
+tumor	IonXpress_018-B340	chr13	48942662	48942666	3	somatic_candidate	low	strand_untestable;noisy_sample	uncertain	RB1
+tumor	IonXpress_018-B340	chr17	37881448	37881453	4	noise		strand_biased;noisy_sample	uncertain	ERBB2
+tumor	IonXpress_018-B340	chr18	48575121	48575126	4	noise		strand_biased;noisy_sample	uncertain	SMAD4
+tumor	IonXpress_018-B340	chr19	17945730	17945734	5	noise		strand_biased;noisy_sample;site_flag	uncertain	JAK3
+tumor	IonXpress_018-B340	chr19	17954170	17954174	5	noise		strand_biased;noisy_sample	uncertain	JAK3
+tumor	IonXpress_018-B340	chr2	29443611	29443617	5	somatic_candidate	low	noisy_sample	somatic_candidate	ALK
+tumor	IonXpress_018-B340	chr2	212578396	212578400	5	noise		strand_biased;noisy_sample;site_flag	uncertain	ERBB4
+tumor	IonXpress_018-B340	chr3	10191455	10191460	4	somatic_candidate	low	noisy_sample	uncertain	VHL
+tumor	IonXpress_018-B340	chr3	178916780	178916785	4	somatic_candidate	low	noisy_sample	somatic_candidate	PIK3CA
+tumor	IonXpress_018-B340	chr3	178916856	178916862	5	somatic_candidate	low	noisy_sample	uncertain	PIK3CA
+tumor	IonXpress_018-B340	chr3	178917028	178917032	5	noise		strand_biased;noisy_sample;site_flag	uncertain	PIK3CA
+tumor	IonXpress_018-B340	chr4	1803481	1803485	5	somatic_candidate	low	strand_untestable;noisy_sample;site_flag	uncertain	FGFR3
+tumor	IonXpress_018-B340	chr4	1803491	1803496	6	somatic_candidate	low	strand_untestable;noisy_sample;site_flag	uncertain	FGFR3
+tumor	IonXpress_018-B340	chr5	112175377	112175381	5	noise		strand_biased;noisy_sample	uncertain	APC
+tumor	IonXpress_018-B340	chr5	112175951	112175957	7	noise		strand_biased;noisy_sample	uncertain	APC
+tumor	IonXpress_018-B340	chr7	55241604	55241611	6	noise		strand_biased;noisy_sample	uncertain	EGFR
+tumor	IonXpress_018-B340	chr7	116411895	116411899	5	somatic_candidate	low	noisy_sample	somatic_candidate	MET
+tumor	IonXpress_018-B340	chr7	116412032	116412036	5	noise		strand_biased;noisy_sample	uncertain	MET
+tumor	IonXpress_018-B340	chr7	116417446	116417450	5	noise		strand_biased;noisy_sample	uncertain	MET
+tumor	IonXpress_018-B340	chr7	140481499	140481504	4	noise		strand_biased;noisy_sample	uncertain	BRAF
+tumor	IonXpress_018-B340	chr9	80409490	80409495	4	noise		strand_biased;noisy_sample	uncertain	GNAQ
+tumor	IonXpress_018-B340	chr9	80409554	80409559	4	noise		excluded_site;strand_biased;noisy_sample	uncertain	GNAQ
+tumor	IonXpress_018-B340	chr9	139390815	139390819	5	noise		strand_biased;noisy_sample	uncertain	NOTCH1
+tumor	IonXpress_023-B348	chr5	149452991	149452995	3	noise		strand_biased	uncertain	CSF1R
+tumor	IonXpress_024-B349	chr13	28592607	28592611	3	noise		strand_biased;site_flag	uncertain	FLT3
+tumor	IonXpress_025-B351_26	chr10	89720892	89720896	5	noise		strand_biased;not_replicated;site_flag	uncertain	PTEN
+tumor	IonXpress_028-B355	chr19	1221235	1221239	3	noise		not_replicated;strand_untestable;site_flag	uncertain	STK11
+tumor	IonXpress_030-B356	chr4	1807921	1807926	6	noise		strand_biased	uncertain	FGFR3
+tumor	IonXpress_030-B356	chr7	116417446	116417450	5	noise		strand_biased	uncertain	MET
+tumor	IonXpress_034-B368	chr22	24134056	24134063	8	noise		strand_biased	uncertain	SMARCB1

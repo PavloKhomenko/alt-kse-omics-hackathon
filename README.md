@@ -4,6 +4,14 @@
 homopolymer in a 210-amplicon cancer panel, measure how stable each one is across samples, and assess which length variants are compatible with **sequencing noise**, **germline variation** or **somatic variation**.
 Task: `alt_task.pdf`.
 
+[One-minute presentation](docs/branch-explainer.html#tell) · [Interactive findings](docs/branch-explainer.html) · [Glossary](docs/glossary.html) (Ukrainian). Download the HTML files and open them in a browser.
+
+[Research roadmap and next decisions (Українською)](docs/roadmap.md) · [Research sources](docs/research-sources.md)
+
+[External Ion PGM panel evaluation (PRJEB20222)](results/prjeb20222/report.md) · [Reproduction steps](results/prjeb20222/reproduce.md)
+
+[Six noisy G4 sites and their read orientations](results/mechanisms/report.md) · [Paired minimap2 and BWA-MEM analysis](results/realign/report.md) · [Torrent Suite motif comparison](results/mechanisms/vendor.md) · [HG001 run audit](results/unrelated/report.md)
+
 ## The question, on one homopolymer
 
 ```
@@ -113,7 +121,7 @@ flowchart TD
 | Warm-up: homopolymers ≥ 4, ranked by length | `warmup_homopolymers.tsv` |
 | Main 1: how consistently each homopolymer is read, per sample and across the cohort | `hp_length_counts.tsv`, `hp_cohort_stats.tsv`, `homopolymer_hotspots_strict.bed` (submission format), `homopolymer_hotspots.bed` (same ranking + stats) |
 | Main 2: noise vs germline vs somatic | `hp_variant_classification.tsv` (every allele, with gnomAD), `hp_strand_bias.tsv`, `hp_cohort_outliers.tsv` (outliers inside each cohort), `hp_cohort_comparison.tsv` (cancer or machine, per allele) |
-| Bonus: ML on sequence context | not started |
+| Bonus: ML on sequence context | [Held-out predictions and interpretation](notebooks/04_ml_noise_prediction.ipynb) |
 
 ## How the two-cohort rules work
 
@@ -139,14 +147,16 @@ flowchart TD
 Confidence is `low` when the strands are untestable, the sample is noisy in its own cohort, or a site or sample QC flag
 is set.
 
-**Step 2, between cohorts (one allele, all samples).** All tumors are the same cancer type, so an allele present in
-most tumors could in principle be a recurrent prostate cancer mutation. It is called machine error when it is also in
-blood (other people, no prostate cancer, other run), or when far more of our tumors carry it than any study of ~4,900
-public prostate cancers sequenced on Illumina would allow (binomial test at the highest rate seen in any one study).
+**Step 2, between cohorts (one allele, all samples).** A covered sample contributes zero when
+the allele is absent. Missing eligible coverage in either cohort leaves the comparison unresolved.
+The catalogue test uses a binomial tail at the highest observed study rate with a floor of 1/2069.
+The studies overlap and coverage varies. This heuristic cannot establish the origin of a variant.
 
 ```mermaid
 flowchart TD
-    A[Allele, cohort medians] --> SYS{Median ≥ 1%<br/>in either cohort?}
+    A[Allele] --> C{Both cohorts covered?}
+    C -- no --> IC[insufficient_coverage]
+    C -- yes --> SYS{Median ≥ 1%<br/>in either cohort?}
     SYS -- no --> BG[background]
     SYS -- yes --> BOTH{Blood median ≥ 0.5%<br/>and tumor median ≥ 0.5%?}
     BOTH -- yes --> MS[machine_shared]
@@ -164,66 +174,40 @@ is just as one-sided as its coverage.
 
 ### In plain words
 
-1. **Almost every homopolymer length difference is the machine.** The same spots carry the same errors at
-   similar levels in tumors and in blood. Blood comes from women without prostate cancer, sequenced on another
-   run, so an error seen in both cannot be prostate cancer: 494 alleles (`machine_shared`), led by ATM T×8,
-   PDGFRA G×4 and TP53 G×4. Blood has ~2× the error of tumors at almost every spot. That comes from the run,
-   not from its lower read depth: cutting tumors down to blood depth keeps their error at 2% vs 3.8%
-   (`depth_bootstrap_report.md`).
-2. **Four errors appear only in tumors, and they are still the machine.** RB1 T×5 ±1, APC A×4 −1 and KRAS
-   T×4 −1 are in 19–28 of our 38 tumors. In ~4,900 public prostate cancers sequenced on Illumina, none of these
-   changes appears. A real cancer mutation cannot be that common in our tumors and absent from 4,900 others
-   (p < 1e-50).
-3. **No convincing cancer mutation.** All 8 tumor alleles above the other tumors are in one sample, B340, which
-   is noisy everywhere (59 odd spots vs 2 in a typical tumor), so all 8 are low confidence. The blood cohort has
-   its own noisy sample, VP_3434. **Both carry the same barcode, IonXpress_018, in two different runs**, and across
-   the 27 barcodes used in both runs the noise level of the tumor and the blood sample goes together (Spearman 0.42,
-   p = 0.03). An MSI-like score (MSIsensor-pro idea) flags B340 (13% unstable sites) and VP_3434 (10%). Blood of a
-   woman without blood cancer cannot be microsatellite-unstable, and the same barcode is flagged in both runs, so
-   B340's noise is technical and follows the barcode (`msi_report.md`). "Mostly deletions" cannot show broken repair
-   here, because the machine itself misreads mostly as deletions (point 8); counting only the extra reads beyond the
-   other samples, B340's are 52% deletions. A pooled test over all 25 long A/T runs finds no MSI-like sample in
-   either cohort; B340's extra deletions there are on the forward strand only. Planted synthetic MSI is found in 74%
-   of tumors when 5% of reads lose a base at every long A/T run and in all at 8% (`pooled_msi_report.md`).
-4. **One possible inherited variant, in blood.** In VP_4251, 52% of reads (271/522, 48% and 54% per strand)
-   carry PTEN A×6 → A×7, against ~3% in the other blood samples. Half the reads is what one changed copy from
-   birth gives. The change breaks the PTEN protein (N323Kfs*2) and is seen in 6 public prostate cancers. A
-   heritable broken PTEN copy would be clinically significant (PTEN hamartoma tumor syndrome), but this is one
-   sample without a repeat and with no gnomAD record. ClinVar lists exactly this change, PTEN c.968dup
-   (p.Asn323fs, ClinVar 156511), as **Pathogenic/Likely pathogenic** for Cowden syndrome / PTEN-related disorders
-   (multiple submitters, no conflicts). It needs confirmation by another method on a new sample; we report it to
-   the mentor rather than draw conclusions.
-5. **Limit of the method.** Real prostate homopolymer frameshifts exist but are rare: the most common, APC A×6
-   +1, is in 34 of ~4,900 patients (< 1%). At such spots the machine already misreads 2–9% of reads, so a real
-   mutation must reach about 10% of reads to stand out (5% at clean spots). "No cancer mutation found" means
-   none strong enough to rise above the machine noise. Detection limits per spot are in `two_cohort_report.md`.
-   **Tested by spike-in:** the 16 known prostate homopolymer mutations, planted into our real reads one sample at a
-   time and judged by the unchanged rules, are found in 28% of tumors at 5% of reads, 85% at 7.5%, 93% at 10% and all
-   from 15%; at 50% they are labelled inherited-like in 99%. The planted levels where they are found match the
-   calculated limits (`spike_in_report.md`).
-6. **A published caller agrees.** Needlestack v2.0.0 (same idea, published form: robust negative binomial
-   regression across each cohort) was run separately on tumors and blood. Its allele fractions match our counts
-   (correlation 0.98). It calls the PTEN variant in VP_4251 at 50% with its maximum score, and the same four
-   balanced B340 alleles we flag (ALK, 2× PIK3CA, MET). 27 of its 58 homopolymer calls come from barcode 018, and
-   45 of 58 are one-sided by our strand test, which its own strand filter lets through. Its default settings,
-   tuned for Illumina, do not see the 52% PTEN insertion at all, because Ion Torrent gives inserted homopolymer
-   bases low quality; it has to be run with `-B -Q 0` (`needlestack_report.md`).
-7. **In real prostate cancer, homopolymer mutations come in groups only when DNA repair is broken.** In 3,591
-   public prostate cancers (duplicates across studies merged), 92 carry a homopolymer mutation at our panel spots and
-   6 carry two or more, against ~1 expected by chance (shuffle test, p = 0.0007). All 6 are hypermutated (17–74
-   mutations/Mb) and 2 have a truncated MSH2; without the 108 people with a repair sign no one has two. A tumor with
-   a repair sign is ~10× more likely to carry a homopolymer mutation. Per spot: PTEN A×6 at 89717770 is hit mostly
-   in repair-broken tumors (8 of 11 carriers), the VP_4251 spot mostly with normal repair (7 of 10). Our panel cannot
-   test repair directly (no MSH2/MSH6/PMS2, one 110-base piece of MLH1, too small for mutation burden), so this is
-   the reference picture B340 is compared with (`catalog_cooccurrence_report.md`).
-8. **How the machine misreads.** Errors rise steeply with run length (A/T × 8: 23% of reads one or more bases short
-   in the tumor run) and are mostly deletions: 63% of misread reads in the tumor run, 60% in the blood run, 71–81%
-   in A/T runs of 6–8 (`error_pattern_report.md`). Since broken repair also gives mostly deletions, the MSI checks
-   compare each sample with the other samples at the same sites instead (point 3).
-9. **A known disease variant is not proof of a real one.** 8 of our 15 non-noise calls are exact ClinVar entries
-   (`clinvar_hits.tsv`), e.g. PTEN c.170del (Pathogenic) at 11% in VP_3434, the noisy barcode-018 blood sample.
-   Homopolymer frameshifts are what the machine produces and also what breaks tumor-suppressor genes, so a ClinVar
-   match only adds weight when the reads already look real, as for VP_4251 (point 4).
+1. **Shared background.** 494 alleles show elevated fractions in both cohorts, including ATM T×8,
+   PDGFRA G×4 and TP53 G×4. Run, tissue and donor differences are confounded.
+2. **Coverage matters.** APC A×4 −1 and KRAS T×4 −1 meet the tumor-run heuristic. Seven alleles
+   lack eligible coverage in one cohort, including RB1 T×5 ±1 at chr13:48953707.
+3. **Eight low-confidence tumor candidates** occur in one noisy sample. Three agree with the
+   primary classifier. Both methods use the same underlying reads.
+4. **One germline-like PTEN insertion** in VP_4251 has 271/522 reads and similar support on both
+   strands. Its origin remains unconfirmed.
+5. **Threshold sensitivity.** Changing the excess threshold from 4 to 8 percentage points yields
+   10 to 3 candidates. See the [validation report](results/cohort_validation.md).
+6. **Sample-level instability.** The [MSI-like screen](results/msi_report.md) flags B340 and
+   VP_3434, both with barcode IonXpress_018 in different runs. Across 27 shared barcodes the
+   reported Spearman correlation is 0.42. This motivates technical review. The data cannot
+   establish a barcode effect or diagnose repair deficiency.
+7. **Needlestack comparison.** With `-B -Q 0`, Needlestack recovers the PTEN signal and four
+   balanced B340 alleles. Of 58 calls, 27 involve barcode 018 and 45 show strand bias in our
+   test. See the [comparison](results/needlestack_report.md) for parameter sensitivity.
+8. **Public cohort context.** Of 3,591 deduplicated prostate cancers, 92 carry a panel
+   homopolymer mutation and six carry multiple such mutations. All six are hypermutated.
+   The [catalog analysis](results/catalog_cooccurrence_report.md) provides context for B340.
+   This panel cannot establish its repair status.
+9. **Measured detection limit.** The 16 known prostate homopolymer mutations were planted into our real
+   reads, one sample at a time, and judged by the unchanged step-1 rules. They are found in 29% of tumors at 5%
+   of reads, 86% at 7.5%, 94% at 10% and all from 15%, in line with the calculated limits. See the
+   [spike-in report](results/spike_in_report.md).
+10. **Machine error pattern.** Errors rise with run length and are mostly deletions: 63% of misread reads in
+    the tumor run, 60% in the blood run, 71–81% in A/T runs of 6–8. "Mostly deletions" therefore cannot indicate
+    repair deficiency here. See the [error pattern report](results/error_pattern_report.md).
+11. **Pooled MSI screen.** Extra deletions beyond the cohort at the same sites, pooled over the long A/T runs
+    and per strand, flag no sample. B340's extra deletions are on one strand. Synthetic MSI is found in 74% of
+    tumors at 5% of reads losing a base and all at 8%. See the [pooled MSI report](results/pooled_msi_report.md).
+12. **ClinVar.** The VP_4251 PTEN insertion is ClinVar c.968dup (156511), Pathogenic/Likely pathogenic for
+    PTEN-related disorders, multiple submitters, no conflicts. 8 of 16 non-noise calls match a ClinVar record,
+    including barcode-018 artifacts, so a match alone does not support a call (`results/clinvar_hits.tsv`).
 
 **Where the panel is least stable** (tumor, median share of reads not at the reference length, usable sites):
 
@@ -253,29 +237,20 @@ unavailable. The compared ATM T×8 interval has measurable instability and a str
 - **Blood PTEN.** The VP_4251 insertion has 52% pooled support with similar fractions on both strands,
   consistent with the `likely_germline` label. Independent confirmation and another tissue from the
   donor would help establish origin. An absent exact gnomAD record leaves its frequency unknown.
-- **Tumor B340.** This sample has 59 outlier calls in the separate QC summary, compared with a tumor
+- **Tumor B340.** This sample has 61 lax outlier calls in the separate QC summary, compared with a tumor
   median of 2. The saved classifier identifies ALK C×6 −1, PIK3CA C×5 −1 and MET T×4 +1 as
   `somatic_candidate` with pooled support of 10–15%. The two-cohort rules agree: all 8 tumor
   `somatic_candidate` calls (ALK, VHL, 2× PIK3CA, 2× FGFR3, MET, RB1; 7–16%) are in B340, all with
   `low` confidence because B340 is the noisy sample of the tumor cohort. The blood cohort has its own
-  noisy sample, VP_3434 (48 outliers, cohort median 6).
+  noisy sample, VP_3434 (49 lax outliers, cohort median 7).
   VP_3434 ranks 1st, 3rd and 1st in adequately covered blood for the three exact alleles. The shared index
   `018` and the ranks are descriptive. Sample identity, contamination and a shared run require
   independent evidence. NOTCH1 in B340 remains `uncertain` given strand disagreement and the distinct
   evidence assessments. PIK3CA passes a 5-point margin and becomes uncertain at 6 points.
-- **Cancer or machine?** No recurrent tumor allele looks like prostate cancer. 494 alleles are
-  systematic in both cohorts (`machine_shared`, e.g. ATM T×8 −1, PDGFRA G×4 −1, TP53 G×4 −1); 4 are
-  systematic in tumors only (RB1 T×5 ±1, APC A×4 −1, KRAS T×4 −1) but carried by 19–28 tumors, while no
-  homopolymer indel at these sites appears in the public prostate cohorts (`machine_tumor_run`, p < 1e-50).
-  None is `possible_cancer`. The most frequent real prostate homopolymer frameshift, APC A×6 +1 (T1556Nfs*3),
-  is in 34 of ~4,900 public tumors (< 1%); at that allele our tumors already carry 3.8% machine noise, so a
-  real one must exceed ~10% to be seen. B340 shows it at 10.6%, but on one strand (30% forward, 4% reverse),
-  so it is called noise. Detection limits for all known prostate frameshifts are in
-  `results/two_cohort_report.md`.
-- **Blood PTEN is a known cancer frameshift.** The VP_4251 PTEN A×6 +1 (N323Kfs*2) is reported in 8 public
-  prostate cancers. At 52% on both strands in the blood of a woman without blood cancer, it would be a
-  germline truncating PTEN variant if real. That would be clinically significant, so it needs independent
-  confirmation (another method or another sample from the donor) before any conclusion.
+- **Catalogue context.** APC A×6 +1 (T1556Nfs*3) occurs in 34 distinct catalogue patients.
+  B340 shows 10.6% pooled support with a strong strand imbalance, triggering the noise veto.
+  The VP_4251 PTEN insertion (N323Kfs*2) occurs in six distinct catalogue patients.
+  Catalogue matches alone cannot determine the origin of an individual observation.
 - **Sample relationships.** B351 and B355 have similar profiles within each named comparison.
   The secondary tumor screen also uses name-based grouping for its replicate checks. These are descriptive
   comparisons with unresolved identity. Technical reproducibility requires verified same-material repeats.
@@ -287,7 +262,9 @@ confirmation. gnomAD lookups distinguish records that are filtered, missing, una
 lookup shortlist. Those categories supply no reliable frequency. The synthetic check calibrates an
 individual strand model on known counts. The cohort comparison reports agreement between methods.
 
-Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_report.md`, `results/depth_bootstrap_report.md`
+Run `python scripts/validate_cohorts.py` after `python scripts/two_cohort_rules.py` to refresh the threshold, agreement and null tables.
+
+Generated reports are in `results/strand_bias_report.md`, `results/two_cohort_report.md`, `results/depth_bootstrap_report.md`,
 `results/msi_report.md`, `results/needlestack_report.md`, `results/catalog_cooccurrence_report.md`,
 `results/spike_in_report.md`, `results/error_pattern_report.md` and `results/pooled_msi_report.md`.
 
@@ -364,6 +341,114 @@ Not applicable here: Torrent Variant Caller (needs the flow signal, absent from 
 - `openspec/` — change proposals and specs (OpenSpec), one per pipeline step, with design decisions and measured results.
 - `work/` — local intermediate files (minimap2 index, BAMs). Not in git.
 
+## Predicting instability before sequencing
+
+[Notebook 04](notebooks/04_ml_noise_prediction.ipynb) asks whether local sequence context
+helps prioritize unstable loci on unseen amplicons. The target is the median fraction of
+retained tumor reads with a non-reference length at each usable site. This is a design-time
+estimate of instability. It cannot establish the origin of an individual variant.
+
+We keep the original five ALT folds (421 loci, 190 amplicons). Each outer training set
+uses three inner folds grouped by amplicon for selection by pooled MAE. Ridge, Random Forest
+and Gradient Boosting predict either the fraction directly or a correction to the
+training-only median by run length. The baseline can win. The final refit uses all ALT
+training loci and contributes no test predictions.
+
+The length median won all five selections (MAE 1.631 percentage points, Recall@20 0.50).
+On the 287 shared loci, forcing a learned sequence-only strategy increased ALT MAE from
+1.668 to 1.924 points but reduced HG002 MAE from 7.501 to 6.835. Four folds chose a forest
+using length alone. The external difference cannot be attributed to flanking sequence alone.
+
+The [metrics](results/ml/metrics.tsv) include errors in percentage points, Spearman rank
+correlation and expected Recall@20 with fractional credit for boundary ties. Confidence
+intervals resample whole amplicons in pairs on fixed predictions. The
+[feature comparison](results/ml/ablations.tsv) and [permutation results](results/ml/importances.tsv)
+use Ridge on the same held-out groups. HG002 was seen during the earlier pilot, so the
+[shared-site comparison](results/ml/transfer.tsv) is retrospective. Only sequence-based
+predictions are transferred. HG005 remains unused.
+
+### Short-run outliers
+
+Run `python scripts/unexpected_instability.py` with scikit-learn ≥1.6 for the
+[exploratory ranking experiment](results/unexpected/report.md). It evaluates six unusually
+unstable four-base runs at a fixed review budget and repeats grouped splits for two strategies.
+This experiment leaves the main scorer and GIAB results unchanged.
+
+### Train and score locally
+
+Use Python 3.12 and the dependencies from environment.yml. Update an existing environment
+with `mamba env update -n alt-hp -f environment.yml`. Training uses the saved warm-up TSV
+and the original GIAB fold assignment. Run from the repository root.
+
+```bash
+conda activate alt-hp
+python scripts/homopolymer_ml.py train
+python scripts/homopolymer_ml.py transfer
+python scripts/homopolymer_ml.py score results/warmup_homopolymers.tsv work/ml/example.tsv
+python scripts/homopolymer_ml.py score results/warmup_homopolymers.tsv work/ml/example_learned.tsv --model-dir work/ml/learned
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+Training writes aggregate results under `results/ml/` and a local model under `work/ml/`.
+The default scorer uses the winning length median. The second scoring command uses the
+best learned alternative from the full ALT inner selection (residual Ridge, length only,
+alpha 10). Both examples illustrate inference on known designs. Use the
+[held-out predictions](results/ml/predictions.tsv) for performance estimates.
+Transfer checks the frozen hashes before reading HG002 observations. For a new panel, replace
+the example input with a tab-separated design table. Use hg19 coordinates, zero-based start
+and exclusive end. Required fields are `chrom`, `start`, `end`, `amplicon`, `length`, `base`,
+`left_flank`, `right_flank`, `dist_to_edge` and `crosses_edge`. Each flank has ten uppercase
+reference bases in genomic order. Negative edge distance means the run crosses a boundary
+and requires `crosses_edge=True`. Crossings and lengths outside 4–8 retain a status and
+an empty prediction. Treat eight-base predictions cautiously given only two training amplicons.
+Scores are fractions in [0, 1]. Use only trusted local joblib artifacts with matching
+library versions from [the run manifest](results/ml/run.json).
+
+## External check with GIAB
+
+The [Ukrainian report](results/giab/report.md) compares one HG002 Ion Proton run
+([SRR1767406](https://www.ebi.ac.uk/ena/browser/view/SRR1767406)) with ALT at shared loci.
+The length baseline uses five amplicon-disjoint folds. The same 287 loci give 1.67 percentage
+points of mean absolute error against ALT tumor medians and 7.50 against HG002.
+This single-run comparison cannot establish the cause of the shift or somatic calling accuracy.
+
+From the repository root with the project environment activated, reproduce the report offline
+using the checked-in aggregates and run the isolated tests.
+
+```bash
+python scripts/giab_eval.py report
+python -m unittest discover -s scripts -p test_giab.py
+```
+
+The [run manifest](results/giab/run.json) records sources, hashes, network bytes, cache size
+at startup and elapsed seconds. The [inventory](results/giab/intervals.tsv) uses zero-based,
+half-open coordinates. Empty measurements are unavailable. The [metrics](results/giab/metrics.tsv)
+separate measured cohort agreement from held-out predictions.
+
+To repeat the optional online pilot, provide the local hg19 FASTA and index from Setup, then run
+`python scripts/giab_pilot.py` followed by `python scripts/giab_eval.py report`. This rewrites
+the pilot summaries in results/giab. Only the public benchmark, indexes and selected BAM ranges
+are requested. Reuse work/giab to resume. Each invocation allows 2 GiB of response bodies and
+30 minutes, with a ten-amplicon probe first. A partial run withholds panel metrics. The original
+pilot used about 196 MB of cached inputs and 168 MB of new ranges. Run the report command
+after interruption to refresh the status.
+
+### Frozen prediction contract
+
+The original pilot used [folds.tsv](results/giab/folds.tsv) with the length baseline alone.
+The ML workflow above reads this split without altering the pilot. The following optional
+interface applies only to a new GIAB pilot.
+For a fresh experiment in a separate workspace before collecting external observations,
+run `python scripts/giab_eval.py freeze` with no prior GIAB outputs. Use the resulting fold
+assignments to train only on the other four folds of ALT tumor data, with sequence features
+available before sequencing. Optionally rerun `freeze --predictions path/to/predictions.tsv`
+before the pilot. Required tab-separated columns are `chrom start end amplicon fold model
+features train_amplicons prediction`. Supply one row per usable ALT interval, one model name,
+`sequence_only` for features, comma-separated sorted training amplicon IDs for each fold and
+a fraction in [0,1]. The validator checks declared splits. Actual training requires independent
+provenance review. Keep HG002 out of fitting and tuning. The paired bootstrap resamples whole
+amplicons and estimates model minus baseline MAE on fixed predictions.
+
 ## Setup
 ```bash
 mamba env create -f environment.yml
@@ -395,13 +480,14 @@ cohort, strand, two-cohort and bootstrap steps write byte-identical outputs on r
 ## Reproduce the reports offline
 
 From the repository root, use the existing `alt-hp` environment and checked-in `results/` tables.
-Both reports start in fresh kernels and read local inputs. They require no FASTQ, BAM or population
+All three reports start in fresh kernels and read local inputs. They require no FASTQ, BAM or population
 downloads.
 
 ```bash
 conda activate alt-hp
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_cohort.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/03_classification.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/04_ml_noise_prediction.ipynb
 ```
 
 The QC inventory counts genomic intervals by `chrom, start, end` (0-based hg19, end-exclusive).
@@ -440,3 +526,77 @@ The BAM check left tumor–blood pairing unresolved. To supply verified pairs, p
 `sample`, `replicate_group` and `evidence`. Use the full sample IDs from the input TSV. The notebook reports
 cohort concordance between the methods and a separate synthetic calibration check. Tumor origin labels
 remain candidates when matched-normal evidence is unavailable.
+
+## Ion Torrent error motifs and technical repeats
+
+Read the [Ukrainian analysis](results/motifs/report.md). Use the same Python environment and frozen
+inputs as the short10 experiment, with pysam, the local indexed hg19 FASTA and the original GIAB pilot.
+Run from the repository root. The two [Torrent Suite tables](https://github.com/iontorrent/TS/tree/master/plugin/variantCaller/share/TVC/sse)
+stay local. The analysis verifies their SHA-256 hashes before scoring.
+
+```sh
+mkdir -p work/ml-review/sse
+for table in ampliseqexome_germline_p1_hiq_motifset.txt motifset.txt; do
+  curl -fL "https://raw.githubusercontent.com/iontorrent/TS/master/plugin/variantCaller/share/TVC/sse/$table" -o "work/ml-review/sse/$table"
+done
+python scripts/hg002_repeats.py --fetch
+python scripts/ion_motifs.py
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+The first command with --fetch reads about 473 MB of BAM ranges plus any missing indexes from
+[GIAB](https://github.com/genome-in-a-bottle/giab_data_indexes/blob/master/AshkenazimTrio/alignment.index.AJtrio_IonTorrent_exome_TMAP_GRCh37_07292015).
+Omit --fetch to replay from work/ml-review/offpanel. With published runs.tsv and ranges.json,
+only the offline ion_motifs.py step is needed to regenerate analytical tables. The Markdown report
+is a reviewed interpretation of these outputs.
+
+The frozen input results/motifs/cohort.tsv contains SRR1767406 counts for maximal length-four
+runs at least 1 kb outside the panel in accessible pilot windows. The window column identifies
+a cached region group. Selection used hg19, GIAB v4.2.1 confident reference calls with three
+flanking bases per side, and the original pilot coverage checks. All later runs retain the same
+coordinates. Index MD5 and per-range SHA-256 values are recorded in ranges.json.
+
+Matching uses the first field of each table row, anchors the full run length and base, and
+matches a left suffix and right prefix with single-base dot wildcards. Reverse matches use the
+reverse complement of the entire context. Identical patterns count once per orientation. This
+approach borrows the context encoding from [Torrent Suite ErrorMotifs](https://github.com/iontorrent/TS/blob/master/Analysis/VariantCaller/Splice/ErrorMotifs.cpp).
+It skips vendor probability calculations and variant filtering. Match counts have no probability units.
+
+## Predicting recurrence across HG002 runs
+
+The [Ukrainian report](results/recurrence/report.md) compares fixed reference-based rankings on
+19 held-out chromosomes and then on ALT. Run offline from the repository root with the project
+environment. For an older environment run `mamba env update -n alt-hp -f environment.yml`
+first. The checked-in results/motifs tables suffice. No BAM, FASTA or downloads are needed.
+
+```sh
+python scripts/recurrence.py train
+python scripts/recurrence.py transfer
+python -m unittest discover -s scripts -p 'test_*.py'
+```
+
+Training regenerates the HG002 tables and freeze.json in results/recurrence. Transfer checks the
+input and code hashes, versions, HG002 outputs and deterministic model refit before scoring ALT.
+Run both steps in the same environment. Verifying the published freeze directly requires the exact
+versions listed in [freeze.json](results/recurrence/freeze.json). Platform-dependent numerical
+differences can also change the fitted model hash. The reviewed report describes the published run.
+The two endpoints differ. HG002 measures recurrent instability across technical runs and ALT
+uses median tumor instability. Compare ranks and review yield across these experiments.
+
+## Does the HG002 ranking transfer to HG003?
+
+[Ukrainian report](results/hg003/report.md) · [Paired outcomes](results/hg003/paired.tsv) ·
+[Regional differences](results/hg003/regions.tsv) · [Prespecified decision](results/hg003/decision.tsv)
+
+From the project environment, reproduce the numerical analysis from checked-in counts with
+`python scripts/hg003.py report`. This offline command verifies the HG002 freeze, checks coverage
+and instability against the counts, and regenerates HG003 tables. The interpretation is reviewed
+separately. Run `python -m unittest discover -s scripts -p 'test_hg003*.py'` for targeted tests.
+
+To reconstruct counts, use the local indexed hg19 FASTA and `python scripts/hg003.py fetch`.
+This requests about 760 MB from NCBI, including indexed ranges of the four
+[GIAB runs](https://github.com/genome-in-a-bottle/giab_data_indexes/blob/master/AshkenazimTrio/alignment.index.AJtrio_IonTorrent_exome_TMAP_GRCh37_07292015)
+and the HG003 GRCh37 v4.2.1 benchmark. Reuse work/hg003 to resume a transfer or run
+`python scripts/hg003.py replay` to recount from a full local cache with network access disabled.
+The source manifest records checksums for the downloaded ranges. An interrupted acquisition
+records insufficient evidence under work/hg003 and leaves any published results in place.

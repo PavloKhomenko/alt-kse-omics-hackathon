@@ -1,0 +1,45 @@
+{
+  "first_run": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/data/AshkenazimTrio/HG002_NA24385_son/ion_exome/HG002_NA24385_SRR1767406_IonXpress_020_rawlib_24028.bam",
+  "reference": "hg19",
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045
+  ],
+  "sha256": {
+    "giab/folds.tsv": "7cb8d1229bb08242166b60d19d4cde7f443527beb72a550b7bf6556a421e407f",
+    "hp_cohort_stats.tsv": "653a4fc4ce49a0aea244bbb370e0749a116369e437e684401f6f7fa0e2e77bcd",
+    "motifs/cohort.tsv": "8f73d52c107b7ac2c5b64cca1bc8718e4b4a0239d534b94a5d47d239a129c600",
+    "motifs/ranges.json": "745e8139694544c392a0c3338db3989a441eb9331ec623a0e6340e36988fe651",
+    "motifs/runs.tsv": "e911ee256da25f192ff948306d1202eefdd5099f9a5e96829f3fc56059b9d9bc",
+    "unexpected/scores.tsv": "6b49781b40be60b85f81eab5d08b26e4e85b4f61b79764606aea87aec674ec1f",
+    "warmup_homopolymers.tsv": "4098f945a4762cf75cdc17aedbfe029b069a410e276eddc17aa4a65ef3708d29"
+  },
+  "tables": {
+    "HiQ": {
+      "sha256": "1355d6e8b59a028f30609e0da4f8c83f4f634e32d29cc794d7a400977dc4a32c",
+      "url": "https://raw.githubusercontent.com/iontorrent/TS/master/plugin/variantCaller/share/TVC/sse/ampliseqexome_germline_p1_hiq_motifset.txt"
+    },
+    "ProtonI": {
+      "sha256": "6317f8aec492d01354269bf49946b4e1bd90041d090bc81809fb49d9d0db8324",
+      "url": "https://raw.githubusercontent.com/iontorrent/TS/master/plugin/variantCaller/share/TVC/sse/motifset.txt"
+    }
+  }
+}

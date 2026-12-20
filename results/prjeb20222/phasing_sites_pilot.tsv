@@ -1,0 +1,10 @@
+chrom	start	end	gene	samples	samples_any_counted	samples_covered_both	samples_exploratory_candidate	samples_exploratory_phaseable	samples_any_marker_phaseable
+chr4	55144123	55144127	PDGFRA	8	8	8	6	0	0
+chr17	7579409	7579413	TP53	8	8	8	2	0	0
+chr4	55962565	55962569	KDR	8	2	0	0	0	0
+chr17	7579432	7579436	TP53	8	8	8	2	0	0
+chr10	89692940	89692944	PTEN	8	1	0	0	0	0
+chr10	43613771	43613775	RET	8	0	0	0	0	0
+chr8	38285968	38285972	FGFR1	8	8	8	2	0	0
+chr7	55211061	55211065	EGFR	8	8	8	6	0	0
+chr8	38282207	38282211	FGFR1	8	8	8	7	0	0

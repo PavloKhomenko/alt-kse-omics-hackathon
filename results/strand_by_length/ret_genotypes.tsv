@@ -1,0 +1,7 @@
+group	genotype	samples	forward_n	reverse_n	forward_pct	reverse_pct
+blood	G/G	4	4	4	0.1845	23.6141
+blood	G/T	9	9	9	0.3279	20.8000
+blood	T/T	16	16	16	0.4206	27.6022
+tumor	G/G	7	7	7	0.2976	4.6371
+tumor	G/T	14	14	14	0.2015	15.2432
+tumor	T/T	17	17	17	0.3086	24.0175

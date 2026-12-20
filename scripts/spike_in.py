@@ -10,7 +10,7 @@ The test: for one sample at a time, a share f of its real reads at the site (cho
 reads it actually has) is moved to the mutant length: length + delta. A mutant molecule is then read with the same
 machine noise as the rest of that sample at that site, because the moved reads keep their own measured error.
 Everything else stays real data. The sample is then judged exactly like a real one by step 1 of two_cohort_rules.py:
-robust z against the other samples of its cohort, excess over the cohort median, alt reads, strand test (Fisher,
+robust z against the other samples of its cohort (leave-one-out median and MAD), excess over that median, alt reads, strand test (Fisher,
 BH q against all real tests, fold), vetoes and labels. f = 1% ... 50%, every eligible sample of each cohort.
 
 Detected = step-1 outlier that is not vetoed to noise (somatic_candidate / germline_or_clonal in tumors,
@@ -153,9 +153,7 @@ def main():
                     af = a / dp
                     af_f = alt['+'] / d_f if d_f else np.nan
                     af_r = alt['-'] / d_r if d_r else np.nan
-                    v = base_af.copy()
-                    v[smp] = af
-                    med, sd = robust(v.to_numpy())
+                    med, sd = robust(base_af.drop(index=smp).to_numpy())  # leave-one-out, as two_cohort_rules
                     z, excess = (af - med) / sd, af - med
                     outlier = z >= Z_MIN and excess >= EXCESS_MIN and a >= ALT_MIN
                     st = strand_status(alt['+'], d_f, alt['-'], d_r, bh)
