@@ -1,0 +1,539 @@
+sample	group	chrom	snp_pos	snp_ref	snp_alt	amplicon	gene	qual	dp	ref_reads	alt_reads	vaf	ref_fwd	ref_rev	alt_fwd	alt_rev	status	reasons	population_status	population_af
+IonXpress_001-B301	tumor	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	3016	1620	1396	0.4629	1083	537	749	647	selected		not_looked_up	
+IonXpress_001-B301	tumor	chr4	55946171	G	A	AMPL7173313376	KDR	1158	814	395	419	0.5147	175	220	179	240	rejected	primer_or_outside_insert	not_looked_up	
+IonXpress_001-B301	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	3247	1688	1559	0.4801	774	914	697	862	selected		not_looked_up	
+IonXpress_001-B301	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	2057	1053	1004	0.4881	541	512	593	411	selected		not_looked_up	
+IonXpress_001-B301	tumor	chr10	89717734	C	G	AMPL7163239705	PTEN	93.2	1146	889	257	0.2243	399	490	128	129	selected		not_looked_up	
+IonXpress_001-B301	tumor	chr13	28602292	T	C	AMPL7170325697	FLT3	1665	1914	1082	832	0.4347	502	580	395	437	rejected	homopolymer_context	not_looked_up	
+IonXpress_001-B301	tumor	chr17	7577580	T	C	AMPL7169217011	.	158.5	2866	584	2282	0.7962	298	286	1127	1155	selected		not_looked_up	
+IonXpress_001-B301	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	1954	1290	664	0.3398	588	702	298	366	selected		not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr1	115252258	T	C	AMPL7174389322	NRAS	96.9	899	681	218	0.2425	332	349	122	96	rejected	homopolymer_context	not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr4	1806131	T	C	AMPL7174492596	FGFR3	144.2	224	154	70	0.3125	74	80	35	35	selected		not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	349	124	225	0.6447	51	73	129	96	selected		not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr10	89624290	G	A	AMPL7170325786	PTEN	210	1664	518	1146	0.6887	284	234	689	457	selected		not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	203	133	70	0.3448	133	0	0	70	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr11	108155107	T	C	AMPL7170308200	ATM	167.2	539	316	223	0.4137	107	209	76	147	selected		not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	623	401	222	0.3563	196	205	124	98	selected		not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr17	7577121	G	A	AMPL7170365931	TP53	210.2	477	219	258	0.5409	61	158	66	192	selected		not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	236	139	97	0.411	78	61	60	37	rejected	homopolymer_context	not_looked_up	
+IonXpress_001-VP_4251_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	39	21	18	0.4615	1	20	0	18	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_002-B305	tumor	chr4	1803568	C	G	AMPL7170325769	FGFR3	689.1	605	307	298	0.4926	217	90	206	92	rejected	homopolymer_context	not_looked_up	
+IonXpress_002-B305	tumor	chr4	55602765	G	C	AMPL7170325720	KIT	2466	2933	1483	1450	0.4944	732	751	667	783	selected		not_looked_up	
+IonXpress_002-B305	tumor	chr5	112175617	T	A	AMPL7174787360	APC	210.2	1014	600	414	0.4083	297	303	190	224	selected		not_looked_up	
+IonXpress_002-B305	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	2885	1478	1407	0.4877	802	676	776	631	selected		not_looked_up	
+IonXpress_002-B305	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1715	850	865	0.5044	499	351	515	350	selected		not_looked_up	
+IonXpress_002-B305	tumor	chr7	116411990	C	T	AMPL7171033672	MET	1665	1925	949	976	0.507	438	511	502	474	selected		not_looked_up	
+IonXpress_002-B305	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1156	621	535	0.4628	295	326	230	305	selected		not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	66	46	20	0.303	23	23	20	0	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	1245	588	657	0.5277	441	147	323	334	selected		not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr4	55946171	G	A	AMPL7173313376	KDR	1158	427	233	194	0.4543	118	115	96	98	rejected	primer_or_outside_insert	not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	1113	579	534	0.4798	379	200	297	237	selected		not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	505	270	235	0.4653	110	160	91	144	selected		not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	279	195	84	0.3011	193	2	0	84	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr17	7574018	G	A	AMPL7171268283	TP53	210.1	878	379	499	0.5683	210	169	258	241	selected		not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	550	238	312	0.5673	193	45	251	61	selected		not_looked_up	
+IonXpress_002-VP_4913_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	228	76	152	0.6667	51	25	74	78	rejected	homopolymer_context	not_looked_up	
+IonXpress_003-B306	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1584	798	786	0.4962	440	358	402	384	selected		not_looked_up	
+IonXpress_003-B306	tumor	chr4	55593481	A	G	AMPL7170575176	KIT	2403	1111	486	625	0.5626	112	374	302	323	selected		not_looked_up	
+IonXpress_003-B306	tumor	chr7	140453179	C	T	AMPL7176268941	BRAF	47.3	2601	1983	618	0.2376	984	999	301	317	selected		not_looked_up	
+IonXpress_003-B306	tumor	chr7	140481402	C	G	AMPL7171268265	BRAF	109.1	4021	2938	1083	0.2693	1827	1111	602	481	selected		not_looked_up	
+IonXpress_003-B306	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	825	450	375	0.4545	225	225	151	224	selected		not_looked_up	
+IonXpress_003-B306	tumor	chr14	105246551	C	T	AMPL7170319155	AKT1	55.8	590	439	151	0.2559	252	187	73	78	rejected	homopolymer_context	not_looked_up	
+IonXpress_003-B306	tumor	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	2764	1416	1348	0.4877	688	728	672	676	selected		not_looked_up	
+IonXpress_003-B306	tumor	chr19	17945696	C	T	AMPL7170559913	JAK3	448.7	1533	727	806	0.5258	331	396	365	441	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	43	31	12	0.2791	19	12	12	0	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	519	239	280	0.5395	70	169	82	198	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	674	323	351	0.5208	134	189	127	224	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr3	178936091	G	A	AMPL7174418699	PIK3CA	579	796	596	200	0.2513	429	167	152	48	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	1060	434	626	0.5906	311	123	323	303	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr4	55593464	A	C	AMPL7170575176	KIT	1910	703	348	355	0.505	85	263	83	272	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr4	55602765	G	C	AMPL7170325720	KIT	2466	753	389	364	0.4834	207	182	162	202	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	897	440	457	0.5095	249	191	254	203	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	483	234	249	0.5155	75	159	98	151	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr11	108138003	T	C	AMPL7170335841	.	444.7	576	319	257	0.4462	283	36	207	50	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	677	389	288	0.4254	189	200	171	117	selected		not_looked_up	
+IonXpress_003-VP_4366_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	12	6	6	0.5	0	6	0	6	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_004-B309	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1266	695	571	0.451	285	410	227	344	selected		not_looked_up	
+IonXpress_004-B309	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	2057	966	1091	0.5304	492	474	593	498	selected		not_looked_up	
+IonXpress_004-B309	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	3406	1735	1671	0.4906	970	765	943	728	selected		not_looked_up	
+IonXpress_004-B309	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	4356	1732	2624	0.6024	1020	712	1520	1104	selected		not_looked_up	
+IonXpress_004-B309	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	2465	1304	1161	0.471	735	569	686	475	selected		not_looked_up	
+IonXpress_004-B309	tumor	chr10	43609994	C	T	AMPL7170842453	RET	210.2	1823	1117	706	0.3873	571	546	353	353	selected		not_looked_up	
+IonXpress_004-VP_3143_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	45	34	11	0.2444	22	12	11	0	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_004-VP_3143_HS_v2	blood	chr4	55599268	C	T	AMPL7170480335	KIT	1143	868	381	487	0.5611	251	130	271	216	selected		not_looked_up	
+IonXpress_004-VP_3143_HS_v2	blood	chr10	43615594	G	A	AMPL7170454175	RET	192.2	300	183	117	0.39	139	44	71	46	selected		not_looked_up	
+IonXpress_004-VP_3143_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	195	112	83	0.4256	112	0	0	83	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_004-VP_3143_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	623	369	254	0.4077	158	211	123	131	selected		not_looked_up	
+IonXpress_004-VP_3143_HS_v2	blood	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	577	291	286	0.4957	116	175	108	178	selected		not_looked_up	
+IonXpress_005-B312	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1169	522	647	0.5535	248	274	320	327	selected		not_looked_up	
+IonXpress_005-B312	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3261	1588	1673	0.513	869	719	920	753	selected		not_looked_up	
+IonXpress_005-B312	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1485	771	714	0.4808	406	365	406	308	selected		not_looked_up	
+IonXpress_005-B312	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	923	426	497	0.5385	137	289	209	288	rejected	homopolymer_context	not_looked_up	
+IonXpress_005-B312	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	3479	1637	1842	0.5295	848	789	964	878	selected		not_looked_up	
+IonXpress_005-B312	tumor	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	1969	1001	968	0.4916	462	539	434	534	selected		not_looked_up	
+IonXpress_005-B312	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1323	617	706	0.5336	228	389	273	433	rejected	homopolymer_context	not_looked_up	
+IonXpress_005-B312	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	2180	1132	1048	0.4807	531	601	521	527	selected		not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	34	25	9	0.2647	16	9	9	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr2	212578394	G	A	AMPL7170365901	ERBB4	68.5	35	26	9	0.2571	9	17	9	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	490	242	248	0.5061	67	175	75	173	selected		not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	493	230	263	0.5335	97	133	100	163	selected		not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	730	359	371	0.5082	205	154	200	171	selected		not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	1103	533	570	0.5168	294	239	273	297	selected		not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr7	116411990	C	T	AMPL7171033672	MET	1665	393	176	217	0.5522	56	120	106	111	selected		not_looked_up	
+IonXpress_005-VP_4244_HS_v2	blood	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	606	304	302	0.4983	142	162	125	177	selected		not_looked_up	
+IonXpress_006-B313	tumor	chr4	153250860	G	A	AMPL7170086578	FBXW7	448.7	2257	1071	1186	0.5255	508	563	623	563	selected		not_looked_up	
+IonXpress_006-B313	tumor	chr13	28602292	T	C	AMPL7170325697	FLT3	1665	1994	988	1006	0.5045	450	538	467	539	rejected	homopolymer_context	not_looked_up	
+IonXpress_006-B313	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	3248	1532	1716	0.5283	847	685	877	839	selected		not_looked_up	
+IonXpress_006-B313	tumor	chr18	48591923	T	C	AMPL7170365926	SMAD4	210.3	2797	1450	1347	0.4816	420	1030	494	853	rejected	homopolymer_context	not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	37	28	9	0.2432	11	17	9	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr3	178936091	G	A	AMPL7174418699	PIK3CA	579	639	314	325	0.5086	163	151	207	118	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr4	55602765	G	C	AMPL7170325720	KIT	2466	604	457	147	0.2434	312	145	102	45	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	756	173	583	0.7712	102	71	352	231	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	398	160	238	0.598	52	108	113	125	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr7	116339672	C	T	AMPL7170365877	MET	1664	793	367	426	0.5372	259	108	282	144	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr7	116340262	A	G	AMPL7170325788	MET	931.2	1266	584	682	0.5387	270	314	278	404	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	495	293	202	0.4081	160	133	70	132	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	147	94	53	0.3605	93	1	0	53	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr14	105241378	C	T	AMPL7173783644	AKT1	1642	304	182	122	0.4013	72	110	57	65	selected		not_looked_up	
+IonXpress_006-VP_4255_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	165	38	127	0.7697	26	12	79	48	rejected	homopolymer_context	not_looked_up	
+IonXpress_007-B316	tumor	chr4	55593481	A	G	AMPL7170575176	KIT	2403	1246	519	727	0.5835	161	358	351	376	selected		not_looked_up	
+IonXpress_007-B316	tumor	chr7	116411990	C	T	AMPL7171033672	MET	1665	2284	1240	1044	0.4571	566	674	533	511	selected		not_looked_up	
+IonXpress_007-B316	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	888	387	501	0.5642	185	202	208	293	selected		not_looked_up	
+IonXpress_007-B316	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	522	226	296	0.567	62	164	135	161	rejected	homopolymer_context	not_looked_up	
+IonXpress_007-B316	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	3143	1532	1611	0.5126	769	763	832	779	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1709	818	891	0.5214	440	378	434	457	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr3	178927410	A	G	AMPL7174376095	.	2645	2066	965	1101	0.5329	544	421	567	534	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	2927	1183	1744	0.5958	888	295	970	774	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr4	55602765	G	C	AMPL7170325720	KIT	2466	2786	1414	1372	0.4925	701	713	722	650	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	2369	1220	1149	0.485	636	584	627	522	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3493	1792	1701	0.487	986	806	918	783	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1051	525	526	0.5005	264	261	230	296	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	3659	1813	1846	0.5045	906	907	911	935	selected		not_looked_up	
+IonXpress_008-B317	tumor	chr19	17945696	C	T	AMPL7170559913	JAK3	448.7	1744	892	852	0.4885	434	458	383	469	selected		not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	51	41	10	0.1961	27	14	10	0	rejected	homopolymer_context;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	1202	584	618	0.5141	337	247	347	271	selected		not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr7	55248952	G	A	AMPL7176268943	EGFR	689.4	318	136	182	0.5723	80	56	114	68	selected		not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	417	151	266	0.6379	64	87	74	192	selected		not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr10	89692917	T	C	AMPL7170365832	PTEN	210.2	803	493	310	0.3861	381	112	238	72	selected		not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	92	62	30	0.3261	58	4	0	30	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	564	306	258	0.4574	248	58	190	68	selected		not_looked_up	
+IonXpress_008-VP_4246_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	44	25	19	0.4318	1	24	0	19	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_009-B324	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	2562	1233	1329	0.5187	655	578	669	660	selected		not_looked_up	
+IonXpress_009-B324	tumor	chr3	178927410	A	G	AMPL7174376095	.	2645	2961	1342	1619	0.5468	734	608	897	722	selected		not_looked_up	
+IonXpress_009-B324	tumor	chr13	28602292	T	C	AMPL7170325697	FLT3	1665	3189	1703	1486	0.466	739	964	644	842	rejected	homopolymer_context	not_looked_up	
+IonXpress_009-B324	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	2134	1091	1043	0.4888	470	621	449	594	selected		not_looked_up	
+IonXpress_009-VP_4240_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	53	34	19	0.3585	18	16	18	1	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_009-VP_4240_HS_v2	blood	chr2	212578394	G	A	AMPL7170365901	ERBB4	68.5	45	36	9	0.2	16	20	9	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_009-VP_4240_HS_v2	blood	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	1263	571	692	0.5479	425	146	403	289	selected		not_looked_up	
+IonXpress_009-VP_4240_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	1151	539	612	0.5317	348	191	358	254	selected		not_looked_up	
+IonXpress_009-VP_4240_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	1188	599	589	0.4958	368	231	301	288	selected		not_looked_up	
+IonXpress_009-VP_4240_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	898	428	470	0.5234	330	98	358	112	selected		not_looked_up	
+IonXpress_010-B326	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	2744	1489	1255	0.4574	839	650	688	567	selected		not_looked_up	
+IonXpress_010-B326	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1214	651	563	0.4638	361	290	346	217	selected		not_looked_up	
+IonXpress_010-B326	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	969	565	404	0.4169	283	282	192	212	selected		not_looked_up	
+IonXpress_010-B326	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	704	372	332	0.4716	117	255	166	166	rejected	homopolymer_context	not_looked_up	
+IonXpress_010-B326	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	3164	1700	1464	0.4627	904	796	723	741	selected		not_looked_up	
+IonXpress_010-B326	tumor	chr17	7573897	T	A	AMPL7171268283	TP53	689.5	1842	821	1021	0.5543	419	402	563	458	rejected	homopolymer_context;primer_or_outside_insert	not_looked_up	
+IonXpress_010-B326	tumor	chr18	48575160	G	A	AMPL7170325849	SMAD4	210.2	1392	594	798	0.5733	272	322	382	416	selected		not_looked_up	
+IonXpress_011-B331	tumor	chr2	209113192	G	A	AMPL7175152415	IDH1	1577	1744	338	1406	0.8062	194	144	719	687	rejected	vaf_out_of_range	not_looked_up	
+IonXpress_011-B331	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1133	806	327	0.2886	343	463	131	196	selected		not_looked_up	
+IonXpress_011-B331	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1361	618	743	0.5459	362	256	441	302	selected		not_looked_up	
+IonXpress_011-B331	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1324	764	560	0.423	9	755	1	559	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_011-B331	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	2294	728	1566	0.6827	301	427	652	914	selected		not_looked_up	
+IonXpress_012-B332	tumor	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	3905	1655	2250	0.5762	1108	547	1137	1113	selected		not_looked_up	
+IonXpress_012-B332	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1602	773	829	0.5175	392	381	456	373	selected		not_looked_up	
+IonXpress_012-B332	tumor	chr7	116411990	C	T	AMPL7171033672	MET	1665	1945	968	977	0.5023	482	486	534	443	selected		not_looked_up	
+IonXpress_012-B332	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1315	732	583	0.4433	330	402	260	323	selected		not_looked_up	
+IonXpress_012-B332	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	4501	2357	2144	0.4763	1160	1197	1130	1014	selected		not_looked_up	
+IonXpress_012-B332	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1514	677	837	0.5528	276	401	327	510	rejected	homopolymer_context	not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr2	29443623	G	A	AMPL7173487234	ALK	210.2	538	296	242	0.4498	178	118	156	86	selected		not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	30	21	9	0.3	12	9	9	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr2	212578394	G	A	AMPL7170365901	ERBB4	68.5	37	29	8	0.2162	11	18	8	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	663	283	380	0.5732	124	159	135	245	selected		not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	417	215	202	0.4844	55	160	69	133	selected		not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	145	99	46	0.3172	99	0	0	46	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	291	124	167	0.5739	40	84	59	108	rejected	homopolymer_context	not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr17	7578203	C	T	AMPL7170330238	TP53	184.2	903	555	348	0.3854	352	203	236	112	selected		not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	468	319	149	0.3184	247	72	123	26	selected		not_looked_up	
+IonXpress_012-VP_3462_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	210	141	69	0.3286	79	62	36	33	rejected	homopolymer_context	not_looked_up	
+IonXpress_013-B333	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1598	648	950	0.5945	316	332	451	499	selected		not_looked_up	
+IonXpress_013-B333	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3450	1719	1731	0.5017	905	814	875	856	selected		not_looked_up	
+IonXpress_013-B333	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1380	727	653	0.4732	394	333	378	275	selected		not_looked_up	
+IonXpress_013-B333	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	997	547	450	0.4514	245	302	189	261	selected		not_looked_up	
+IonXpress_013-B333	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	4123	2080	2043	0.4955	1127	953	1148	895	selected		not_looked_up	
+IonXpress_013-B333	tumor	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	1539	751	788	0.512	368	383	402	386	selected		not_looked_up	
+IonXpress_013-B333	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1022	533	489	0.4785	9	524	1	488	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_013-B333	tumor	chr19	1221314	C	T	AMPL7174593302	STK11	15	22	19	3	0.1364	16	3	0	3	rejected	low_qual;homopolymer_context;low_depth;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_013-B333	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	1670	842	828	0.4958	420	422	397	431	selected		not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	50	39	11	0.22	21	18	11	0	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	854	220	634	0.7424	75	145	173	461	selected		not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1709	424	1285	0.7519	184	240	520	765	selected		not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr3	178927410	A	G	AMPL7174376095	.	2645	1241	374	867	0.6986	202	172	483	384	selected		not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr7	116339672	C	T	AMPL7170365877	MET	1664	727	314	413	0.5681	184	130	216	197	selected		not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr7	116340262	A	G	AMPL7170325788	MET	931.2	708	318	390	0.5508	101	217	132	258	selected		not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr7	116411990	C	T	AMPL7171033672	MET	1665	416	181	235	0.5649	75	106	120	115	selected		not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	182	119	63	0.3462	119	0	0	63	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	154	123	31	0.2013	30	93	9	22	rejected	homopolymer_context	not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr12	121431991	G	T	AMPL7171268277	HNF1A	209.9	1172	333	839	0.7159	255	78	662	177	rejected	homopolymer_context	not_looked_up	
+IonXpress_013-VP_4377_HS_v2	blood	chr17	7578413	C	A	AMPL7174454567	TP53	151.7	780	165	615	0.7885	94	71	378	237	rejected	homopolymer_context	not_looked_up	
+IonXpress_014-B334	tumor	chr2	29432776	T	C	AMPL7170365878	ALK	210	4568	1839	2729	0.5974	809	1030	1391	1338	rejected	homopolymer_context;primer_or_outside_insert	not_looked_up	
+IonXpress_014-B334	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1093	379	714	0.6532	193	186	360	354	selected		not_looked_up	
+IonXpress_014-B334	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	3066	1622	1444	0.471	837	785	705	739	selected		not_looked_up	
+IonXpress_014-B334	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	2738	1594	1144	0.4178	864	730	574	570	selected		not_looked_up	
+IonXpress_014-B334	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1515	715	800	0.5281	399	316	483	317	selected		not_looked_up	
+IonXpress_014-B334	tumor	chr7	116339672	C	T	AMPL7170365877	MET	1664	1711	995	716	0.4185	527	468	408	308	selected		not_looked_up	
+IonXpress_014-B334	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1468	677	791	0.5388	7	670	4	787	rejected	homopolymer_context	not_looked_up	
+IonXpress_014-B334	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	1861	1282	579	0.3111	639	643	319	260	selected		not_looked_up	
+IonXpress_014-VP_3778_HS_v2	blood	chr4	55593481	A	G	AMPL7170575176	KIT	2403	1764	894	870	0.4932	166	728	258	612	selected		not_looked_up	
+IonXpress_014-VP_3778_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	2426	1218	1208	0.4979	764	454	564	644	selected		not_looked_up	
+IonXpress_014-VP_3778_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	879	429	450	0.5119	138	291	173	277	selected		not_looked_up	
+IonXpress_014-VP_3778_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1288	704	584	0.4534	275	429	134	450	selected		not_looked_up	
+IonXpress_014-VP_3778_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	452	192	260	0.5752	117	75	153	107	rejected	homopolymer_context	not_looked_up	
+IonXpress_014-VP_3778_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	40	25	15	0.375	0	25	0	15	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_014-VP_3778_HS_v2	blood	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	1020	489	531	0.5206	184	305	294	237	selected		not_looked_up	
+IonXpress_015-B335	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	2506	1490	1016	0.4054	725	765	496	520	selected		not_looked_up	
+IonXpress_015-B335	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3339	2588	751	0.2249	1386	1202	395	356	selected		not_looked_up	
+IonXpress_015-B335	tumor	chr5	149433596	T	G	AMPL7171033123	CSF1R	9179	362	280	82	0.2265	131	149	37	45	rejected	homopolymer_context;primer_or_outside_insert	not_looked_up	
+IonXpress_015-B335	tumor	chr5	149433597	G	A	AMPL7171033123	CSF1R	9332	319	238	81	0.2539	127	111	37	44	rejected	primer_or_outside_insert	not_looked_up	
+IonXpress_015-B335	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	2208	1039	1169	0.5294	620	419	756	413	selected		not_looked_up	
+IonXpress_015-B335	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1150	744	406	0.353	9	735	1	405	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_015-VP_4264_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	59	43	16	0.2712	21	22	16	0	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_015-VP_4264_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1324	644	680	0.5136	251	393	234	446	selected		not_looked_up	
+IonXpress_015-VP_4264_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	308	197	111	0.3604	195	2	0	111	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_015-VP_4264_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	1159	635	524	0.4521	352	283	289	235	selected		not_looked_up	
+IonXpress_015-VP_4264_HS_v2	blood	chr14	105241378	C	T	AMPL7173783644	AKT1	1642	450	274	176	0.3911	94	180	67	109	selected		not_looked_up	
+IonXpress_015-VP_4264_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	17	5	12	0.7059	0	5	0	12	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_015-VP_4264_HS_v2	blood	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	543	275	268	0.4936	114	161	136	132	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	2442	1167	1275	0.5221	561	606	581	694	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	3654	1584	2070	0.5665	1097	487	1061	1009	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	2677	1350	1327	0.4957	623	727	591	736	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr8	38285937	C	T	AMPL7174376171	FGFR1	210.2	1786	908	878	0.4916	456	452	451	427	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1118	599	519	0.4642	272	327	215	304	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	412	171	241	0.585	53	118	115	126	rejected	homopolymer_context	not_looked_up	
+IonXpress_016-B336	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	4780	2366	2414	0.505	1304	1062	1319	1095	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	3628	1839	1789	0.4931	1027	812	963	826	selected		not_looked_up	
+IonXpress_016-B336	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	758	385	373	0.4921	3	382	1	372	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_016-VP_4253_HS_v2	blood	chr4	55980383	T	C	AMPL7170325792	KDR	448.7	1233	680	553	0.4485	156	524	154	399	selected		not_looked_up	
+IonXpress_016-VP_4253_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	449	193	256	0.5702	74	119	104	152	selected		not_looked_up	
+IonXpress_016-VP_4253_HS_v2	blood	chr7	116339672	C	T	AMPL7170365877	MET	1664	1236	586	650	0.5259	393	193	396	254	selected		not_looked_up	
+IonXpress_016-VP_4253_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	244	172	72	0.2951	170	2	0	72	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_016-VP_4253_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	903	446	457	0.5061	298	148	270	187	selected		not_looked_up	
+IonXpress_016-VP_4253_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	363	159	204	0.562	92	67	109	95	rejected	homopolymer_context	not_looked_up	
+IonXpress_017-B339	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1198	517	681	0.5684	238	279	345	336	selected		not_looked_up	
+IonXpress_017-B339	tumor	chr4	55593481	A	G	AMPL7170575176	KIT	2403	1282	582	700	0.546	128	454	299	401	selected		not_looked_up	
+IonXpress_017-B339	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	2132	1066	1066	0.5	575	491	545	521	selected		not_looked_up	
+IonXpress_017-B339	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1710	817	893	0.5222	475	342	583	310	selected		not_looked_up	
+IonXpress_017-B339	tumor	chr7	116411990	C	T	AMPL7171033672	MET	1665	1571	754	817	0.5201	341	413	455	362	selected		not_looked_up	
+IonXpress_017-B339	tumor	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	2429	1174	1255	0.5167	587	587	631	624	selected		not_looked_up	
+IonXpress_017-B339	tumor	chr20	57484363	G	A	AMPL7170646705	GNAS	931.7	3465	1709	1756	0.5068	960	749	911	845	selected		not_looked_up	
+IonXpress_018-B340	tumor	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	44	36	8	0.1818	15	21	8	0	rejected	homopolymer_context;low_depth;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_018-B340	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	1665	877	788	0.4733	462	415	381	407	selected		not_looked_up	
+IonXpress_018-B340	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	2978	1471	1507	0.506	902	569	831	676	selected		not_looked_up	
+IonXpress_018-B340	tumor	chr5	170837526	T	C	AMPL7170327704	NPM1	9.3	7	4	3	0.4286	0	4	3	0	rejected	low_qual;homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_018-B340	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	896	461	435	0.4855	183	278	171	264	selected		not_looked_up	
+IonXpress_018-B340	tumor	chr11	108204718	T	A	AMPL7170325655	ATM	20.5	25	18	7	0.28	17	1	0	7	rejected	low_qual;homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_018-B340	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	966	359	607	0.6284	183	176	238	369	rejected	homopolymer_context	not_looked_up	
+IonXpress_018-B340	tumor	chr19	1207047	C	A	AMPL7170365857	STK11	4.2	1364	1059	305	0.2236	568	491	180	125	rejected	low_qual	not_looked_up	
+IonXpress_018-B340	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	27	8	19	0.7037	0	8	1	18	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr2	209113192	G	A	AMPL7175152415	IDH1	1577	508	153	355	0.6988	65	88	102	253	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	26	15	11	0.4231	11	4	11	0	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr2	212578394	G	A	AMPL7170365901	ERBB4	68.5	35	24	11	0.3143	13	11	11	0	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	428	290	138	0.3224	119	171	58	80	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	679	305	374	0.5508	230	75	256	118	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr4	55593464	A	C	AMPL7170575176	KIT	1910	322	186	136	0.4224	13	173	21	115	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr4	55602765	G	C	AMPL7170325720	KIT	2466	140	70	70	0.5	31	39	22	48	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	96	45	51	0.5312	3	42	8	43	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr7	116411867	G	A	AMPL7171032979	MET	197.1	184	115	69	0.375	24	91	22	47	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	308	164	144	0.4675	95	69	40	104	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr11	108204718	T	A	AMPL7170325655	ATM	20.5	16	12	4	0.25	12	0	0	4	rejected	low_qual;homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	729	418	311	0.4266	179	239	158	153	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr14	105241378	C	T	AMPL7173783644	AKT1	1642	367	187	180	0.4905	72	115	79	101	selected		not_looked_up	
+IonXpress_018-VP_3434_HS_v2	blood	chr19	1220540	C	T	AMPL7171268279	STK11	23.5	13	5	8	0.6154	0	5	8	0	rejected	low_qual;homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_019-B342	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	953	405	548	0.575	210	195	270	278	selected		not_looked_up	
+IonXpress_019-B342	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1672	819	853	0.5102	434	385	380	473	selected		not_looked_up	
+IonXpress_019-B342	tumor	chr3	178927410	A	G	AMPL7174376095	.	2645	1832	865	967	0.5278	459	406	512	455	selected		not_looked_up	
+IonXpress_019-B342	tumor	chr4	1803568	C	G	AMPL7170325769	FGFR3	689.1	251	74	177	0.7052	60	14	129	48	rejected	homopolymer_context	not_looked_up	
+IonXpress_019-B342	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3285	1698	1587	0.4831	933	765	837	750	selected		not_looked_up	
+IonXpress_019-B342	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	3532	1754	1778	0.5034	901	853	971	807	selected		not_looked_up	
+IonXpress_019-B342	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	915	529	386	0.4219	201	328	175	211	rejected	homopolymer_context	not_looked_up	
+IonXpress_019-B342	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1185	598	587	0.4954	14	584	0	587	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	17	9	8	0.4706	4	5	8	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr4	55946171	G	A	AMPL7173313376	KDR	1158	177	54	123	0.6949	34	20	61	62	rejected	primer_or_outside_insert	not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	376	250	126	0.3351	165	85	71	55	selected		not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	154	117	37	0.2403	116	1	0	37	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	727	328	399	0.5488	130	198	197	202	rejected	homopolymer_context	not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	1035	498	537	0.5188	415	83	420	117	selected		not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	335	153	182	0.5433	82	71	106	76	rejected	homopolymer_context	not_looked_up	
+IonXpress_019-VP_3438_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	38	20	18	0.4737	0	20	0	18	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_020-B343	tumor	chr4	1803568	C	G	AMPL7170325769	FGFR3	689.1	346	187	159	0.4595	143	44	130	29	rejected	homopolymer_context	not_looked_up	
+IonXpress_020-B343	tumor	chr4	55593481	A	G	AMPL7170575176	KIT	2403	970	473	497	0.5124	126	347	214	283	selected		not_looked_up	
+IonXpress_020-B343	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1226	576	650	0.5302	326	250	361	289	selected		not_looked_up	
+IonXpress_020-B343	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	2776	1121	1655	0.5962	594	527	914	741	selected		not_looked_up	
+IonXpress_020-B343	tumor	chr14	105241378	C	T	AMPL7173783644	AKT1	1642	810	413	397	0.4901	107	306	144	253	selected		not_looked_up	
+IonXpress_020-B343	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	1654	834	820	0.4958	373	461	431	389	selected		not_looked_up	
+IonXpress_021-B345	tumor	chr4	55599268	C	T	AMPL7170480335	KIT	1143	2952	988	1964	0.6653	541	447	970	994	selected		not_looked_up	
+IonXpress_021-B345	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	2210	856	1354	0.6127	531	325	789	565	selected		not_looked_up	
+IonXpress_021-B345	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	2471	1193	1278	0.5172	780	413	788	490	selected		not_looked_up	
+IonXpress_021-B345	tumor	chr13	48942633	A	G	AMPL7170420862	RB1	173.2	128	80	48	0.375	27	53	21	27	selected		not_looked_up	
+IonXpress_021-B345	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	1710	1073	637	0.3725	460	613	288	349	selected		not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr2	209113192	G	A	AMPL7175152415	IDH1	1577	361	192	169	0.4681	116	76	54	115	selected		not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	37	31	6	0.1622	13	18	6	0	rejected	homopolymer_context;low_depth;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	851	375	476	0.5593	164	211	167	309	selected		not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr3	178927410	A	G	AMPL7174376095	.	2645	521	271	250	0.4798	162	109	160	90	selected		not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	1131	586	545	0.4819	329	257	298	247	selected		not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr11	108117787	C	T	AMPL7171268248	ATM	204.1	416	256	160	0.3846	154	102	80	80	rejected	homopolymer_context	not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	758	380	378	0.4987	230	150	236	142	selected		not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr17	7573897	T	A	AMPL7171268283	TP53	689.5	622	328	294	0.4727	117	211	156	138	rejected	homopolymer_context;primer_or_outside_insert	not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	555	320	235	0.4234	121	199	92	143	selected		not_looked_up	
+IonXpress_021-VP_3144_HS_v2	blood	chr19	1221314	C	T	AMPL7174593302	STK11	15	7	6	1	0.1429	6	0	0	1	rejected	low_qual;homopolymer_context;low_depth;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_022-B346	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	594	261	333	0.5606	111	150	130	203	selected		not_looked_up	
+IonXpress_022-B346	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	1724	902	822	0.4768	465	437	506	316	selected		not_looked_up	
+IonXpress_022-B346	tumor	chr5	112175240	G	C	AMPL7171268263	APC	210.3	1616	846	770	0.4765	403	443	382	388	selected		not_looked_up	
+IonXpress_022-B346	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1073	519	554	0.5163	292	227	298	256	selected		not_looked_up	
+IonXpress_022-B346	tumor	chr13	28602292	T	C	AMPL7170325697	FLT3	1665	2143	1067	1076	0.5021	457	610	479	597	rejected	homopolymer_context	not_looked_up	
+IonXpress_022-B346	tumor	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	2736	1357	1379	0.504	717	640	669	710	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	80	57	23	0.2875	37	20	23	0	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1086	495	591	0.5442	153	342	141	450	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1070	519	551	0.515	193	326	190	361	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr4	55593464	A	C	AMPL7170575176	KIT	1910	1214	595	619	0.5099	195	400	192	427	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr4	55602765	G	C	AMPL7170325720	KIT	2466	1108	604	504	0.4549	289	315	227	277	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	1463	720	743	0.5079	482	238	526	217	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	333	230	103	0.3093	227	3	0	103	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr14	105241378	C	T	AMPL7173783644	AKT1	1642	510	139	371	0.7275	41	98	146	225	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr17	7578457	C	A	AMPL7174454567	TP53	210.3	343	175	168	0.4898	92	83	69	99	selected		not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	253	177	76	0.3004	116	61	41	35	rejected	homopolymer_context	not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	24	15	9	0.375	0	15	0	9	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_022-VP_4353_HS_v2	blood	chr19	1220540	C	T	AMPL7171268279	STK11	23.5	68	52	16	0.2353	3	49	16	0	rejected	low_qual;homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_023-B348	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	546	213	333	0.6099	98	115	141	192	selected		not_looked_up	
+IonXpress_023-B348	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1484	700	784	0.5283	379	321	384	400	selected		not_looked_up	
+IonXpress_023-B348	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3099	1589	1510	0.4873	875	714	841	669	selected		not_looked_up	
+IonXpress_023-B348	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1665	845	820	0.4925	517	328	520	300	selected		not_looked_up	
+IonXpress_023-B348	tumor	chr7	116411923	C	T	AMPL7171032979	MET	210.3	1206	584	622	0.5158	251	333	253	369	selected		not_looked_up	
+IonXpress_023-B348	tumor	chr11	108172383	T	A	AMPL7170097240	ATM	210.2	2407	1072	1335	0.5546	476	596	618	717	selected		not_looked_up	
+IonXpress_023-B348	tumor	chr13	28602292	T	C	AMPL7170325697	FLT3	1665	2301	1343	958	0.4163	722	621	467	491	rejected	homopolymer_context	not_looked_up	
+IonXpress_023-B348	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1264	675	589	0.466	232	443	251	338	rejected	homopolymer_context	not_looked_up	
+IonXpress_023-B348	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1794	1081	713	0.3974	15	1066	1	712	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_023-VP_3592_HS_v2	blood	chr2	29443617	C	A	AMPL7173487234	ALK	210	724	233	491	0.6782	0	233	232	259	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_023-VP_3592_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	878	384	494	0.5626	131	253	126	368	selected		not_looked_up	
+IonXpress_023-VP_3592_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1252	713	539	0.4305	297	416	205	334	selected		not_looked_up	
+IonXpress_023-VP_3592_HS_v2	blood	chr3	178927410	A	G	AMPL7174376095	.	2645	860	516	344	0.4	344	172	215	129	selected		not_looked_up	
+IonXpress_023-VP_3592_HS_v2	blood	chr4	1807922	G	A	AMPL7170359300	FGFR3	448.3	250	100	150	0.6	100	0	109	41	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_023-VP_3592_HS_v2	blood	chr4	55593481	A	G	AMPL7170575176	KIT	2403	1055	503	552	0.5232	89	414	206	346	selected		not_looked_up	
+IonXpress_023-VP_3592_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	1214	544	670	0.5519	309	235	315	355	selected		not_looked_up	
+IonXpress_024-B349	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1456	638	818	0.5618	339	299	348	470	selected		not_looked_up	
+IonXpress_024-B349	tumor	chr3	178927410	A	G	AMPL7174376095	.	2645	2031	914	1117	0.55	505	409	587	530	selected		not_looked_up	
+IonXpress_024-B349	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	2215	1119	1096	0.4948	570	549	542	554	selected		not_looked_up	
+IonXpress_024-B349	tumor	chr13	28602292	T	C	AMPL7170325697	FLT3	1665	2767	1581	1186	0.4286	791	790	574	612	rejected	homopolymer_context	not_looked_up	
+IonXpress_024-B349	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1209	628	581	0.4806	9	619	0	581	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	50	34	16	0.32	17	17	16	0	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	493	257	236	0.4787	73	184	64	172	selected		not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	1244	633	611	0.4912	454	179	363	248	selected		not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr4	55599268	C	T	AMPL7170480335	KIT	1143	789	437	352	0.4461	330	107	258	94	selected		not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	499	190	309	0.6192	127	63	152	157	selected		not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr5	149433596	T	G	AMPL7171033123	CSF1R	9179	48	12	36	0.75	6	6	30	6	rejected	homopolymer_context;primer_or_outside_insert;low_depth	not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr5	149433597	G	A	AMPL7171033123	CSF1R	9332	45	10	35	0.7778	6	4	30	5	rejected	primer_or_outside_insert;low_depth	not_looked_up	
+IonXpress_024-VP_3442_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	410	268	142	0.3463	117	151	30	112	selected		not_looked_up	
+IonXpress_025-B351_26	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	2088	1022	1066	0.5105	476	546	488	578	selected		not_looked_up	
+IonXpress_025-B351_26	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1859	898	961	0.5169	473	425	417	544	selected		not_looked_up	
+IonXpress_025-B351_26	tumor	chr4	55593464	A	C	AMPL7170575176	KIT	1910	2149	1036	1113	0.5179	591	445	671	442	selected		not_looked_up	
+IonXpress_025-B351_26	tumor	chr4	55602765	G	C	AMPL7170325720	KIT	2466	2598	1251	1347	0.5185	666	585	719	628	selected		not_looked_up	
+IonXpress_025-B351_26	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	3306	1598	1708	0.5166	784	814	825	883	selected		not_looked_up	
+IonXpress_025-B351_26	tumor	chr17	7573897	T	A	AMPL7171268283	TP53	689.5	2147	1139	1008	0.4695	567	572	525	483	rejected	homopolymer_context;primer_or_outside_insert	not_looked_up	
+IonXpress_025-B351_26	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	2096	1010	1086	0.5181	451	559	561	525	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	52	43	9	0.1731	18	25	9	0	rejected	homopolymer_context;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	522	246	276	0.5287	97	149	97	179	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	746	362	384	0.5147	157	205	163	221	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr3	178927410	A	G	AMPL7174376095	.	2645	764	376	388	0.5079	216	160	249	139	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr4	1807922	G	A	AMPL7170359300	FGFR3	448.3	234	88	146	0.6239	88	0	102	44	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr4	55593481	A	G	AMPL7170575176	KIT	2403	665	331	334	0.5023	89	242	158	176	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	817	433	384	0.47	242	191	246	138	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	1384	693	691	0.4993	310	383	328	363	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	298	137	161	0.5403	50	87	78	83	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	546	316	230	0.4212	139	177	57	173	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr16	68835562	C	A	AMPL7170325739	CDH1	210.3	822	426	396	0.4818	187	239	177	219	selected		not_looked_up	
+IonXpress_025-VP_4222_HS_v2	blood	chr22	24143308	C	T	AMPL7170828925	SMARCB1	210.2	949	446	503	0.53	214	232	225	278	selected		not_looked_up	
+IonXpress_026-B351_27	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1397	689	708	0.5068	267	422	217	491	selected		not_looked_up	
+IonXpress_026-B351_27	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	2772	1372	1400	0.5051	781	591	782	618	selected		not_looked_up	
+IonXpress_026-B351_27	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1197	632	565	0.472	378	254	344	221	selected		not_looked_up	
+IonXpress_026-B351_27	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1044	527	517	0.4952	236	291	227	290	selected		not_looked_up	
+IonXpress_026-B351_27	tumor	chr20	57484363	G	A	AMPL7170646705	GNAS	931.7	1970	971	999	0.5071	558	413	548	451	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr2	209113192	G	A	AMPL7175152415	IDH1	1577	383	197	186	0.4856	94	103	62	124	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	410	201	209	0.5098	56	145	65	144	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	1003	429	574	0.5723	328	101	344	230	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr4	55593464	A	C	AMPL7170575176	KIT	1910	772	374	398	0.5155	111	263	142	256	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr4	55602765	G	C	AMPL7170325720	KIT	2466	736	371	365	0.4959	149	222	171	194	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr4	55946171	G	A	AMPL7173313376	KDR	1158	349	175	174	0.4986	101	74	77	97	rejected	primer_or_outside_insert	not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	551	313	238	0.4319	135	178	70	168	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	132	76	56	0.4242	71	5	0	56	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr17	7578640	A	G	AMPL7171184599	TP53	210.1	632	315	317	0.5016	210	105	258	59	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	655	316	339	0.5176	254	62	237	102	selected		not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	270	129	141	0.5222	81	48	89	52	rejected	homopolymer_context	not_looked_up	
+IonXpress_026-VP_3436_HS_v2	blood	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	769	421	348	0.4525	179	242	149	199	selected		not_looked_up	
+IonXpress_027-B354	tumor	chr2	209113192	G	A	AMPL7175152415	IDH1	1577	2555	1262	1293	0.5061	700	562	661	632	selected		not_looked_up	
+IonXpress_027-B354	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	2676	1653	1023	0.3823	757	896	476	547	selected		not_looked_up	
+IonXpress_027-B354	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3148	1540	1608	0.5108	899	641	951	657	selected		not_looked_up	
+IonXpress_027-B354	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1653	706	947	0.5729	446	260	592	355	selected		not_looked_up	
+IonXpress_027-B354	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	676	300	376	0.5562	118	182	196	180	rejected	homopolymer_context	not_looked_up	
+IonXpress_027-B354	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	1956	922	1034	0.5286	412	510	546	488	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	65	47	18	0.2769	20	27	17	1	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	607	367	240	0.3954	115	252	71	169	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	966	488	478	0.4948	339	149	348	130	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr7	55248952	G	A	AMPL7176268943	EGFR	689.4	456	183	273	0.5987	114	69	170	103	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr7	116339672	C	T	AMPL7170365877	MET	1664	1171	498	673	0.5747	366	132	491	182	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr7	116340262	A	G	AMPL7170325788	MET	931.2	1536	740	796	0.5182	165	575	231	565	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	241	119	122	0.5062	41	78	49	73	rejected	homopolymer_context	not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	964	425	539	0.5591	214	211	299	240	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	786	294	492	0.626	215	79	365	127	selected		not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	320	88	232	0.725	58	30	135	97	rejected	homopolymer_context	not_looked_up	
+IonXpress_027-VP_4289_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	27	10	17	0.6296	0	10	0	17	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_028-B355	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1746	861	885	0.5069	416	445	480	405	selected		not_looked_up	
+IonXpress_028-B355	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	1032	459	573	0.5552	136	323	254	319	rejected	homopolymer_context	not_looked_up	
+IonXpress_028-B355	tumor	chr17	7577084	T	A	AMPL7170365931	TP53	210.2	2874	1751	1123	0.3907	863	888	550	573	selected		not_looked_up	
+IonXpress_028-B355	tumor	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	2744	1756	988	0.3601	914	842	531	457	selected		not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	40	20	20	0.5	16	4	20	0	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr2	212578394	G	A	AMPL7170365901	ERBB4	68.5	34	27	7	0.2059	20	7	7	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	651	304	347	0.533	92	212	115	232	selected		not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	778	384	394	0.5064	255	129	237	157	selected		not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr4	55593481	A	G	AMPL7170575176	KIT	2403	938	480	458	0.4883	93	387	112	346	selected		not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	1477	729	748	0.5064	447	282	435	313	selected		not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	434	204	230	0.53	48	156	64	166	rejected	homopolymer_context	not_looked_up	
+IonXpress_028-VP_4292_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	330	140	190	0.5758	80	60	103	87	rejected	homopolymer_context	not_looked_up	
+IonXpress_029-B355_2	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	2380	1169	1211	0.5088	612	557	535	676	selected		not_looked_up	
+IonXpress_029-B355_2	tumor	chr4	1806099	A	G	AMPL7174492596	FGFR3	448.7	1009	578	431	0.4272	249	329	214	217	selected		not_looked_up	
+IonXpress_029-B355_2	tumor	chr4	55599268	C	T	AMPL7170480335	KIT	1143	3751	1876	1875	0.4999	1075	801	868	1007	selected		not_looked_up	
+IonXpress_029-B355_2	tumor	chr17	7578210	T	C	AMPL7170330238	TP53	210.2	3094	1642	1452	0.4693	768	874	710	742	rejected	homopolymer_context	not_looked_up	
+IonXpress_029-B355_2	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1503	707	796	0.5296	278	429	291	505	rejected	homopolymer_context	not_looked_up	
+IonXpress_029-B355_2	tumor	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	3375	1727	1648	0.4883	925	802	820	828	selected		not_looked_up	
+IonXpress_029-B355_2	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	2131	1106	1025	0.481	9	1097	0	1025	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	45	34	11	0.2444	18	16	10	1	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr3	178936091	G	A	AMPL7174418699	PIK3CA	579	1212	809	403	0.3325	461	348	234	169	selected		not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr4	55593481	A	G	AMPL7170575176	KIT	2403	728	406	322	0.4423	100	306	145	177	selected		not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	1220	758	462	0.3787	482	276	223	239	selected		not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr5	149433596	T	G	AMPL7171033123	CSF1R	9179	318	252	66	0.2075	138	114	39	27	rejected	homopolymer_context;primer_or_outside_insert	not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr5	149433597	G	A	AMPL7171033123	CSF1R	9332	297	231	66	0.2222	148	83	40	26	rejected	primer_or_outside_insert	not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr7	116339672	C	T	AMPL7170365877	MET	1664	1093	415	678	0.6203	328	87	490	188	selected		not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr7	116340262	A	G	AMPL7170325788	MET	931.2	2823	1140	1683	0.5962	317	823	484	1199	selected		not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	324	160	164	0.5062	50	110	67	97	rejected	homopolymer_context	not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr17	7577559	G	A	AMPL7169217011	.	210.3	1245	627	618	0.4964	335	292	362	256	selected		not_looked_up	
+IonXpress_029-VP_4224_HS_v2	blood	chr19	3119021	C	T	AMPL7170615772	GNA11	210.2	1043	533	510	0.489	141	392	160	350	selected		not_looked_up	
+IonXpress_030-B356	tumor	chr2	209113192	G	A	AMPL7175152415	IDH1	1577	2099	1084	1015	0.4836	1020	64	962	53	selected		not_looked_up	
+IonXpress_030-B356	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1823	775	1048	0.5749	505	270	662	386	selected		not_looked_up	
+IonXpress_030-B356	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	2963	1381	1582	0.5339	807	574	806	776	selected		not_looked_up	
+IonXpress_030-B356	tumor	chr4	1806092	A	T	AMPL7174492596	FGFR3	179.8	1290	321	969	0.7512	152	169	463	506	selected		not_looked_up	
+IonXpress_030-B356	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1989	988	1001	0.5033	557	431	591	410	selected		not_looked_up	
+IonXpress_030-B356	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	4937	2502	2435	0.4932	1129	1373	1168	1267	selected		not_looked_up	
+IonXpress_030-B356	tumor	chr17	7578526	C	T	AMPL7171184599	TP53	115.1	2111	1382	729	0.3453	732	650	338	391	rejected	homopolymer_context	not_looked_up	
+IonXpress_030-B356	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1572	759	813	0.5172	292	467	320	493	rejected	homopolymer_context	not_looked_up	
+IonXpress_030-B356	tumor	chr20	57484363	G	A	AMPL7170646705	GNAS	931.7	3030	1457	1573	0.5191	767	690	792	781	selected		not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	23	16	7	0.3043	10	6	7	0	rejected	homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	202	74	128	0.6337	41	33	79	49	selected		not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	769	401	368	0.4785	257	144	226	142	selected		not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	82	39	43	0.5244	14	25	18	25	selected		not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	138	103	35	0.2536	102	1	0	35	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	350	120	230	0.6571	57	63	119	111	rejected	homopolymer_context	not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	597	345	252	0.4221	149	196	91	161	selected		not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	9	1	8	0.8889	0	1	0	8	rejected	homopolymer_context;low_depth;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_030-VP_3444_HS_v2	blood	chr19	1221314	C	T	AMPL7174593302	STK11	15	12	10	2	0.1667	10	0	0	2	rejected	low_qual;homopolymer_context;low_depth;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_031-B360	tumor	chr7	55248952	G	A	AMPL7176268943	EGFR	689.4	1773	902	871	0.4913	554	348	545	326	selected		not_looked_up	
+IonXpress_031-B360	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1402	733	669	0.4772	357	376	290	379	selected		not_looked_up	
+IonXpress_031-B360	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	1086	493	593	0.546	176	317	270	323	rejected	homopolymer_context	not_looked_up	
+IonXpress_031-B360	tumor	chr14	105241378	C	T	AMPL7173783644	AKT1	1642	1162	559	603	0.5189	195	364	233	370	selected		not_looked_up	
+IonXpress_031-VP_4236_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	730	297	433	0.5932	88	209	108	325	selected		not_looked_up	
+IonXpress_031-VP_4236_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	409	201	208	0.5086	67	134	85	123	selected		not_looked_up	
+IonXpress_031-VP_4236_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	635	364	271	0.4268	173	191	72	199	selected		not_looked_up	
+IonXpress_031-VP_4236_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	213	147	66	0.3099	145	2	1	65	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_031-VP_4236_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	326	147	179	0.5491	98	49	124	55	rejected	homopolymer_context	not_looked_up	
+IonXpress_032-B363	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3714	1994	1720	0.4631	1124	870	928	792	selected		not_looked_up	
+IonXpress_032-B363	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1650	820	830	0.503	461	359	462	368	selected		not_looked_up	
+IonXpress_032-B363	tumor	chr7	116339672	C	T	AMPL7170365877	MET	1664	2149	1011	1138	0.5295	541	470	615	523	selected		not_looked_up	
+IonXpress_032-B363	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1391	744	647	0.4651	343	401	245	402	selected		not_looked_up	
+IonXpress_032-B363	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	578	205	373	0.6453	53	152	169	204	rejected	homopolymer_context	not_looked_up	
+IonXpress_032-B363	tumor	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	2460	1207	1253	0.5093	648	559	670	583	selected		not_looked_up	
+IonXpress_032-B363	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1554	720	834	0.5367	295	425	364	470	rejected	homopolymer_context	not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	42	34	8	0.1905	19	15	8	0	rejected	homopolymer_context;low_depth;weak_allele;vaf_out_of_range;allele_on_one_strand	not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	440	221	219	0.4977	93	128	81	138	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1041	511	530	0.5091	168	343	138	392	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr4	55593481	A	G	AMPL7170575176	KIT	2403	564	278	286	0.5071	66	212	128	158	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	777	387	390	0.5019	264	123	278	112	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr4	153250860	G	A	AMPL7170086578	FBXW7	448.7	602	317	285	0.4734	126	191	110	175	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	301	155	146	0.485	58	97	65	81	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	518	347	171	0.3301	166	181	62	109	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	173	128	45	0.2601	127	1	0	45	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	205	89	116	0.5659	21	68	44	72	rejected	homopolymer_context	not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr13	28602292	T	C	AMPL7170325697	FLT3	1665	513	279	234	0.4561	109	170	115	119	rejected	homopolymer_context	not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr13	49027140	A	G	AMPL7173269570	RB1	210.2	767	383	384	0.5007	154	229	130	254	selected		not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	261	106	155	0.5939	76	30	93	62	rejected	homopolymer_context	not_looked_up	
+IonXpress_032-VP_4364_HS_v2	blood	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	570	317	253	0.4439	130	187	83	170	selected		not_looked_up	
+IonXpress_033-B364	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	3318	1623	1695	0.5108	771	852	774	921	selected		not_looked_up	
+IonXpress_033-B364	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	4425	2204	2221	0.5019	1217	987	1246	975	selected		not_looked_up	
+IonXpress_033-B364	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	2594	1243	1351	0.5208	656	587	773	578	selected		not_looked_up	
+IonXpress_033-B364	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	449	198	251	0.559	68	130	115	136	rejected	homopolymer_context	not_looked_up	
+IonXpress_033-B364	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	4684	2419	2265	0.4836	1147	1272	1100	1165	selected		not_looked_up	
+IonXpress_033-B364	tumor	chr20	57484363	G	A	AMPL7170646705	GNAS	931.7	3274	1611	1663	0.5079	905	706	892	771	selected		not_looked_up	
+IonXpress_034-B368	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	3803	1691	2112	0.5554	898	793	1081	1031	selected		not_looked_up	
+IonXpress_034-B368	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3859	1903	1956	0.5069	1078	825	1144	812	selected		not_looked_up	
+IonXpress_034-B368	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	2155	1236	919	0.4265	605	631	506	413	selected		not_looked_up	
+IonXpress_034-B368	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	312	172	140	0.4487	61	111	65	75	rejected	homopolymer_context	not_looked_up	
+IonXpress_034-B368	tumor	chr18	48586344	C	T	AMPL7170333667	SMAD4	3621	2842	965	1877	0.6605	520	445	910	967	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	1870	830	1040	0.5561	418	412	501	539	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	2976	1602	1374	0.4617	774	828	661	713	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr3	178927410	A	G	AMPL7174376095	.	2645	2769	1481	1288	0.4651	773	708	635	653	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr3	178936091	G	A	AMPL7174418699	PIK3CA	579	3705	2720	985	0.2659	1412	1308	544	441	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr4	1806099	A	G	AMPL7174492596	FGFR3	448.7	675	382	293	0.4341	155	227	132	161	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr4	55593464	A	C	AMPL7170575176	KIT	1910	2279	991	1288	0.5652	502	489	659	629	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr4	55602765	G	C	AMPL7170325720	KIT	2466	2927	1347	1580	0.5398	610	737	659	921	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3088	1309	1779	0.5761	706	603	998	781	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1824	859	965	0.5291	511	348	570	395	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1381	668	713	0.5163	333	335	297	416	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr11	108138003	T	C	AMPL7170335841	.	444.7	2759	1321	1438	0.5212	851	470	668	770	selected		not_looked_up	
+IonXpress_035-B375	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1276	749	527	0.413	315	434	206	321	rejected	homopolymer_context	not_looked_up	
+IonXpress_035-B375	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	652	244	408	0.6258	2	242	0	408	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_036-B393	tumor	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	2103	874	1229	0.5844	461	413	663	566	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr4	55972974	T	A	AMPL7173269532	KDR	6790	2612	1433	1179	0.4514	825	608	663	516	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	3473	1599	1874	0.5396	914	685	1054	820	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1969	974	995	0.5053	562	412	598	397	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	1135	636	499	0.4396	317	319	230	269	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr14	105241378	C	T	AMPL7173783644	AKT1	1642	1001	562	439	0.4386	243	319	195	244	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr17	7577537	C	T	AMPL7169217011	.	104.9	4251	2907	1344	0.3162	1456	1451	679	665	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr17	7577538	C	T	AMPL7169217011	.	144.9	4111	2890	1221	0.297	1364	1526	559	662	selected		not_looked_up	
+IonXpress_036-B393	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1410	487	923	0.6546	200	287	367	556	rejected	homopolymer_context	not_looked_up	
+IonXpress_036-B393	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1181	655	526	0.4454	8	647	0	526	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_036-B393	tumor	chr19	1221314	C	T	AMPL7174593302	STK11	15	14	11	3	0.2143	10	1	0	3	rejected	low_qual;homopolymer_context;low_depth;weak_allele;allele_on_one_strand	not_looked_up	
+IonXpress_037-B399	tumor	chr1	43815035	C	T	AMPL7174454514	MPL	210.2	1921	860	1061	0.5523	463	397	616	445	rejected	homopolymer_context	not_looked_up	
+IonXpress_037-B399	tumor	chr2	209113192	G	A	AMPL7175152415	IDH1	1577	3176	1444	1732	0.5453	825	619	919	813	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr4	55593464	A	C	AMPL7170575176	KIT	1910	2438	1201	1237	0.5074	619	582	669	568	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr4	55602765	G	C	AMPL7170325720	KIT	2466	3101	1548	1553	0.5008	807	741	797	756	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr4	55980383	T	C	AMPL7170325792	KDR	448.7	2845	1473	1372	0.4822	671	802	655	717	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1673	894	779	0.4656	489	405	486	293	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr11	534242	A	G	AMPL7170083985	HRAS	6601	812	355	457	0.5628	120	235	193	264	rejected	homopolymer_context	not_looked_up	
+IonXpress_037-B399	tumor	chr12	25398284	C	G	AMPL7170308261	KRAS	208.2	2749	1560	1189	0.4325	842	718	627	562	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	4145	2164	1981	0.4779	1018	1146	925	1056	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	2030	1221	809	0.3985	583	638	397	412	selected		not_looked_up	
+IonXpress_037-B399	tumor	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	1379	775	604	0.438	316	459	216	388	rejected	homopolymer_context	not_looked_up	
+IonXpress_037-B399	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1181	590	591	0.5004	6	584	1	590	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_038-B403	tumor	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	2274	1074	1200	0.5277	591	483	646	554	selected		not_looked_up	
+IonXpress_038-B403	tumor	chr3	178927410	A	G	AMPL7174376095	.	2645	2230	1099	1131	0.5072	588	511	589	542	selected		not_looked_up	
+IonXpress_038-B403	tumor	chr10	43613843	G	T	AMPL7170378660	RET	1.392e+04	953	377	576	0.6044	193	184	236	340	selected		not_looked_up	
+IonXpress_038-B403	tumor	chr17	7573955	C	A	AMPL7171268283	TP53	210.1	1884	743	1141	0.6056	376	367	559	582	selected		not_looked_up	
+IonXpress_038-B403	tumor	chr17	7577548	C	A	AMPL7169217011	.	198.9	2465	674	1791	0.7266	326	348	879	912	selected		not_looked_up	
+IonXpress_038-B403	tumor	chr19	1220321	T	C	AMPL7174412586	STK11	3242	1420	815	605	0.4261	13	802	0	605	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_038-B403	tumor	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	2083	772	1311	0.6294	330	442	634	677	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	50	38	12	0.24	20	18	12	0	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr2	212812097	T	C	AMPL7174593325	ERBB4	7673	452	230	222	0.4912	76	154	70	152	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr4	55152040	C	T	AMPL7170478403	PDGFRA	2846	809	421	388	0.4796	315	106	244	144	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr4	55593464	A	C	AMPL7170575176	KIT	1910	743	427	316	0.4253	113	314	116	200	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr4	55602765	G	C	AMPL7170325720	KIT	2466	789	432	357	0.4525	161	271	136	221	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr4	55972974	T	A	AMPL7173269532	KDR	6790	942	520	422	0.448	415	105	331	91	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr5	112175770	G	A	AMPL7171268239	APC	1.323e+04	851	407	444	0.5217	214	193	228	216	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr7	116411990	C	T	AMPL7171033672	MET	1665	493	287	206	0.4178	74	213	75	131	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr10	89711834	T	A	AMPL7171257895	PTEN	747.4	85	40	45	0.5294	40	0	0	45	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr13	28610183	A	G	AMPL7170325653	FLT3	1.524e+04	508	229	279	0.5492	157	72	167	112	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr17	7578645	C	T	AMPL7171184599	TP53	1.657e+04	700	311	389	0.5557	250	61	280	109	selected		not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr17	7579472	G	C	AMPL7171268243	TP53	1.499e+04	231	92	139	0.6017	61	31	96	43	rejected	homopolymer_context	not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr19	1220321	T	C	AMPL7174412586	STK11	3242	40	21	19	0.475	1	20	0	19	rejected	homopolymer_context;low_depth;allele_on_one_strand	not_looked_up	
+IonXpress_041-VP_3772_HS_v2	blood	chr22	24176287	G	A	AMPL7174787385	SMARCB1	3948	657	341	316	0.481	125	216	147	169	selected		not_looked_up	
+IonXpress_042-VP_3774_HS_v2	blood	chr2	212578391	A	G	AMPL7170365901	ERBB4	1008	113	79	34	0.3009	50	29	34	0	rejected	homopolymer_context;allele_on_one_strand	not_looked_up	
+IonXpress_042-VP_3774_HS_v2	blood	chr3	178917005	A	G	AMPL7171268252	PIK3CA	7620	1219	572	647	0.5308	216	356	241	406	selected		not_looked_up	
+IonXpress_042-VP_3774_HS_v2	blood	chr3	178927410	A	G	AMPL7174376095	.	2645	1085	559	526	0.4848	309	250	293	233	selected		not_looked_up	
+IonXpress_042-VP_3774_HS_v2	blood	chr7	55249063	G	A	AMPL7176268943	EGFR	1.423e+04	1185	618	567	0.4785	134	484	149	418	selected		not_looked_up	
+IonXpress_042-VP_3774_HS_v2	blood	chr11	534242	A	G	AMPL7170083985	HRAS	6601	1193	557	636	0.5331	85	472	208	428	rejected	homopolymer_context	not_looked_up	
